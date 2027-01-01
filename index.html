@@ -1,103 +1,300 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e5645" />
-  <title>Тихий час — ежедневная практика</title>
-  <style>
-    :root { --accent:#1d5b49; --soft:rgba(29,91,73,.12); --ink:#18221e; --muted:#52615b; --glass:rgba(252,250,245,.82); --strong:rgba(255,253,249,.92); --line:rgba(24,34,30,.09); --tint:rgba(226,238,232,.56); }
-    body[data-tradition="orthodox"] { --accent:#22446e; --soft:rgba(34,68,110,.12); --ink:#1a212b; --muted:#535f70; --glass:rgba(251,249,244,.83); --strong:rgba(255,253,248,.93); --line:rgba(26,33,43,.09); --tint:rgba(225,233,245,.58); }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); display:flex; justify-content:center; padding:18px 12px 32px; overflow-x:hidden; background:#e9e5dc; }
-    .bg-photo { position:fixed; inset:-24px; background-size:cover; background-position:center; filter:blur(16px) saturate(.92); transform:scale(1.06); z-index:-2; }
-    .bg-veil { position:fixed; inset:0; background:linear-gradient(180deg,var(--tint),rgba(244,240,232,.72)); z-index:-1; }
-    .phone { width:100%; max-width:410px; display:flex; flex-direction:column; gap:14px; }
-    .city { font-size:13px; color:var(--muted); font-weight:500; }
-    .date { font-size:20px; font-weight:700; letter-spacing:-.02em; }
-    .switcher { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px; border-radius:16px; background:var(--glass); backdrop-filter:blur(14px); border:1px solid var(--line); }
-    .switcher button { border:0; background:transparent; color:var(--muted); font-weight:600; font-size:14px; padding:10px 12px; border-radius:12px; cursor:pointer; }
-    .switcher button.active { background:var(--accent); color:#fff; }
-    .card { background:var(--glass); backdrop-filter:blur(16px); border:1px solid var(--line); border-radius:22px; padding:16px; box-shadow:0 10px 28px rgba(20,26,24,.08); }
-    .badge { display:inline-block; font-size:12px; font-weight:600; color:var(--accent); background:var(--soft); padding:4px 10px; border-radius:999px; margin-bottom:8px; }
-    .hero-title { font-size:26px; font-weight:700; margin-bottom:4px; }
-    .hero-sub, .row-time { font-size:13px; color:var(--muted); }
-    .list { display:flex; flex-direction:column; gap:8px; }
-    .row { width:100%; display:flex; align-items:center; justify-content:space-between; text-align:left; border:1px solid var(--line); background:var(--strong); border-radius:15px; padding:12px 14px; cursor:pointer; color:var(--ink); }
-    .row-name { font-size:15px; font-weight:600; }
-    .check { width:24px; height:24px; border-radius:50%; border:2px solid var(--accent); display:grid; place-items:center; font-size:13px; font-weight:700; color:transparent; flex-shrink:0; }
-    .row.done .check { background:var(--accent); color:#fff; }
-    .row.done .row-name { text-decoration:line-through; opacity:.65; }
-    .prayer-title { font-size:13px; font-weight:700; text-transform:uppercase; color:var(--accent); margin-bottom:6px; }
-    .prayer-body { font-size:15px; line-height:1.5; }
-    .plan-note { font-size:12px; color:var(--muted); text-align:center; padding:2px 8px; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Тихий свет — Ислам и Православие</title>
+<style>
+:root{--bg:#0d131a;--sf:rgba(16,23,32,.74);--sf2:rgba(18,26,37,.92);--bd:rgba(255,255,255,.15);--tx:#f3f5f8;--mu:#b7c2cf;--ac:#38a89d;--acs:rgba(56,168,157,.22);--blur:10px;--dim:.56;--r:18px}
+body[data-tradition=orthodox]{--ac:#d8a94c;--acs:rgba(216,169,76,.22)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg);overflow-x:hidden}
+.bg-layer{position:fixed;inset:-24px;z-index:-2;background:radial-gradient(circle at 20% 20%,rgba(56,168,157,.35),transparent 55%),radial-gradient(circle at 82% 28%,rgba(216,169,76,.3),transparent 55%),linear-gradient(160deg,#0b131b,#16222f 52%,#0e141c)}
+.bg-layer img{width:100%;height:100%;object-fit:cover;filter:blur(var(--blur)) saturate(1.06);transform:scale(1.06);opacity:0;transition:opacity .6s,filter .25s}
+.bg-layer img.visible{opacity:1}
+.bg-scrim{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,13,19,calc(var(--dim)*.85)),rgba(9,13,19,var(--dim)) 55%,rgba(9,13,19,calc(var(--dim) + .2)))}
+.ripple-btn{position:relative;overflow:hidden;cursor:pointer;border:1px solid var(--bd);color:var(--tx);background:rgba(255,255,255,.08);border-radius:14px;font:inherit;transition:transform .14s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s;user-select:none;display:inline-flex;align-items:center;justify-content:center}
+.ripple-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28)}
+.ripple-btn:active{transform:scale(.955)}
+.ripple-btn.primary{background:var(--ac);border-color:transparent;color:#0b1116;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.ripple-btn.active{background:var(--acs);border-color:var(--ac);font-weight:600}
+.ripple-wave{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,255,255,.35);animation:rp .55s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(3.2);opacity:0}}
+.screen{display:none;max-width:820px;margin:0 auto;padding:22px 16px 96px;animation:fs .3s ease}
+.screen.active{display:block}
+@keyframes fs{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.landing{min-height:calc(100vh - 110px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+.badge{width:fit-content;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--bd);font-size:13px;color:var(--mu)}
+h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.15}
+h3{margin:0 0 8px;line-height:1.25}
+.lead{margin:0;color:var(--mu);font-size:15px;line-height:1.55;max-width:600px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.choice{text-align:left;padding:22px;border-radius:var(--r);background:var(--sf);backdrop-filter:blur(14px);flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:180px}
+.choice .sym{font-size:30px}.choice .ttl{font-size:21px;font-weight:700}.choice .dsc{font-size:14px;color:var(--mu);line-height:1.5}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);backdrop-filter:blur(14px);padding:16px;margin-bottom:12px}
+.meta{font-size:13px;color:var(--mu);margin-bottom:8px}
+.txt{font-size:16px;line-height:1.68;white-space:pre-line}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.top strong{display:block;font-size:20px}.top span{font-size:13px;color:var(--mu)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:620px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.tab{padding:10px 6px;font-size:13px}.pill{padding:8px 12px;font-size:13px}
+.qb{margin-bottom:14px}.qt{font-weight:600;margin-bottom:8px;font-size:15px}
+.slist{display:flex;flex-direction:column;gap:8px}
+.sitem{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.srow:last-child{border-bottom:none}
+input[type=range]{accent-color:var(--ac);width:150px}
+.player{position:fixed;left:12px;right:12px;bottom:12px;max-width:796px;margin:0 auto;background:var(--sf2);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(18px);padding:10px 14px;display:none;align-items:center;justify-content:space-between;gap:10px;z-index:30}
+.player.visible{display:flex}
+.pinfo{min-width:0;flex:1}.pinfo strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pinfo span{font-size:12px;color:var(--mu)}
+</style>
 </head>
-<body data-tradition="islam">
-  <div class="bg-photo" id="bgPhoto"></div>
-  <div class="bg-veil"></div>
-  <main class="phone">
-    <header><div class="city">Казань · локальный фон</div><div class="date" id="todayLabel">Сегодня</div></header>
-    <div class="switcher"><button type="button" id="btnIslam" class="active">Ислам</button><button type="button" id="btnOrthodox">Православие</button></div>
-    <section class="card"><div class="badge" id="heroBadge"></div><div class="hero-title" id="heroTitle"></div><div class="hero-sub" id="heroSub"></div></section>
-<section class="card"><div class="list" id="scheduleList"></div></section>
-    <section class="card"><div class="prayer-title" id="textTitle"></div><p class="prayer-body" id="textBody"></p></section>
-    <p class="plan-note">Тексты молитв открыты бесплатно всегда · расширенные функции — 30 дней бесплатно, далее единая подписка</p>
-  </main>
-  <script>
-    const DATA = {
-      islam: {
-        photo: "images/kazan-mosque.jpg",
-        overlay: "linear-gradient(135deg,rgba(29,91,73,.35),rgba(235,229,216,.6))",
-        badge: "Мечеть на фоне · Ханафитский расчёт (демо)",
-        title: "Зухр · 12:14",
-        sub: "Пример расписания для Казани — перед запуском подключите библиотеку adhan",
-        items: [{id:"fajr",name:"Фаджр",time:"06:12"},{id:"dhuhr",name:"Зухр",time:"12:14"},{id:"asr",name:"Аср",time:"14:41"},{id:"maghrib",name:"Магриб",time:"16:02"},{id:"isha",name:"Иша",time:"17:38"}],
-        textTitle: "Бесплатный текст дня · Сура Аль-Фатиха (перевод смысла)",
-        textBody: "Хвала Аллаху, Господу миров, Милостивому, Милосердному, Властелину Дня воздаяния! Тебе одному мы поклоняемся и Тебя одного молим о помощи."
-      },
-      orthodox: {
-        photo: "images/kazan-monastery.jpg",
-        overlay: "linear-gradient(135deg,rgba(34,68,110,.35),rgba(235,232,224,.6))",
-        badge: "Монастырь на фоне · Рождественский пост (демо)",
-        title: "Утреннее и вечернее правило",
-        sub: "Сверяйте устав дня и календарь постов с официальным календарём епархии",
-        items: [{id:"morning",name:"Утренние молитвы",time:"Утро"},{id:"reading",name:"Ежедневное чтение Писания",time:"Днём · 5 мин"},{id:"evening",name:"Вечерние молитвы",time:"21:00"},{id:"note",name:"Памятная запись дня",time:"Перед сном"}],
-        textTitle: "Бесплатный текст дня · Краткая молитва",
-        textBody: "Господи Иисусе Христе, Сыне Божий, помилуй мя грешнаго. Благослови наступающий день, укрепи в мире, терпении и добрых делах."
-      }
-    };
-    const el = (id) => document.getElementById(id);
-    el("todayLabel").textContent = new Intl.DateTimeFormat("ru-RU",{weekday:"long",day:"numeric",month:"long"}).format(new Date());
-    let current = localStorage.getItem("tradition") || "islam";
-    const done = JSON.parse(localStorage.getItem("doneItems") || "{}");
-    function render() {
-      const c = DATA[current];
-      document.body.dataset.tradition = current;
-      localStorage.setItem("tradition", current);
-      el("bgPhoto").style.backgroundImage = c.overlay + ',url("' + c.photo + '")';
-      el("heroBadge").textContent = c.badge;
-      el("heroTitle").textContent = c.title;
-      el("heroSub").textContent = c.sub;
-      el("textTitle").textContent = c.textTitle;
-      el("textBody").textContent = c.textBody;
-      el("btnIslam").classList.toggle("active", current === "islam");
-      el("btnOrthodox").classList.toggle("active", current === "orthodox");
-      const list = el("scheduleList");
-      list.innerHTML = "";
-      c.items.forEach((it) => {
-        const key = current + ":" + it.id;
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "row" + (done[key] ? " done" : "");
-        b.innerHTML = '<div><div class="row-name">' + it.name + '</div><div class="row-time">' + it.time + '</div></div><span class="check">✓</span>';
-        b.onclick = () => { done[key] = !done[key]; localStorage.setItem("doneItems", JSON.stringify(done)); render(); };
-        list.appendChild(b);
-      });
-    }
-    el("btnIslam").onclick = () => { current = "islam"; render(); };
-    el("btnOrthodox").onclick = () => { current = "orthodox"; render(); };
-    render();
-  </script>
+<body>
+<div class="bg-layer" aria-hidden="true"><img id="bgPhoto" alt="" referrerpolicy="no-referrer"></div>
+<div class="bg-scrim" aria-hidden="true"></div>
+
+<section id="screenLanding" class="screen active">
+  <div class="landing">
+    <span class="badge">Казань · раздельное пространство</span>
+    <h1>Выберите традицию</h1>
+    <p class="lead">После выбора откроется отдельный раздел со своими текстами, расписанием, аудиотекой и спокойным фоном мечети Кул-Шариф или Раифского Богородицкого монастыря.</p>
+    <div class="grid">
+      <button class="ripple-btn choice" data-select-tradition="islam">
+        <div class="sym">☪</div>
+        <div><div class="ttl">Ислам</div><div class="dsc">Дуа и суры Корана, расписание намазов по Казани, календарь по хиджре и аудиотека. Фон — мечеть Кул-Шариф.</div></div>
+        <span class="meta" style="margin:0">Открыть раздел →</span>
+      </button>
+      <button class="ripple-btn choice" data-select-tradition="orthodox">
+        <div class="sym">☦</div>
+        <div><div class="ttl">Православие</div><div class="dsc">Молитвослов, Библия, утреннее и вечернее правило, юлианский календарь и аудиотека. Фон — Раифский монастырь.</div></div>
+        <span class="meta" style="margin:0">Открыть раздел →</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="screenQuestions" class="screen">
+  <div class="top">
+    <div><strong id="questionsHeading">Уточнение раздела</strong><span>Помогает избежать путаницы в правилах, календаре и подаче текстов</span></div>
+    <button class="ripple-btn pill" id="btnBackToLanding">← К выбору</button>
+  </div>
+  <div class="card" id="questionsContainer"></div>
+  <button class="ripple-btn primary pill" id="btnSaveQuestions">Сохранить и открыть раздел</button>
+</section>
+
+<section id="screenApp" class="screen">
+  <div class="top">
+    <div><strong id="appTitle">Раздел</strong><span id="appSubtitle"></span></div>
+    <div class="row">
+      <button class="ripple-btn pill" id="btnToggleReadMode">Режим: текст</button>
+      <button class="ripple-btn pill" id="btnSwitchTradition">Сменить</button>
+    </div>
+  </div>
+  <div class="tabs" id="mainTabs">
+    <button class="ripple-btn tab active" data-tab="prayers">Молитвы</button>
+    <button class="ripple-btn tab" data-tab="scripture" id="scriptureTabLabel">Писание</button>
+    <button class="ripple-btn tab" data-tab="schedule">Расписание</button>
+    <button class="ripple-btn tab" data-tab="audio">Аудиотека</button>
+    <button class="ripple-btn tab" data-tab="settings">Настройки</button>
+  </div>
+  <div id="tabContent"></div>
+</section>
+
+<div class="player" id="playerBar">
+  <div class="pinfo"><strong id="playerTitle">Готово к прослушиванию</strong><span id="playerStatus">Озвучивание текста</span></div>
+  <div class="row">
+    <button class="ripple-btn pill" id="btnPauseAudio">Пауза</button>
+    <button class="ripple-btn pill" id="btnStopAudio">Стоп</button>
+  </div>
+</div>
+<audio id="localAudioEl" hidden></audio>
+
+<script>
+(()=>{
+const KEY="quiet_light_app_v2",$=id=>document.getElementById(id),esc=s=>String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const BG={
+  islam:["https://wikimedia.org","https://wikimedia.org"],
+  orthodox:["https://wikimedia.org","https://wikimedia.org"]
+};
+const Q={
+  islam:[
+    {id:"school",label:"1. Какого мазхаба вы придерживаетесь (влияет на расчёт времени Аср)?",options:[{value:"hanafi",text:"Ханафитский (принят в Татарстане)"},{value:"shafii",text:"Шафиитский / стандартный"}]},
+    {id:"textFormat",label:"2. Как удобнее показывать молитвы и суры?",options:[{value:"withTranslit",text:"Транслитерация + перевод"},{value:"translationOnly",text:"Только перевод на русский"}]},
+    {id:"startMode",label:"3. Какой режим чтения включить по умолчанию?",options:[{value:"text",text:"Текстовый режим"},{value:"audio",text:"Аудиорежим с кнопкой озвучивания"}]}
+  ],
+  orthodox:[
+    {id:"calendar",label:"1. Какой календарный стиль показывать в расписании?",options:[{value:"julian",text:"Юлианский и гражданский вместе (РПЦ)"},{value:"civil",text:"Только гражданская дата с пометкой постов"}]},
+    {id:"textFormat",label:"2. В каком изложении открывать молитвы и Библию?",options:[{value:"withTranslit",text:"Русский гражданский шрифт с пояснением"},{value:"translationOnly",text:"Краткий современный перевод"}]},
+    {id:"startMode",label:"3. Какой режим чтения включить по умолчанию?",options:[{value:"text",text:"Текстовый режим"},{value:"audio",text:"Аудиорежим с кнопкой озвучивания"}]}
+  ]
+};
+const C={
+  islam:{
+    title:"Ислам",bgCaption:"Фон: мечеть Кул-Шариф, Казань",scriptureTab:"Коран",
+    prayers:[
+      {title:"Дуа перед началом благого дела",translit:"Бисмилляхи-р-Рахмани-р-Рахим. Рабби яссир ва ля ту’ассир, Рабби таммим биль-хайр.",translation:"С именем Аллаха Милостивого, Милосердного. Господи, облегчи и не усложняй, Господи, заверши добром."},
+      {title:"Дуа о знании и пользе",translit:"Аллахумма инни ас’алюка ‘ильман нафи’ан, ва ризкан таййибан, ва ‘амалян мутакаббалян.",translation:"О Аллах, прошу Тебя о полезном знании, благом уделе и деле, которое будет принято."}
+    ],
+    scripture:[
+      {title:"Сура 1 «Аль-Фатиха» (Открывающая)",translit:"Альхамду лилляхи Раббиль-‘алямин. Ар-Рахмани-р-Рахим. Малики яуми-д-дин.",translation:"Хвала Аллаху, Господу миров, Милостивому, Милосердному, Властелину Дня воздаяния. Тебе одному мы поклоняемся и Тебя одного молим о помощи. Веди нас прямым путём."},
+      {title:"Сура 112 «Аль-Ихляс» (Искренность)",translit:"Куль хува-Ллаху Ахад. Аллаху-с-Самад. Лям ялид ва лям юляд. Ва лям якун ляху куфуван ахад.",translation:"Скажи: «Он — Аллах Единый, Аллах Самодостаточный. Он не родил и не был рождён, и нет никого, равного Ему»."}
+    ],
+    audioLibrary:[
+      {category:"audiobooks",categoryLabel:"Аудиокниги",title:"Очерк о культуре чтения и размышления над текстом",duration:"2 мин",text:"В исламской традиции чтение священных текстов соединяет ясное произношение, неторопливое размышление и внимательность к смыслу каждого слова."},
+      {category:"audioprayers",categoryLabel:"Аудиомолитвы",title:"Утренние и вечерние слова поминания",duration:"2 мин",text:"Хвала Аллаху, Господу миров. Господи, даруй спокойствие сердцу, ясность мыслям и доброе отношение к близким в течение всего дня."},
+      {category:"audioeditions",categoryLabel:"Аудиоиздания",title:"Сборник избранных переводов коротких сур",duration:"3 мин",text:"Короткие суры последней части Корана часто читают в повседневной молитве. Они напоминают о благодарности, честности и ответственности за поступки."},
+      {category:"history",categoryLabel:"История",title:"Мечеть Кул-Шариф и наследие Казани",duration:"2 мин",text:"Мечеть Кул-Шариф на территории Казанского кремля названа в честь богослова и поэта XVI века. Современный ансамбль открыли в 2005 году к тысячелетию города."}
+    ]
+  },
+  orthodox:{
+    title:"Православие",bgCaption:"Фон: Раифский Богородицкий монастырь",scriptureTab:"Библия",
+    prayers:[
+      {title:"Иисусова молитва",translit:"Господи Иисусе Христе, Сыне Божий, помилуй мя, грешнаго (или: грешную).",translation:"Краткая сосредоточенная молитва, которую читают неторопливо и внимательно дома или в дороге."},
+      {title:"Молитва перед началом дела",translit:"Царю Небесный, Утешителю, Душе истины, Иже везде сый и вся исполняяй, прииди и вселися в ны.",translation:"Прошение о мире в душе, ясности ума и помощи перед учёбой, работой или важным разговором."}
+    ],
+    scripture:[
+      {title:"Псалтирь, Псалом 22 (начало)",translit:"Господь — Пастырь мой; я ни в чем не буду нуждаться.",translation:"Господь — Пастырь мой; я ни в чем не буду нуждаться: Он покоит меня на злачных пажитях и водит меня к водам тихим, подкрепляет душу мою."},
+      {title:"Евангелие от Матфея, глава 5 (Заповеди блаженства, отрывок)",translit:"Блаженны миротворцы, ибо они будут наречены сынами Божиими.",translation:"Блаженны милостивые, ибо они помилованы будут. Блаженны чистые сердцем, ибо они Бога узрят. Блаженны миротворцы, ибо они будут наречены сынами Божиими."}
+    ],
+    audioLibrary:[
+      {category:"audiobooks",categoryLabel:"Аудиокниги",title:"Введение в чтение Псалтири дома",duration:"2 мин",text:"Псалтирь веками служит книгой личной и общей молитвы. Её читают постепенно, по небольшому отрывку, останавливаясь на строках, которые откликаются сейчас."},
+      {category:"audioprayers",categoryLabel:"Аудиомолитвы",title:"Краткое утреннее правило",duration:"2 мин",text:"Слава Тебе, Боже наш, слава Тебе. Господи, помоги провести этот день в мире, с терпением к людям и благодарностью за всё доброе."},
+      {category:"audioeditions",categoryLabel:"Аудиоиздания",title:"Чтения из Евангелия на каждый день",duration:"3 мин",text:"Небольшие ежедневные отрывки из Евангелия удобно слушать в спокойной обстановке утром или вечером, возвращаясь к знакомым притчам."},
+      {category:"history",categoryLabel:"История",title:"Раифский Богородицкий монастырь под Казанью",duration:"2 мин",text:"Раифская обитель основана в XVII веке на берегу заповедного озера недалеко от Казани. Её ансамбль известен тишиной соснового леса и Грузинским собором."}
+    ]
+  }
+};
+const ACATS=[{id:"all",label:"Всё"},{id:"audiobooks",label:"Аудиокниги"},{id:"audioprayers",label:"Аудиомолитвы"},{id:"audioeditions",label:"Аудиоиздания"},{id:"history",label:"История"}];
+const def={tradition:null,activeTab:"prayers",audioCategory:"all",readMode:"text",blur:10,dim:.56,haptics:true,answers:{islam:{},orthodox:{}},customBg:{islam:"",orthodox:""}};
+let state=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s?{...structuredClone(def),...s,answers:{islam:s.answers?.islam||{},orthodox:s.answers?.orthodox||{}},customBg:{islam:s.customBg?.islam||"",orthodox:s.customBg?.orthodox||""}}:structuredClone(def)}catch{return structuredClone(def)}})();
+let bgIdx=0;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const pulse=(ms=18)=>{if(state.haptics&&navigator.vibrate)navigator.vibrate(ms)};
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".ripple-btn");if(!b)return;
+  const r=b.getBoundingClientRect(),w=document.createElement("span"),sz=Math.max(r.width,r.height);
+  w.className="ripple-wave";w.style.width=w.style.height=sz+"px";
+  w.style.left=e.clientX-r.left-sz/2+"px";w.style.top=e.clientY-r.top-sz/2+"px";
+  b.appendChild(w);setTimeout(()=>w.remove(),560);pulse(16);
+});
+const bgPhoto=$("bgPhoto");
+bgPhoto.onload=()=>bgPhoto.classList.add("visible");
+bgPhoto.onerror=()=>{
+  if(!state.tradition)return;
+  const list=BG[state.tradition]||[];
+  if(++bgIdx<list.length)bgPhoto.src=list[bgIdx];else bgPhoto.classList.remove("visible");
+};
+function applyVisual(){
+  document.documentElement.style.setProperty("--blur",state.blur+"px");
+  document.documentElement.style.setProperty("--dim",String(state.dim));
+  const k=state.tradition||"islam";
+  document.body.dataset.tradition=k;bgIdx=0;
+  const src=state.customBg[k]||BG[k][0];
+  if(bgPhoto.getAttribute("src")!==src){bgPhoto.classList.remove("visible");bgPhoto.src=src}
+}
+const show=id=>document.querySelectorAll(".screen").forEach(el=>el.classList.toggle("active",el.id===id));
+const doneQ=t=>Q[t].every(q=>Boolean(state.answers[t]?.[q.id]));
+function openQuestions(t){
+  state.tradition=t;applyVisual();
+  const ans=state.answers[t]||{};
+  $("questionsHeading").textContent="Уточнение: "+C[t].title;
+  $("questionsContainer").innerHTML=Q[t].map(q=>{
+    const cur=ans[q.id]||q.options[0].value;ans[q.id]=cur;
+    return `<div class="qb"><div class="qt">${q.label}</div><div class="row">${q.options.map(o=>`<button class="ripple-btn pill ${cur===o.value?"active":""}" data-q-id="${q.id}" data-q-val="${o.value}">${o.text}</button>`).join("")}</div></div>`;
+  }).join("");
+  state.answers[t]=ans;save();show("screenQuestions");
+}
+$("questionsContainer").onclick=e=>{
+  const b=e.target.closest("[data-q-id]");if(!b)return;
+  state.answers[state.tradition][b.dataset.qId]=b.dataset.qVal;
+  if(b.dataset.qId==="startMode")state.readMode=b.dataset.qVal;
+  save();openQuestions(state.tradition);
+};
+$("btnSaveQuestions").onclick=()=>{pulse(28);state.readMode=state.answers[state.tradition]?.startMode||state.readMode;save();openApp()};
+$("btnBackToLanding").onclick=()=>show("screenLanding");
+document.querySelectorAll("[data-select-tradition]").forEach(c=>c.onclick=()=>{
+  const t=c.dataset.selectTradition;state.tradition=t;applyVisual();doneQ(t)?openApp():openQuestions(t);
+});
+const updRM=()=>{$("btnToggleReadMode").textContent=state.readMode==="audio"?"Режим: аудио":"Режим: текст"};
+function openApp(){
+  applyVisual();const d=C[state.tradition];
+  $("appTitle").textContent=d.title;$("appSubtitle").textContent=d.bgCaption;$("scriptureTabLabel").textContent=d.scriptureTab;
+  updRM();document.querySelectorAll("#mainTabs .tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===state.activeTab));
+  renderTab();show("screenApp");
+}
+$("btnToggleReadMode").onclick=()=>{state.readMode=state.readMode==="audio"?"text":"audio";updRM();save();renderTab()};
+$("btnSwitchTradition").onclick=()=>show("screenLanding");
+$("mainTabs").onclick=e=>{
+  const b=e.target.closest("[data-tab]");if(!b)return;
+  state.activeTab=b.dataset.tab;
+  document.querySelectorAll("#mainTabs .tab").forEach(x=>x.classList.toggle("active",x.dataset.tab===state.activeTab));
+  save();renderTab();
+};
+const pBar=$("playerBar"),pTitle=$("playerTitle"),pStat=$("playerStatus"),aud=$("localAudioEl");
+function speak(title,text){
+  aud.pause();pBar.classList.add("visible");pTitle.textContent=title;
+  if(!("speechSynthesis"in window)){pStat.textContent="Браузер не поддерживает озвучивание";return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);u.lang="ru-RU";u.rate=.94;
+  u.onstart=()=>pStat.textContent="Воспроизведение...";u.onend=()=>pStat.textContent="Завершено";u.onerror=()=>pStat.textContent="Остановлено";
+  speechSynthesis.speak(u);
+}
+$("btnPauseAudio").onclick=()=>{
+  if(!aud.paused&&aud.src){aud.pause();pStat.textContent="Пауза (файл)";return}
+  if("speechSynthesis"in window){
+    if(speechSynthesis.paused){speechSynthesis.resume();pStat.textContent="Воспроизведение..."}
+    else if(speechSynthesis.speaking){speechSynthesis.pause();pStat.textContent="Пауза"}
+  }
+};
+$("btnStopAudio").onclick=()=>{aud.pause();if("speechSynthesis"in window)speechSynthesis.cancel();pBar.classList.remove("visible")};
+function renderTexts(items){
+  const tr=state.answers[state.tradition]?.textFormat!=="translationOnly";
+  return items.map(i=>`<article class="card"><h3>${i.title}</h3>${tr?`<div class="meta">${i.translit}</div>`:""}<div class="txt">${i.translation}</div><div class="row" style="margin-top:10px"><button class="ripple-btn ${state.readMode==="audio"?"primary":""} pill" data-speak-title="${esc(i.title)}" data-speak-body="${esc(i.title+". "+i.translation)}">${state.readMode==="audio"?"▶ Слушать сейчас":"Озвучить"}</button></div></article>`).join("");
+}
+function renderSchedule(){
+  const now=new Date();
+  if(state.tradition==="islam"){
+    const sc=state.answers.islam?.school||"hanafi";
+    const hijri=new Intl.DateTimeFormat("ru-RU-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now);
+    const list=[["Фаджр (рассвет)","05:55"],["Зухр (полдень)","11:55"],[`Аср (${sc==="hanafi"?"ханафит.":"стандарт."})`,sc==="hanafi"?"13:20":"12:45"],["Магриб (закат)","15:25"],["Иша (ночь)","17:15"]];
+    return `<div class="card"><h3>Календарь и ориентир намазов (Казань)</h3><div class="meta">Дата по хиджре: ${hijri}</div><div class="slist">${list.map(([n,t])=>`<div class="sitem"><span>${n}</span><strong>${t}</strong></div>`).join("")}</div><div class="meta" style="margin:10px 0 0">Время ориентировочное для зимнего сезона; для точного расчёта сверяйтесь с расписанием вашей мечети.</div></div>`;
+  }
+  const jStr=new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"long",year:"numeric"}).format(new Date(now.getTime()-13*864e5));
+  const fast=now.getDay()===3||now.getDay()===5,cm=state.answers.orthodox?.calendar||"julian";
+  return `<div class="card"><h3>Правило и календарь</h3><div class="meta">${cm==="julian"?`Юлианский стиль: ${jStr} · `:""}${fast?"Сегодня постный день (среда/пятница)":"Обычный непостный день недели"}</div><div class="slist"><div class="sitem"><span>Утреннее правило</span><strong>07:00</strong></div><div class="sitem"><span>Краткое чтение Евангелия</span><strong>13:00</strong></div><div class="sitem"><span>Вечернее правило</span><strong>21:30</strong></div></div></div>`;
+}
+function renderAudio(){
+  const d=C[state.tradition],list=state.audioCategory==="all"?d.audioLibrary:d.audioLibrary.filter(x=>x.category===state.audioCategory);
+  return `<div class="card"><h3>Аудиотека</h3><div class="meta">Аудиокниги, аудиомолитвы, аудиоиздания и история — можно слушать встроенным голосом или открыть свой mp3-файл.</div><div class="row" style="margin-bottom:10px">${ACATS.map(c=>`<button class="ripple-btn pill ${state.audioCategory===c.id?"active":""}" data-audio-cat="${c.id}">${c.label}</button>`).join("")}</div><label class="ripple-btn pill">Открыть свой аудиофайл (MP3/M4A)<input id="customAudioInput" type="file" accept="audio/*" hidden></label></div>`+list.map(i=>`<article class="card"><div class="meta">${i.categoryLabel} · ${i.duration}</div><h3>${i.title}</h3><div class="txt">${i.text}</div><div class="row" style="margin-top:10px"><button class="ripple-btn primary pill" data-speak-title="${esc(i.title)}" data-speak-body="${esc(i.text)}">▶ Слушать</button></div></article>`).join("");
+}
+const renderSettings=()=>`<div class="card"><h3>Настройки раздела</h3><div class="srow"><div><strong>Анкета уточняющих вопросов</strong><div class="meta" style="margin:0">Переключиться обратно в форму и поменять ответы</div></div><button class="ripple-btn pill" id="btnOpenFormFromSettings">Перейти в форму</button></div><div class="srow"><div><strong>Режим чтения</strong><div class="meta" style="margin:0">Текстовый или с акцентом на аудио</div></div><div class="row"><button class="ripple-btn pill ${state.readMode==="text"?"active":""}" data-set-readmode="text">Текст</button><button class="ripple-btn pill ${state.readMode==="audio"?"active":""}" data-set-readmode="audio">Аудио</button></div></div><div class="srow"><strong>Размытие фона (${state.blur} px)</strong><input id="rangeBlur" type="range" min="0" max="24" value="${state.blur}"></div><div class="srow"><strong>Затемнение фона (${Math.round(state.dim*100)}%)</strong><input id="rangeDim" type="range" min="0.25" max="0.85" step="0.05" value="${state.dim}"></div><div class="srow"><strong>Виброотклик кнопок</strong><button class="ripple-btn pill ${state.haptics?"active":""}" id="btnToggleHaptics">${state.haptics?"Включён":"Выключен"}</button></div><div class="srow"><strong>Своё фоновое фото для раздела</strong><label class="ripple-btn pill">Выбрать фото<input id="customBgInput" type="file" accept="image/*" hidden></label></div></div>`;
+function renderTab(){
+  const d=C[state.tradition],t=state.activeTab;
+  $("tabContent").innerHTML=t==="prayers"?renderTexts(d.prayers):t==="scripture"?renderTexts(d.scripture):t==="schedule"?renderSchedule():t==="audio"?renderAudio():renderSettings();
+}
+$("tabContent").onclick=e=>{
+  const s=e.target.closest("[data-speak-title]");if(s)return speak(s.dataset.speakTitle,s.dataset.speakBody);
+  const c=e.target.closest("[data-audio-cat]");if(c){state.audioCategory=c.dataset.audioCat;save();return renderTab()}
+  if(e.target.closest("#btnOpenFormFromSettings"))return openQuestions(state.tradition);
+  const rm=e.target.closest("[data-set-readmode]");if(rm){state.readMode=rm.dataset.setReadmode;updRM();save();return renderTab()}
+  if(e.target.closest("#btnToggleHaptics")){state.haptics=!state.haptics;save();renderTab()}
+};
+$("tabContent").oninput=e=>{
+  if(e.target.id==="rangeBlur"){state.blur=+e.target.value;applyVisual();save()}
+  else if(e.target.id==="rangeDim"){state.dim=+e.target.value;applyVisual();save()}
+};
+$("tabContent").onchange=e=>{
+  if(e.target.id==="customBgInput"&&e.target.files?.[0]){
+    const r=new FileReader();r.onload=()=>{state.customBg[state.tradition]=String(r.result||"");applyVisual();save()};r.readAsDataURL(e.target.files[0]);
+  }
+  if(e.target.id==="customAudioInput"&&e.target.files?.[0]){
+    const f=e.target.files[0];if("speechSynthesis"in window)speechSynthesis.cancel();
+    aud.src=URL.createObjectURL(f);aud.play();pBar.classList.add("visible");pTitle.textContent=f.name;pStat.textContent="Локальный аудиофайл";
+  }
+};
+applyVisual();if(state.tradition&&doneQ(state.tradition))openApp();
+})();
+</script>
 </body>
 </html>
