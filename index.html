@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dilara Flowers — моти, зефир и зефирная флористика</title>
+<title>Зефирная флористика и кондитерская Tatyana Flowers</title>
+<meta name="description" content="Нежные моти, воздушный зефир ручной работы, цветы и букеты из зефира, мастер-классы в Казани.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tatyana Flowers">
+<meta property="og:title" content="Зефирная флористика и кондитерская Tatyana Flowers">
+<meta property="og:description" content="Моти, зефир ручной работы, съедобные букеты и мастер-классы. Заказ: +7 905 039-23-42">
+<meta property="og:image" content="preview.jpg">
 <style>
 :root{--bg1:#fdf7f3;--bg2:#f6ebe4;--bg3:#efe9df;--card:rgba(255,252,249,.92);--bd:rgba(138,94,88,.18);--tx:#2f2222;--mu:#735c5a;--ac:#c56b78;--acs:rgba(197,107,120,.14);--r:24px;--sh:0 16px 40px rgba(84,52,50,.10)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -27,14 +33,13 @@ html,body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont
 .tagline{margin:12px auto 0;max-width:580px;font-size:clamp(15px,2vw,17px);color:var(--mu);line-height:1.5}
 .nav4{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 @media(max-width:680px){.nav4{grid-template-columns:1fr;gap:14px}}
-.tile{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;text-align:left;min-height:255px;padding:30px 28px;border-radius:28px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;text-decoration:none;box-shadow:0 14px 34px rgba(84,52,50,.09);transition:transform .2s ease,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.tile{position:relative;overflow:hidden;isolation:isolate;cursor:pointer;text-align:left;min-height:255px;padding:30px 28px;border-radius:28px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;text-decoration:none;box-shadow:0 14px 34px rgba(84,52,50,.09);transition:transform .2s ease,border-color .2s,box-shadow .2s;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
 @media(max-width:680px){.tile{min-height:190px;padding:24px 22px}}
 .tile-bg{position:absolute;inset:-14px;z-index:-2;background-image:var(--bg,linear-gradient(135deg,#f8e8e4,#f3ece1 55%,#e4ece1));background-size:cover;background-position:center;filter:blur(7px) saturate(1.06);transform:scale(1.06);transition:transform .35s ease,filter .35s ease}
 .tile-scrim{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,252,249,.62) 0%,rgba(255,250,246,.82) 100%)}
 .tile:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 18px 40px rgba(197,107,120,.20)}
 .tile:hover .tile-bg{transform:scale(1.1);filter:blur(5px) saturate(1.1)}
 .tile:active{transform:scale(.98)}
-.tile .num{display:inline-block;width:fit-content;padding:5px 11px;border-radius:999px;background:rgba(255,253,251,.85);border:1px solid rgba(197,107,120,.28);font-size:12px;letter-spacing:.14em;color:var(--ac);font-weight:700}
 .tile-body{display:flex;flex-direction:column;gap:6px}
 .tile strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,3vw,36px);font-weight:400;line-height:1.12}
 .tile span.subline{font-size:15px;color:var(--mu);line-height:1.45}
@@ -65,7 +70,7 @@ h3{margin:0 0 6px;font-size:17px}
 .icon-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .icon-btn:active{transform:scale(.96)}
 .icon-btn svg{width:15px;height:15px;flex:0 0 15px;fill:currentColor}
-.ic-wa{background:#25d366}
+.ic-max{background:linear-gradient(135deg,#6d4aff,#4f46e5)}
 .ic-tg{background:#229ed9}
 .ic-call{background:#2563eb}
 .ic-tt{background:#18181b}
@@ -78,8 +83,8 @@ h3{margin:0 0 6px;font-size:17px}
   <main class="main-area">
     <section class="view active" id="view-home">
       <header class="sign">
-        <span class="kicker">Авторская кондитерская · Казань</span>
-        <h1 class="brand">Dilara Flowers</h1>
+        <span class="kicker">Зефирная флористика и кондитерская · Казань</span>
+        <h1 class="brand">Tatyana Flowers</h1>
         <p class="tagline">Нежные пирожные моти, воздушный зефир ручной работы, цветы и букеты из зефира, а также камерные мастер-классы.</p>
       </header>
 
@@ -87,7 +92,6 @@ h3{margin:0 0 6px;font-size:17px}
         <a class="tile" href="#mochi" style="--bg:linear-gradient(135deg,#fbe5e8,#f5dce2 55%,#efe4db)">
           <span class="tile-bg" aria-hidden="true"></span>
           <span class="tile-scrim" aria-hidden="true"></span>
-          <span class="num">01</span>
           <div class="tile-body">
             <strong>Моти</strong>
             <span class="subline">Тонкое рисовое тесто, сливочный крем и ягодная начинка →</span>
@@ -97,7 +101,6 @@ h3{margin:0 0 6px;font-size:17px}
         <a class="tile" href="#zephyr" style="--bg:linear-gradient(135deg,#f8ece6,#f2e1e6 55%,#e8ede3)">
           <span class="tile-bg" aria-hidden="true"></span>
           <span class="tile-scrim" aria-hidden="true"></span>
-          <span class="num">02</span>
           <div class="tile-body">
             <strong>Зефир</strong>
             <span class="subline">Воздушные коробочки на натуральном пюре →</span>
@@ -107,7 +110,6 @@ h3{margin:0 0 6px;font-size:17px}
         <a class="tile" href="#bouquets" style="--bg:linear-gradient(135deg,#f7dfe4,#e7efe2 55%,#f4e8dc)">
           <span class="tile-bg" aria-hidden="true"></span>
           <span class="tile-scrim" aria-hidden="true"></span>
-          <span class="num">03</span>
           <div class="tile-body">
             <strong>Цветы из зефира</strong>
             <span class="subline">Съедобные розы, пионы, букеты и шляпные коробки →</span>
@@ -117,7 +119,6 @@ h3{margin:0 0 6px;font-size:17px}
         <a class="tile" href="#classes" style="--bg:linear-gradient(135deg,#e9efe4,#f5eadf 55%,#f6e2e5)">
           <span class="tile-bg" aria-hidden="true"></span>
           <span class="tile-scrim" aria-hidden="true"></span>
-          <span class="num">04</span>
           <div class="tile-body">
             <strong>Мастер-классы</strong>
             <span class="subline">Расписание занятий в мини-группах и запись →</span>
@@ -127,62 +128,62 @@ h3{margin:0 0 6px;font-size:17px}
     </section>
 
     <section class="view panel" id="view-mochi">
-      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Dilara Flowers</span></div>
+      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Tatyana Flowers</span></div>
       <h2>Моти</h2>
       <p class="sub">Японские пирожные из нежного рисового теста со сливочным кремом и ягодно-фруктовой начинкой.</p>
       <p class="detail-text">Готовим тесто из клейкой рисовой муки вручную, чтобы оболочка оставалась тонкой, мягкой и эластичной даже после охлаждения. Внутри — лёгкий взбитый крем и яркий центр из натурального пюре. Доступны наборы на 4, 6 и 9 штук.</p>
       <div class="cards">
-        <article class="item"><div><h3>Клубника — маскарпоне</h3><p>Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.</p></div><div class="price">от 960 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Клубника — маскарпоне">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Манго — маракуйя</h3><p>Тропическая начинка и бархатистый крем с освежающим вкусом.</p></div><div class="price">от 1 040 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Манго — маракуйя">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Фисташка — малина</h3><p>Ореховый крем на фисташковой пасте и малиновый конфи.</p></div><div class="price">от 1 120 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Фисташка — малина">Уточнить заказ</a></article>
+        <article class="item"><div><h3>Клубника — маскарпоне</h3><p>Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.</p></div><div class="price">от 960 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересуют моти: Клубника — маскарпоне">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Манго — маракуйя</h3><p>Тропическая начинка и бархатистый крем с освежающим вкусом.</p></div><div class="price">от 1 040 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересуют моти: Манго — маракуйя">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Фисташка — малина</h3><p>Ореховый крем на фисташковой пасте и малиновый конфи.</p></div><div class="price">от 1 120 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересуют моти: Фисташка — малина">Уточнить в Max</a></article>
       </div>
     </section>
 
     <section class="view panel" id="view-zephyr">
-      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Dilara Flowers</span></div>
+      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Tatyana Flowers</span></div>
       <h2>Зефир</h2>
       <p class="sub">Воздушный домашний зефир на яблочно-ягодном пюре с пониженным содержанием сахара.</p>
       <p class="detail-text">Взбиваем массу на агар-агаре до устойчивых пиков и стабилизируем при комнатной температуре, чтобы каждый завиток держал форму и оставался нежным внутри. Собираем коробочки на 6, 9 и 12 штук в одном вкусе или ассорти.</p>
       <div class="cards">
-        <article class="item"><div><h3>Яблоко — чёрная смородина</h3><p>Плотный, бархатистый вкус с яркой ягодной свежестью.</p></div><div class="price">от 950 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует зефир: Яблоко — чёрная смородина">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Малина — ваниль</h3><p>Мягкий аромат летней малины и деликатная сладость.</p></div><div class="price">от 1 050 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует зефир: Малина — ваниль">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Вишня — бобы тонка</h3><p>Десертное сочетание с лёгкой тёплой нотой пряности.</p></div><div class="price">от 1 150 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует зефир: Вишня — бобы тонка">Уточнить заказ</a></article>
+        <article class="item"><div><h3>Яблоко — чёрная смородина</h3><p>Плотный, бархатистый вкус с яркой ягодной свежестью.</p></div><div class="price">от 950 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует зефир: Яблоко — чёрная смородина">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Малина — ваниль</h3><p>Мягкий аромат летней малины и деликатная сладость.</p></div><div class="price">от 1 050 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует зефир: Малина — ваниль">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Вишня — бобы тонка</h3><p>Десертное сочетание с лёгкой тёплой нотой пряности.</p></div><div class="price">от 1 150 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует зефир: Вишня — бобы тонка">Уточнить в Max</a></article>
       </div>
     </section>
 
     <section class="view panel" id="view-bouquets">
-      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Dilara Flowers</span></div>
+      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Tatyana Flowers</span></div>
       <h2>Цветы и букеты из зефира</h2>
       <p class="sub">Съедобные розы, пионы, ранункулюсы и гортензия в букетах и шляпных коробках.</p>
       <p class="detail-text">Каждый бутон отсаживается вручную и подбирается по оттенку под повод: от спокойной пастели до насыщенных ягодных тонов. Такой букет не вянет и заменяет сразу и цветы, и десерт к столу.</p>
       <div class="cards">
-        <article class="item"><div><h3>Комплимент (7 цветов)</h3><p>Небольшой букет из зефирных роз и гортензии для знака внимания.</p></div><div class="price">1 900 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует букет: Комплимент (7 цветов)">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Пионовый сад (15 цветов)</h3><p>Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.</p></div><div class="price">3 400 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует букет: Пионовый сад (15 цветов)">Уточнить заказ</a></article>
-        <article class="item"><div><h3>Шляпная коробка L</h3><p>Авторская композиция для юбилея, свадьбы или семейного торжества.</p></div><div class="price">4 600 ₽</div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересует букет: Шляпная коробка L">Уточнить заказ</a></article>
+        <article class="item"><div><h3>Комплимент (7 цветов)</h3><p>Небольшой букет из зефирных роз и гортензии для знака внимания.</p></div><div class="price">1 900 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует букет: Комплимент (7 цветов)">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Пионовый сад (15 цветов)</h3><p>Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.</p></div><div class="price">3 400 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует букет: Пионовый сад (15 цветов)">Уточнить в Max</a></article>
+        <article class="item"><div><h3>Шляпная коробка L</h3><p>Авторская композиция для юбилея, свадьбы или семейного торжества.</p></div><div class="price">4 600 ₽</div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Интересует букет: Шляпная коробка L">Уточнить в Max</a></article>
       </div>
     </section>
 
     <section class="view panel" id="view-classes">
-      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Dilara Flowers</span></div>
+      <div class="topbar"><a class="btn ghost" href="#home">← На главную</a><span class="kicker" style="margin:0">Tatyana Flowers</span></div>
       <h2>Мастер-классы</h2>
       <p class="sub">Камерные практические занятия в небольших группах до 6 человек.</p>
       <p class="detail-text">Разбираем выбор пюре и агар-агара, температуру сиропа, работу с кондитерскими насадками, тонировку лепестков и сборку композиции. Все ингредиенты, инструменты и упаковка включены, а готовую работу каждый участник забирает с собой.</p>
       <div class="sched">
-        <div class="slot"><div><div class="dt">Сб, 9 января · 12:00–15:00</div><div class="desc">Базовый зефир и первые розы. Приготовление стабильной массы, работа с насадками и коробка на 9 штук.</div></div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Хочу записаться на МК: Базовый зефир и первые розы">Записаться · 3 200 ₽</a></div>
-        <div class="slot"><div><div class="dt">Вс, 17 января · 13:00–16:30</div><div class="desc">Зефирные пионы и сборка букета. Отсадка раскрытых пионов, тонировка и упаковка букета в бумагу.</div></div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Хочу записаться на МК: Зефирные пионы и сборка букета">Записаться · 4 100 ₽</a></div>
-        <div class="slot"><div><div class="dt">Сб, 23 января · 14:00–17:00</div><div class="desc">Цветочная шляпная коробка. Сочетание роз, ранункулюсов и листочков в единой цветовой гамме.</div></div><a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Хочу записаться на МК: Цветочная шляпная коробка">Записаться · 4 500 ₽</a></div>
+        <div class="slot"><div><div class="dt">Сб, 9 января · 12:00–15:00</div><div class="desc">Базовый зефир и первые розы. Приготовление стабильной массы, работа с насадками и коробка на 9 штук.</div></div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Хочу записаться на МК: Базовый зефир и первые розы">Записаться · 3 200 ₽</a></div>
+        <div class="slot"><div><div class="dt">Вс, 17 января · 13:00–16:30</div><div class="desc">Зефирные пионы и сборка букета. Отсадка раскрытых пионов, тонировка и упаковка букета в бумагу.</div></div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Хочу записаться на МК: Зефирные пионы и сборка букета">Записаться · 4 100 ₽</a></div>
+        <div class="slot"><div><div class="dt">Сб, 23 января · 14:00–17:00</div><div class="desc">Цветочная шляпная коробка. Сочетание роз, ранункулюсов и листочков в единой цветовой гамме.</div></div><a class="btn max-order" href="https://max.ru" data-msg="Здравствуйте! Хочу записаться на МК: Цветочная шляпная коробка">Записаться · 4 500 ₽</a></div>
       </div>
     </section>
   </main>
 
   <footer class="footer-panel">
     <div class="f-info">
-      <strong>Dilara Flowers</strong>
+      <strong>Tatyana Flowers</strong>
       <span>Казань</span>
       <a class="f-phone" href="tel:+79050392342">+7 905 039-23-42</a>
     </div>
     <div class="icon-row">
-      <a class="icon-btn ic-wa" id="btnWa" href="https://wa.me/79050392342"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.5-.3.3c-.1.1-.3.3-.1.6.1.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1l.8-.9c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>WhatsApp</a>
+      <a class="icon-btn ic-max" id="btnMax" href="https://max.ru"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.5 3.6L12 11.6 5.5 7.9 12 4.3zM5 9.5l6 3.3v6.9l-6-3.3V9.5zm8 10.2v-6.9l6-3.3v6.9l-6 3.3z"/></svg>Max</a>
       <a class="icon-btn ic-tg" id="btnTg" href="https://t.me/+79050392342"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.9.8l-5.2-3.8-2.5 2.4c-.3.3-.5.5-1 .5l.4-5.3L18 6.6c.4-.3-.1-.5-.6-.2L6.6 13.5l-5.1-1.6c-1.1-.3-1.1-1.1.2-1.6L20.5 3c.9-.3 1.7.2 1.4 1.3z"/></svg>Telegram</a>
       <a class="icon-btn ic-call" id="btnCall" href="tel:+79050392342"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>Позвонить</a>
       <a class="icon-btn ic-tt" id="btnTt" href="https://www.tiktok.com"><svg viewBox="0 0 24 24"><path d="M16.6 5.8a5 5 0 0 1-1.1-3.3h-3v13.2a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.9a5.8 5.8 0 1 0 4.9 5.7V8.9a7.7 7.7 0 0 0 4.5 1.4V7.2a4.8 4.8 0 0 1-3.4-1.4z"/></svg>TikTok</a>
@@ -193,6 +194,7 @@ h3{margin:0 0 6px;font-size:17px}
 <script>
 (function(){
   var PHONE="79050392342";
+  var MAX_URL="";
   var TIKTOK_USER="";
   var VALID={home:1,mochi:1,zephyr:1,bouquets:1,classes:1};
   function openApp(appUrl,fallbackUrl){
@@ -214,9 +216,10 @@ h3{margin:0 0 6px;font-size:17px}
     }
     window.scrollTo(0,0);
   }
-  document.getElementById("btnWa").addEventListener("click",function(e){
+  document.getElementById("btnMax").addEventListener("click",function(e){
+    if(!MAX_URL)return;
     e.preventDefault();
-    openApp("whatsapp://send?phone="+PHONE,"https://wa.me/"+PHONE);
+    openApp(MAX_URL,"tel:+"+PHONE);
   });
   document.getElementById("btnTg").addEventListener("click",function(e){
     e.preventDefault();
@@ -232,11 +235,15 @@ h3{margin:0 0 6px;font-size:17px}
     openApp("snssdk1233://user/profile/@"+TIKTOK_USER,"https://www.tiktok.com/@"+TIKTOK_USER);
   });
   document.addEventListener("click",function(e){
-    var orderLink=e.target.closest(".wa-order");
+    var orderLink=e.target.closest(".max-order");
     if(!orderLink)return;
     e.preventDefault();
+    if(MAX_URL){
+      openApp(MAX_URL,"tel:+"+PHONE);
+      return;
+    }
     var q=encodeURIComponent(orderLink.getAttribute("data-msg")||"");
-    openApp("whatsapp://send?phone="+PHONE+"&text="+q,"https://wa.me/"+PHONE+"?text="+q);
+    openApp("tg://resolve?phone="+PHONE+"&text="+q,"tel:+"+PHONE);
   });
   window.addEventListener("hashchange",showRoute);
   showRoute();
