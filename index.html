@@ -24,20 +24,22 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(18px,-22px) rotate(12deg)}}
 
 .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 64px}
+.view{display:none}
+.view.active{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 .sign{
   position:relative;overflow:hidden;text-align:center;
   padding:clamp(42px,7vw,78px) 22px;
   border-radius:32px;border:1px solid var(--bd);
   background:linear-gradient(135deg,rgba(255,253,251,.95),rgba(250,238,235,.9) 55%,rgba(241,245,238,.92));
   box-shadow:var(--sh);margin-bottom:22px;
-  animation:signIn .9s cubic-bezier(.22,1,.36,1) both;
 }
 .sign::after{
   content:"";position:absolute;inset:-40% -20%;pointer-events:none;
   background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.6) 50%,transparent 62%);
   transform:translateX(-60%);animation:shimmer 7s ease-in-out infinite;
 }
-@keyframes signIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 @keyframes shimmer{0%,55%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
 .kicker{
   display:inline-block;padding:6px 14px;border-radius:999px;
@@ -60,7 +62,7 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
   cursor:pointer;text-align:left;padding:20px 16px;border-radius:20px;
   border:1px solid var(--bd);background:var(--card);color:var(--tx);
   font:inherit;text-decoration:none;box-shadow:0 8px 22px rgba(84,52,50,.06);
-  transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .2s,background .2s,box-shadow .2s;
+  transition:transform .16s ease,border-color .2s,background .2s,box-shadow .2s;
   display:flex;flex-direction:column;gap:5px;
 }
 .tile:hover{transform:translateY(-2px);border-color:var(--ac);background:#fffdfb;box-shadow:0 12px 28px rgba(197,107,120,.16)}
@@ -71,10 +73,8 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 
 .panel{
   background:var(--card);border:1px solid var(--bd);border-radius:var(--r);
-  padding:clamp(20px,3.2vw,30px);box-shadow:var(--sh);
-  animation:fade .32s ease;margin-bottom:18px;
+  padding:clamp(20px,3.2vw,30px);box-shadow:var(--sh);margin-bottom:18px;
 }
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h2{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,3.8vw,38px)}
 h3{margin:0 0 6px;font-size:17px}
 .sub{margin:0 0 16px;color:var(--mu);font-size:15px;line-height:1.6}
@@ -107,11 +107,11 @@ h3{margin:0 0 6px;font-size:17px}
 .icon-btn{
   cursor:pointer;text-decoration:none;color:#fff;
   display:inline-flex;align-items:center;gap:9px;
-  padding:11px 16px;border-radius:16px;font-size:14px;font-weight:650;
+  padding:12px 18px;border-radius:16px;font-size:14px;font-weight:650;
   box-shadow:0 8px 20px rgba(47,34,34,.14);
-  transition:transform .14s cubic-bezier(.22,1,.36,1),filter .2s;
+  transition:transform .14s ease,filter .2s;
 }
-.icon-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.icon-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .icon-btn:active{transform:scale(.95)}
 .icon-btn svg{width:20px;height:20px;flex:0 0 20px;fill:currentColor}
 .ic-wa{background:#25d366}
@@ -124,194 +124,199 @@ h3{margin:0 0 6px;font-size:17px}
 <div class="petals" aria-hidden="true"><span></span><span></span><span></span></div>
 
 <div class="wrap">
-  <main id="app"></main>
+  <section class="view active" id="view-home">
+    <header class="sign">
+      <span class="kicker">Авторская кондитерская · Казань</span>
+      <h1 class="brand">Dilara Flowers</h1>
+      <p class="tagline">Нежные пирожные моти, воздушный зефир ручной работы, цветы и букеты из зефира, а также камерные мастер-классы.</p>
+    </header>
+    <nav class="nav4" aria-label="Разделы кондитерской">
+      <a class="tile" href="#mochi">
+        <span class="num">01</span>
+        <strong>Моти</strong>
+        <span>Открыть подробную страницу →</span>
+      </a>
+      <a class="tile" href="#zephyr">
+        <span class="num">02</span>
+        <strong>Зефир</strong>
+        <span>Открыть подробную страницу →</span>
+      </a>
+      <a class="tile" href="#bouquets">
+        <span class="num">03</span>
+        <strong>Цветы и букеты из зефира</strong>
+        <span>Открыть подробную страницу →</span>
+      </a>
+      <a class="tile" href="#classes">
+        <span class="num">04</span>
+        <strong>Мастер-классы</strong>
+        <span>Расписание и подробности →</span>
+      </a>
+    </nav>
+  </section>
 
-  <footer class="panel" id="contacts">
-    <h3>Контакты Dilara Flowers</h3>
-    <p class="sub" style="margin-bottom:6px">Нажмите на значок — откроется приложение с контактом или звонок на <strong>+7 905 039-23-42</strong></p>
-    <div class="icon-row" id="contactsGrid"></div>
-  </footer>
-</div>
+  <section class="view panel" id="view-mochi">
+    <div class="topbar">
+      <a class="btn ghost" href="#home">← На главную</a>
+      <span class="kicker" style="margin:0">Dilara Flowers</span>
+    </div>
+    <h2>Моти</h2>
+    <p class="sub">Японские пирожные из нежного рисового теста со сливочным кремом и ягодно-фруктовой начинкой.</p>
+    <p class="detail-text">Готовим тесто из клейкой рисовой муки вручную, чтобы оболочка оставалась тонкой, мягкой и эластичной даже после охлаждения. Внутри — лёгкий взбитый крем и яркий центр из натурального пюре. Доступны наборы на 4, 6 и 9 штук.</p>
+    <div class="cards">
+      <article class="item">
+        <div><h3>Клубника — маскарпоне</h3><p>Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.</p></div>
+        <div class="price">от 960 ₽</div>
+        <a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Клубника — маскарпоне">Уточнить заказ</a>
+      </article>
+      <article class="item">
+        <div><h3>Манго — маракуйя</h3><p>Тропическая начинка и бархатистый крем с освежающим вкусом.</p></div>
+        <div class="price">от 1 040 ₽</div>
+        <a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Манго — маракуйя">Уточнить заказ</a>
+      </article>
+      <article class="item">
+        <div><h3>Фисташка — малина</h3><p>Ореховый крем на фисташковой пасте и малиновый конфи.</p></div>
+        <div class="price">от 1 120 ₽</div>
+        <a class="btn wa-order" href="https://wa.me" data-msg="Здравствуйте! Интересуют моти: Фисташка — малина">Уточнить заказ</a>
+      </article>
+    </div>
+  </section>
 
-<script>
-(function(){
-  var PHONE_DIGITS = "79050392342";
-  var TIKTOK_USER = "";
-
-  function openAppOrFallback(appUrl, fallbackUrl) {
-    var leftPage = false;
-    function onVis() {
-      if (document.hidden) leftPage = true;
-    }
-    document.addEventListener("visibilitychange", onVis);
-    window.location.href = appUrl;
-    setTimeout(function() {
-      document.removeEventListener("visibilitychange", onVis);
-      if (!leftPage && fallbackUrl) window.location.href = fallbackUrl;
-    }, 700);
-  }
-
-  var PAGES = {
-    mochi: {
-      title: "Моти",
-      subtitle: "Японские пирожные из нежного рисового теста со сливочным кремом и ягодно-фруктовой начинкой.",
-      story: "Готовим тесто из клейкой рисовой муки вручную, чтобы оболочка оставалась тонкой, мягкой и эластичной даже после охлаждения. Внутри — лёгкий взбитый крем и яркий центр из натурального пюре. Доступны наборы на 4, 6 и 9 штук; позже можно отредактировать состав, хранение и сроки предзаказа.",
-      items: [
-        { name: "Клубника — маскарпоне", desc: "Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.", price: "от 960 ₽" },
-        { name: "Манго — маракуйя", desc: "Тропическая начинка и бархатистый крем с освежающим вкусом.", price: "от 1 040 ₽" },
-        { name: "Фисташка — малина", desc: "Ореховый крем на фисташковой пасте и малиновый конфи.", price: "от 1 120 ₽" }
-      ]
-    },
-    zephyr: {
-      title: "Зефир",
-      subtitle: "Воздушный домашний зефир на яблочно-ягодном пюре с пониженным содержанием сахара.",
-      story: "Взбиваем массу на агар-агаре до устойчивых пиков и стабилизируем при комнатной температуре, чтобы каждый завиток держал форму и оставался нежным внутри. Собираем коробочки на 6, 9 и 12 штук в одном вкусе или ассорти.",
-      items: [
-        { name: "Яблоко — чёрная смородина", desc: "Плотный, бархатистый вкус с яркой ягодной свежестью.", price: "от 950 ₽" },
-        { name: "Малина — ваниль", desc: "Мягкий аромат летней малины и деликатная сладость.", price: "от 1 050 ₽" },
-        { name: "Вишня — бобы тонка", desc: "Десертное сочетание с лёгкой тёплой нотой пряности.", price: "от 1 150 ₽" }
-      ]
-    },
-    bouquets: {
-      title: "Цветы и букеты из зефира",
-      subtitle: "Съедобные розы, пионы, ранункулюсы и гортензия в букетах и шляпных коробках.",
-      story: "Каждый бутон отсаживается вручную и подбирается по оттенку под повод: от спокойной пастели до насыщенных ягодных тонов. Такой букет не вянет и заменяет сразу и цветы, и десерт к столу.",
-      items: [
-        { name: "Комплимент (7 цветов)", desc: "Небольшой букет из зефирных роз и гортензии для знака внимания.", price: "1 900 ₽" },
-        { name: "Пионовый сад (15 цветов)", desc: "Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.", price: "3 400 ₽" },
-        { name: "Шляпная коробка L", desc: "Авторская композиция для юбилея, свадьбы или семейного торжества.", price: "4 600 ₽" }
-      ]
-    },
-    classes: {
-      title: "Мастер-классы",
-      subtitle: "Камерные практические занятия в небольших группах до 6 человек.",
+  <section class="view panel" id="view-zephyr">
+    <div class="topbar">
+      <a class="btn ghost" href="#home">← На главную</a>
+      <span class="kicker" style="margin:0">Dilara Flowers</span>
+    </div>
+    <h2>Зефир</h2>
+    <p class="sub">Воздушный домашний зефир на яблочно-ягодном пюре с пониженным содержанием сахара.</p>
+    <p class="detail-text">Взбиваем массу на агар-агаре до устойчивых пиков и стабилизируем при комнатной температуре, чтобы каждый завиток держал форму и оставался нежным внутри. Собираем коробочки на 6, 9 и 12 штук в одном вкусе или ассорти.</p>
+    <div class="cards">
+      <article class="item">
+        <div><h3>Яблоко — чёрная смородина</h3><p>Плотный, бархатистый вкус с яркой ягодной свежестью.</p></div>
+        <div class="price">от 950 ₽</div>
 Используйте код с осторожностью.
-story: "На занятии разбираем выбор пюре и агар-агара, температуру сиропа, работу с кондитерскими насадками, тонировку лепестков и сборку композиции. Все ингредиенты, инструменты и упаковка включены, а готовую работу каждый участник забирает с собой.",
-schedule: [
-{ date: "Сб, 9 января · 12:00–15:00", name: "Базовый зефир и первые розы", desc: "Приготовление стабильной массы, работа с насадками и коробка на 9 штук.", price: "3 200 ₽" },
-{ date: "Вс, 17 января · 13:00–16:30", name: "Зефирные пионы и сборка букета", desc: "Отсадка раскрытых пионов, тонировка и упаковка букета в бумагу.", price: "4 100 ₽" },
-{ date: "Сб, 23 января · 14:00–17:00", name: "Цветочная шляпная коробка", desc: "Сочетание роз, ранункулюсов и листочков в единой цветовой гамме.", price: "4 500 ₽" }
-]
+Уточнить заказ
+
+
+Малина — ванильМягкий аромат летней малины и деликатная сладость.
+от 1 050 ₽
+Уточнить заказ
+
+
+Вишня — бобы тонкаДесертное сочетание с лёгкой тёплой нотой пряности.
+от 1 150 ₽
+Уточнить заказ
+
+← На главную
+Dilara Flowers
+
+Цветы и букеты из зефира
+Съедобные розы, пионы, ранункулюсы и гортензия в букетах и шляпных коробках.
+Каждый бутон отсаживается вручную и подбирается по оттенку под повод: от спокойной пастели до насыщенных ягодных тонов. Такой букет не вянет и заменяет сразу и цветы, и десерт к столу.
+Комплимент (7 цветов)Небольшой букет из зефирных роз и гортензии для знака внимания.
+1 900 ₽
+Уточнить заказ
+
+
+Пионовый сад (15 цветов)Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.
+3 400 ₽
+Уточнить заказ
+
+
+Шляпная коробка LАвторская композиция для юбилея, свадьбы или семейного торжества.
+4 600 ₽
+Уточнить заказ
+
+← На главную
+Dilara Flowers
+
+Мастер-классы
+Камерные практические занятия в небольших группах до 6 человек.
+Разбираем выбор пюре и агар-агара, температуру сиропа, работу с кондитерскими насадками, тонировку лепестков и сборку композиции. Все ингредиенты, инструменты и упаковка включены, а готовую работу каждый участник забирает с собой.
+Сб, 9 января · 12:00–15:00
+Базовый зефир и первые розы
+Приготовление стабильной массы, работа с насадками и коробка на 9 штук.
+
+Записаться · 3 200 ₽
+
+
+
+Вс, 17 января · 13:00–16:30
+Зефирные пионы и сборка букета
+Отсадка раскрытых пионов, тонировка и упаковка букета в бумагу.
+
+Записаться · 4 100 ₽
+
+
+
+Сб, 23 января · 14:00–17:00
+Цветочная шляпная коробка
+Сочетание роз, ранункулюсов и листочков в единой цветовой гамме.
+
+Записаться · 4 500 ₽
+
+Контакты Dilara Flowers
+Нажмите на значок — откроется приложение с контактом или звонок на +7 905 039-23-42
+WhatsApp
+
+
+
+Telegram
+
+
+
+Позвонить
+
+
+
+TikTok
+
+
+
+(function(){
+var PHONE = "79050392342";
+var TIKTOK_USER = "";
+var VALID = { home: 1, mochi: 1, zephyr: 1, bouquets: 1, classes: 1 };
+function openApp(appUrl, fallbackUrl) {
+var hidden = false;
+function onVis() {
+if (document.hidden) hidden = true;
 }
-};
-function renderHome() {
-return (
-'' +
-'Авторская кондитерская · Казань' +
-'Dilara Flowers' +
-'Нежные пирожные моти, воздушный зефир ручной работы, цветы и букеты из зефира, а также камерные мастер-классы.' +
-'' +
-'' +
-'01МотиОткрыть подробную страницу →' +
-'02ЗефирОткрыть подробную страницу →' +
-'03Цветы и букеты из зефираОткрыть подробную страницу →' +
-'04Мастер-классыРасписание и подробности →' +
-''
-);
+document.addEventListener("visibilitychange", onVis);
+window.location.href = appUrl;
+setTimeout(function() {
+document.removeEventListener("visibilitychange", onVis);
+if (!hidden && fallbackUrl) window.location.href = fallbackUrl;
+}, 700);
 }
-function renderDetail(key) {
-var page = PAGES[key];
-var body = "";
-if (page.schedule) {
-body = '' + page.schedule.map(function(s, idx) {
-return (
-'' +
-'' + s.date + '' + s.name + '' + s.desc + '' +
-'Записаться · ' + s.price + '' +
-''
-);
-}).join("") + '';
-} else {
-body = '' + page.items.map(function(it, idx) {
-return (
-'' +
-'' + it.name + '' + it.desc + '' +
-'' + it.price + '' +
-'Уточнить заказ' +
-''
-);
-}).join("") + '';
-}
-return (
-'' +
-'' +
-'← На главную' +
-'Dilara Flowers' +
-'' +
-'' + page.title + '' +
-'' + page.subtitle + '' +
-'' + page.story + '' +
-body +
-''
-);
-}
-function renderRoute() {
+function showRoute() {
 var key = window.location.hash.replace("#", "");
-var app = document.getElementById("app");
-app.innerHTML = PAGES[key] ? renderDetail(key) : renderHome();
+if (!VALID[key]) key = "home";
+var views = document.querySelectorAll(".view");
+for (var i = 0; i < views.length; i++) {
+views[i].classList.toggle("active", views[i].id === "view-" + key);
+}
 window.scrollTo(0, 0);
 }
-document.getElementById("app").addEventListener("click", function(e) {
-var btn = e.target.closest("[data-pick-type]");
-if (!btn) return;
-var page = PAGES[btn.dataset.key];
-var idx = Number(btn.dataset.idx);
-var msg = btn.dataset.pickType === "schedule"
-? "Здравствуйте! Хочу записаться на мастер-класс: " + page.schedule[idx].name
-: "Здравствуйте! Интересует: " + page.title + " — " + page.items[idx].name;
-var q = encodeURIComponent(msg);
-openAppOrFallback("whatsapp://send?phone=" + PHONE_DIGITS + "&text=" + q, "wa.me" + PHONE_DIGITS + "?text=" + q);
-});
-var contacts = [
-{
-id: "wa",
-cls: "ic-wa",
-label: "WhatsApp",
-href: "whatsapp://send?phone=" + PHONE_DIGITS,
-app: "whatsapp://send?phone=" + PHONE_DIGITS,
-fallback: "wa.me" + PHONE_DIGITS,
-svg: ''
-},
-{
-id: "tg",
-cls: "ic-tg",
-label: "Telegram",
-href: "tg://resolve?phone=" + PHONE_DIGITS,
-app: "tg://resolve?phone=" + PHONE_DIGITS,
-fallback: "t.me+" + PHONE_DIGITS,
-svg: ''
-},
-{
-id: "call",
-cls: "ic-call",
-label: "Позвонить",
-href: "tel:+" + PHONE_DIGITS,
-app: "tel:+" + PHONE_DIGITS,
-fallback: "tel:+" + PHONE_DIGITS,
-svg: ''
-},
-{
-id: "tt",
-cls: "ic-tt",
-label: "TikTok",
-href: TIKTOK_USER ? "tiktok.com@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
-app: TIKTOK_USER ? "snssdk1233://user/profile/@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
-fallback: TIKTOK_USER ? "tiktok.com@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
-svg: ''
-}
-];
-var grid = document.getElementById("contactsGrid");
-grid.innerHTML = contacts.map(function(c) {
-return '' + c.svg + '' + c.label + '';
-}).join("");
-grid.addEventListener("click", function(e) {
-var link = e.target.closest("[data-cid]");
-if (!link) return;
-var item = contacts.find(function(c) { return c.id === link.dataset.cid; });
-if (!item || item.app.indexOf("tel:") === 0) return;
+document.getElementById("btnWa").addEventListener("click", function(e) {
 e.preventDefault();
-openAppOrFallback(item.app, item.fallback);
+openApp("whatsapp://send?phone=" + PHONE, "wa.me" + PHONE);
 });
-window.addEventListener("hashchange", renderRoute);
-renderRoute();
+document.getElementById("btnTg").addEventListener("click", function(e) {
+e.preventDefault();
+openApp("tg://resolve?phone=" + PHONE, "t.me+" + PHONE);
+});
+document.getElementById("btnTt").addEventListener("click", function(e) {
+if (!TIKTOK_USER) return;
+e.preventDefault();
+openApp("snssdk1233://user/profile/@" + TIKTOK_USER, "tiktok.com@" + TIKTOK_USER);
+});
+document.addEventListener("click", function(e) {
+var orderLink = e.target.closest(".wa-order");
+if (!orderLink) return;
+e.preventDefault();
+var q = encodeURIComponent(orderLink.getAttribute("data-msg") || "");
+openApp("whatsapp://send?phone=" + PHONE + "&text=" + q, "wa.me" + PHONE + "?text=" + q);
+});
+window.addEventListener("hashchange", showRoute);
+showRoute();
 })();
