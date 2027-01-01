@@ -8,7 +8,7 @@ html
 <style>
 :root{
   --bg1:#fdf7f3;--bg2:#f6ebe4;--bg3:#efe9df;
-  --card:rgba(255,252,249,.88);
+  --card:rgba(255,252,249,.9);
   --bd:rgba(138,94,88,.18);
   --tx:#2f2222;--mu:#735c5a;
   --ac:#c56b78;--acs:rgba(197,107,120,.13);
@@ -28,7 +28,7 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
   position:relative;overflow:hidden;text-align:center;
   padding:clamp(42px,7vw,78px) 22px;
   border-radius:32px;border:1px solid var(--bd);
-  background:linear-gradient(135deg,rgba(255,253,251,.94),rgba(250,238,235,.88) 55%,rgba(241,245,238,.9));
+  background:linear-gradient(135deg,rgba(255,253,251,.95),rgba(250,238,235,.9) 55%,rgba(241,245,238,.92));
   box-shadow:var(--sh);margin-bottom:22px;
   animation:signIn .9s cubic-bezier(.22,1,.36,1) both;
 }
@@ -77,14 +77,14 @@ html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 h2{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(26px,3.8vw,38px)}
 h3{margin:0 0 6px;font-size:17px}
-.sub{margin:0 0 18px;color:var(--mu);font-size:15px;line-height:1.6}
+.sub{margin:0 0 16px;color:var(--mu);font-size:15px;line-height:1.6}
 .detail-text{margin:0 0 18px;font-size:15px;line-height:1.7;color:var(--tx)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .item{padding:18px;border-radius:18px;background:#fffdfb;border:1px solid var(--bd);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
 .item p{margin:0;font-size:14px;color:var(--mu);line-height:1.5}
 .price{font-weight:700;color:var(--ac);font-size:15px}
 
-.sched{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.sched{display:flex;flex-direction:column;gap:10px}
 .slot{
   display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
   padding:15px 18px;border-radius:18px;background:#fffdfb;border:1px solid var(--bd);
@@ -103,21 +103,21 @@ h3{margin:0 0 6px;font-size:17px}
 .btn:hover{opacity:.92}
 .btn:active{transform:scale(.96)}
 
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
-.c-link{
-  padding:14px 16px;border-radius:16px;background:#fffdfb;border:1px solid var(--bd);
-  color:var(--tx);text-decoration:none;display:flex;align-items:center;gap:12px;
-  transition:transform .14s,border-color .2s;
+.icon-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.icon-btn{
+  cursor:pointer;text-decoration:none;color:#fff;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:11px 16px;border-radius:16px;font-size:14px;font-weight:650;
+  box-shadow:0 8px 20px rgba(47,34,34,.14);
+  transition:transform .14s cubic-bezier(.22,1,.36,1),filter .2s;
 }
-.c-link:hover{transform:translateY(-2px);border-color:var(--ac)}
-.c-link:active{transform:scale(.97)}
-.c-ico{
-  width:40px;height:40px;border-radius:12px;flex:0 0 40px;
-  display:grid;place-items:center;background:var(--acs);color:var(--ac);font-weight:800;font-size:14px;
-}
-.c-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
-.c-meta strong{font-size:15px}
-.c-meta span{font-size:13px;color:var(--mu)}
+.icon-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn svg{width:20px;height:20px;flex:0 0 20px;fill:currentColor}
+.ic-wa{background:#25d366}
+.ic-tg{background:#229ed9}
+.ic-call{background:#2563eb}
+.ic-tt{background:#18181b}
 </style>
 </head>
 <body>
@@ -128,64 +128,64 @@ h3{margin:0 0 6px;font-size:17px}
 
   <footer class="panel" id="contacts">
     <h3>Контакты Dilara Flowers</h3>
-    <p class="sub" style="margin-bottom:8px">Нажмите на значок, чтобы открыть приложение с контактом или позвонить на <a href="tel:+79050392342" style="color:var(--ac);font-weight:700;text-decoration:none">+7 905 039-23-42</a></p>
-    <div class="contacts" id="contactsGrid"></div>
+    <p class="sub" style="margin-bottom:6px">Нажмите на значок — откроется приложение с контактом или звонок на <strong>+7 905 039-23-42</strong></p>
+    <div class="icon-row" id="contactsGrid"></div>
   </footer>
 </div>
 
 <script>
-(()=>{
-const PHONE_DISPLAY = "+7 905 039-23-42";
-const PHONE_DIGITS = "79050392342";
-const MAX_URL = "";
-const TIKTOK_USER = "";
+(function(){
+  var PHONE_DIGITS = "79050392342";
+  var TIKTOK_USER = "";
 
-function openAppOrFallback(appUrl, fallbackUrl) {
-  let leftPage = false;
-  const markHidden = () => { if (document.hidden) leftPage = true; };
-  document.addEventListener("visibilitychange", markHidden, { once: true });
-  location.href = appUrl;
-  setTimeout(() => {
-    document.removeEventListener("visibilitychange", markHidden);
-    if (!leftPage && fallbackUrl) location.href = fallbackUrl;
-  }, 700);
-}
+  function openAppOrFallback(appUrl, fallbackUrl) {
+    var leftPage = false;
+    function onVis() {
+      if (document.hidden) leftPage = true;
+    }
+    document.addEventListener("visibilitychange", onVis);
+    window.location.href = appUrl;
+    setTimeout(function() {
+      document.removeEventListener("visibilitychange", onVis);
+      if (!leftPage && fallbackUrl) window.location.href = fallbackUrl;
+    }, 700);
+  }
 
-const PAGES = {
-  mochi: {
-    title: "Моти",
-    subtitle: "Японские пирожные из нежного рисового теста со сливочным кремом и ягодно-фруктовой начинкой.",
-    story: "Готовим тесто из клейкой рисовой муки вручную, чтобы оболочка оставалась тонкой, мягкой и эластичной даже после охлаждения. Внутри — лёгкий взбитый крем и яркий центр из натурального пюре. Доступны наборы на 4, 6 и 9 штук; здесь можно позже дописать точный состав, условия хранения и сроки предзаказа.",
-    items: [
-      { name: "Клубника — маскарпоне", desc: "Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.", price: "от 960 ₽" },
-      { name: "Манго — маракуйя", desc: "Тропическая начинка и бархатистый крем с освежающим вкусом.", price: "от 1 040 ₽" },
-      { name: "Фисташка — малина", desc: "Ореховый крем на фисташковой пасте и малиновый конфи.", price: "от 1 120 ₽" }
-    ]
-  },
-  zephyr: {
-    title: "Зефир",
-    subtitle: "Воздушный домашний зефир на яблочно-ягодном пюре с пониженным содержанием сахара.",
-    story: "Взбиваем массу на агар-агаре до устойчивых пиков и стабилизируем при комнатной температуре, чтобы каждый завиток держал форму и оставался нежным внутри. Собираем коробочки на 6, 9 и 12 штук в одном вкусе или ассорти. Позже сюда можно добавить описание упаковки и варианты под праздники.",
-    items: [
-      { name: "Яблоко — чёрная смородина", desc: "Плотный, бархатистый вкус с яркой ягодной свежестью.", price: "от 950 ₽" },
-      { name: "Малина — ваниль", desc: "Мягкий аромат летней малины и деликатная сладость.", price: "от 1 050 ₽" },
-      { name: "Вишня — бобы тонка", desc: "Десертное сочетание с лёгкой тёплой нотой пряности.", price: "от 1 150 ₽" }
-    ]
-  },
-  bouquets: {
-    title: "Цветы и букеты из зефира",
-    subtitle: "Съедобные розы, пионы, ранункулюсы и гортензия в букетах и шляпных коробках.",
-    story: "Каждый бутон отсаживается вручную и подбирается по оттенку под повод: от спокойной пастели до насыщенных ягодных тонов. Такой букет не вянет и заменяет сразу и цветы, и десерт к столу. Здесь можно позже отредактировать размеры, диаметры коробок и сроки изготовления.",
-    items: [
-      { name: "Комплимент (7 цветов)", desc: "Небольшой букет из зефирных роз и гортензии для знака внимания.", price: "1 900 ₽" },
-      { name: "Пионовый сад (15 цветов)", desc: "Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.", price: "3 400 ₽" },
+  var PAGES = {
+    mochi: {
+      title: "Моти",
+      subtitle: "Японские пирожные из нежного рисового теста со сливочным кремом и ягодно-фруктовой начинкой.",
+      story: "Готовим тесто из клейкой рисовой муки вручную, чтобы оболочка оставалась тонкой, мягкой и эластичной даже после охлаждения. Внутри — лёгкий взбитый крем и яркий центр из натурального пюре. Доступны наборы на 4, 6 и 9 штук; позже можно отредактировать состав, хранение и сроки предзаказа.",
+      items: [
+        { name: "Клубника — маскарпоне", desc: "Сливочный мусс и центр из спелой клубники с лёгкой кислинкой.", price: "от 960 ₽" },
+        { name: "Манго — маракуйя", desc: "Тропическая начинка и бархатистый крем с освежающим вкусом.", price: "от 1 040 ₽" },
+        { name: "Фисташка — малина", desc: "Ореховый крем на фисташковой пасте и малиновый конфи.", price: "от 1 120 ₽" }
+      ]
+    },
+    zephyr: {
+      title: "Зефир",
+      subtitle: "Воздушный домашний зефир на яблочно-ягодном пюре с пониженным содержанием сахара.",
+      story: "Взбиваем массу на агар-агаре до устойчивых пиков и стабилизируем при комнатной температуре, чтобы каждый завиток держал форму и оставался нежным внутри. Собираем коробочки на 6, 9 и 12 штук в одном вкусе или ассорти.",
+      items: [
+        { name: "Яблоко — чёрная смородина", desc: "Плотный, бархатистый вкус с яркой ягодной свежестью.", price: "от 950 ₽" },
+        { name: "Малина — ваниль", desc: "Мягкий аромат летней малины и деликатная сладость.", price: "от 1 050 ₽" },
+        { name: "Вишня — бобы тонка", desc: "Десертное сочетание с лёгкой тёплой нотой пряности.", price: "от 1 150 ₽" }
+      ]
+    },
+    bouquets: {
+      title: "Цветы и букеты из зефира",
+      subtitle: "Съедобные розы, пионы, ранункулюсы и гортензия в букетах и шляпных коробках.",
+      story: "Каждый бутон отсаживается вручную и подбирается по оттенку под повод: от спокойной пастели до насыщенных ягодных тонов. Такой букет не вянет и заменяет сразу и цветы, и десерт к столу.",
+      items: [
+        { name: "Комплимент (7 цветов)", desc: "Небольшой букет из зефирных роз и гортензии для знака внимания.", price: "1 900 ₽" },
+        { name: "Пионовый сад (15 цветов)", desc: "Пышная сборка в пудрово-зелёной гамме с декоративной зеленью.", price: "3 400 ₽" },
+        { name: "Шляпная коробка L", desc: "Авторская композиция для юбилея, свадьбы или семейного торжества.", price: "4 600 ₽" }
+      ]
+    },
+    classes: {
+      title: "Мастер-классы",
+      subtitle: "Камерные практические занятия в небольших группах до 6 человек.",
 Используйте код с осторожностью.
-{ name: "Шляпная коробка L", desc: "Авторская композиция для юбилея, свадьбы или семейного торжества.", price: "4 600 ₽" }
-]
-},
-classes: {
-title: "Мастер-классы",
-subtitle: "Камерные практические занятия в небольших группах до 6 человек.",
 story: "На занятии разбираем выбор пюре и агар-агара, температуру сиропа, работу с кондитерскими насадками, тонировку лепестков и сборку композиции. Все ингредиенты, инструменты и упаковка включены, а готовую работу каждый участник забирает с собой.",
 schedule: [
 { date: "Сб, 9 января · 12:00–15:00", name: "Базовый зефир и первые розы", desc: "Приготовление стабильной массы, работа с насадками и коробка на 9 штук.", price: "3 200 ₽" },
@@ -195,100 +195,120 @@ schedule: [
 }
 };
 function renderHome() {
-return `
-Авторская кондитерская · Казань
-Dilara Flowers
-Нежные пирожные моти, воздушный зефир ручной работы, цветы и букеты из зефира, а также камерные мастер-классы.
-01МотиОткрыть подробную страницу →
-02ЗефирОткрыть подробную страницу →
-03Цветы и букеты из зефираОткрыть подробную страницу →
-04Мастер-классыРасписание и подробности →
-`;
+return (
+'' +
+'Авторская кондитерская · Казань' +
+'Dilara Flowers' +
+'Нежные пирожные моти, воздушный зефир ручной работы, цветы и букеты из зефира, а также камерные мастер-классы.' +
+'' +
+'' +
+'01МотиОткрыть подробную страницу →' +
+'02ЗефирОткрыть подробную страницу →' +
+'03Цветы и букеты из зефираОткрыть подробную страницу →' +
+'04Мастер-классыРасписание и подробности →' +
+''
+);
 }
 function renderDetail(key) {
-const page = PAGES[key];
-const body = page.schedule
-? <div class="sched">${page.schedule.map(s => 
-
-
-${s.date}
-${s.name}
-${s.desc}
-
-<button class="btn" type="button" data-wa-msg="Здравствуйте! Хочу записаться на мастер-класс: ${s.name.replace(/"/g, """)}">Записаться · ${s.price}
-).join("")}</div>
-: <div class="cards">${page.items.map(it => 
-
-${it.name}${it.desc}
-${it.price}
-<button class="btn" type="button" data-wa-msg="Здравствуйте! Интересует: ${(page.title + " — " + it.name).replace(/"/g, """)}">Уточнить заказ
-).join("")}</div>;
-return `
-← На главную
-Dilara Flowers
-
-${page.title}
-${page.subtitle}
-${page.story}
-${body}
-`;
+var page = PAGES[key];
+var body = "";
+if (page.schedule) {
+body = '' + page.schedule.map(function(s, idx) {
+return (
+'' +
+'' + s.date + '' + s.name + '' + s.desc + '' +
+'Записаться · ' + s.price + '' +
+''
+);
+}).join("") + '';
+} else {
+body = '' + page.items.map(function(it, idx) {
+return (
+'' +
+'' + it.name + '' + it.desc + '' +
+'' + it.price + '' +
+'Уточнить заказ' +
+''
+);
+}).join("") + '';
+}
+return (
+'' +
+'' +
+'← На главную' +
+'Dilara Flowers' +
+'' +
+'' + page.title + '' +
+'' + page.subtitle + '' +
+'' + page.story + '' +
+body +
+''
+);
 }
 function renderRoute() {
-const key = location.hash.replace("#", "");
-document.getElementById("app").innerHTML = PAGES[key] ? renderDetail(key) : renderHome();
-window.scrollTo({ top: 0, behavior: "instant" });
+var key = window.location.hash.replace("#", "");
+var app = document.getElementById("app");
+app.innerHTML = PAGES[key] ? renderDetail(key) : renderHome();
+window.scrollTo(0, 0);
 }
-document.getElementById("app").addEventListener("click", e => {
-const btn = e.target.closest("[data-wa-msg]");
+document.getElementById("app").addEventListener("click", function(e) {
+var btn = e.target.closest("[data-pick-type]");
 if (!btn) return;
-const q = encodeURIComponent(btn.dataset.waMsg);
-openAppOrFallback(whatsapp://send?phone=${PHONE_DIGITS}&text=${q}, https://wa.me{PHONE_DIGITS}?text=${q});
+var page = PAGES[btn.dataset.key];
+var idx = Number(btn.dataset.idx);
+var msg = btn.dataset.pickType === "schedule"
+? "Здравствуйте! Хочу записаться на мастер-класс: " + page.schedule[idx].name
+: "Здравствуйте! Интересует: " + page.title + " — " + page.items[idx].name;
+var q = encodeURIComponent(msg);
+openAppOrFallback("whatsapp://send?phone=" + PHONE_DIGITS + "&text=" + q, "wa.me" + PHONE_DIGITS + "?text=" + q);
 });
-const contacts = [
-{
-id: "tg",
-ico: "TG",
-title: "Мы в Telegram",
-sub: PHONE_DISPLAY,
-href: tg://resolve?phone=${PHONE_DIGITS},
-app: tg://resolve?phone=${PHONE_DIGITS},
-fallback: https://t.me{PHONE_DIGITS}
-},
+var contacts = [
 {
 id: "wa",
-ico: "WA",
-title: "Мы в WhatsApp",
-sub: PHONE_DISPLAY,
-href: whatsapp://send?phone=${PHONE_DIGITS},
-app: whatsapp://send?phone=${PHONE_DIGITS},
-fallback: https://wa.me{PHONE_DIGITS}
+cls: "ic-wa",
+label: "WhatsApp",
+href: "whatsapp://send?phone=" + PHONE_DIGITS,
+app: "whatsapp://send?phone=" + PHONE_DIGITS,
+fallback: "wa.me" + PHONE_DIGITS,
+svg: ''
 },
 {
-id: "max",
-ico: "MX",
-title: "Max (Mars) / звонок",
-sub: PHONE_DISPLAY,
-href: MAX_URL || tel:+${PHONE_DIGITS},
-app: MAX_URL || tel:+${PHONE_DIGITS},
-fallback: tel:+${PHONE_DIGITS}
+id: "tg",
+cls: "ic-tg",
+label: "Telegram",
+href: "tg://resolve?phone=" + PHONE_DIGITS,
+app: "tg://resolve?phone=" + PHONE_DIGITS,
+fallback: "t.me+" + PHONE_DIGITS,
+svg: ''
+},
+{
+id: "call",
+cls: "ic-call",
+label: "Позвонить",
+href: "tel:+" + PHONE_DIGITS,
+app: "tel:+" + PHONE_DIGITS,
+fallback: "tel:+" + PHONE_DIGITS,
+svg: ''
 },
 {
 id: "tt",
-ico: "TT",
-title: "Мы в TikTok",
-sub: TIKTOK_USER ? @${TIKTOK_USER} : Позвонить: ${PHONE_DISPLAY},
-href: TIKTOK_USER ? https://tiktok.com{TIKTOK_USER} : tel:+${PHONE_DIGITS},
-app: TIKTOK_USER ? snssdk1233://user/profile/@${TIKTOK_USER} : tel:+${PHONE_DIGITS},
-fallback: TIKTOK_USER ? https://tiktok.com{TIKTOK_USER} : tel:+${PHONE_DIGITS}
+cls: "ic-tt",
+label: "TikTok",
+href: TIKTOK_USER ? "tiktok.com@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
+app: TIKTOK_USER ? "snssdk1233://user/profile/@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
+fallback: TIKTOK_USER ? "tiktok.com@" + TIKTOK_USER : "tel:+" + PHONE_DIGITS,
+svg: ''
 }
 ];
-const grid = document.getElementById("contactsGrid");
-grid.innerHTML = contacts.map(c =>  <a class="c-link" href="${c.href}" data-cid="${c.id}"> <span class="c-ico">${c.ico}</span> <span class="c-meta"><strong>${c.title}</strong><span>${c.sub}</span></span> </a>).join("");
-grid.addEventListener("click", e => {
-const link = e.target.closest("[data-cid]");
+var grid = document.getElementById("contactsGrid");
+grid.innerHTML = contacts.map(function(c) {
+return '' + c.svg + '' + c.label + '';
+}).join("");
+grid.addEventListener("click", function(e) {
+var link = e.target.closest("[data-cid]");
 if (!link) return;
-const item = contacts.find(c => c.id === link.dataset.cid);
-if (!item || item.app.startsWith("tel:")) return;
+var item = contacts.find(function(c) { return c.id === link.dataset.cid; });
+if (!item || item.app.indexOf("tel:") === 0) return;
 e.preventDefault();
 openAppOrFallback(item.app, item.fallback);
 });
