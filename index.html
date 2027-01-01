@@ -3,51 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Тихий свет — Ислам и Православие</title>
+<title>Тихий свет — живые источники</title>
 <style>
-:root{
-  --bg:#f6f1ea;--card:#fffdf9;--card2:#fbf7f1;
-  --bd:rgba(60,50,40,.12);--tx:#241d18;--mu:#7d6f63;
-  --ac:#1f7a5c;--acs:rgba(31,122,92,.12);--gold:#c19a4b;
-  --r:22px;--sh:0 14px 34px rgba(60,50,40,.10);
-}
+:root{--bg:#f6f1ea;--card:#fffdf9;--card2:#fbf7f1;--bd:rgba(60,50,40,.12);--tx:#241d18;--mu:#7d6f63;--ac:#1f7a5c;--acs:rgba(31,122,92,.12);--r:22px;--sh:0 14px 34px rgba(60,50,40,.10)}
 body[data-tradition=orthodox]{--ac:#b8862e;--acs:rgba(184,134,46,.14)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--tx);background:var(--bg)}
-.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:14px 14px 92px;position:relative}
+.wrap{max-width:480px;margin:0 auto;min-height:100vh;padding:14px 14px 92px}
 .view{display:none}.view.active{display:block;animation:in .28s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-/* ЛЭНДИНГ */
-.pick{padding:28px 4px 10px;text-align:center}
-.pick h1{font-size:30px;margin:0 0 8px;letter-spacing:-.02em}
+/* ФОН ХРАМА НА ЛЭНДИНГЕ */
+.landing-bg{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.landing-bg img{width:100%;height:100%;object-fit:cover;filter:blur(2px) saturate(1.05);transform:scale(1.06);opacity:0;transition:opacity .9s ease}
+.landing-bg img.vis{opacity:1}
+.landing-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(246,241,234,.55),rgba(246,241,234,.86) 60%,rgba(246,241,234,.96))}
+.landing-cap{position:fixed;left:0;right:0;bottom:14px;z-index:-1;text-align:center;font-size:11px;color:var(--mu);letter-spacing:.04em}
+
+.pick{padding:28px 4px 10px;text-align:center;position:relative}
+.pick h1{font-size:30px;margin:0 0 8px}
 .pick p{color:var(--mu);font-size:14px;line-height:1.55;margin:0 0 22px}
 .pick-grid{display:grid;gap:14px}
-.pick-card{position:relative;overflow:hidden;border:1px solid var(--bd);border-radius:26px;padding:24px 20px;text-align:left;cursor:pointer;background:var(--card);box-shadow:var(--sh);transition:transform .16s,border-color .2s}
+.pick-card{border:1px solid var(--bd);border-radius:26px;padding:24px 20px;text-align:left;cursor:pointer;background:rgba(255,253,249,.92);backdrop-filter:blur(6px);box-shadow:var(--sh);transition:transform .16s,border-color .2s}
 .pick-card:active{transform:scale(.98)}
 .pick-card:hover{border-color:var(--ac)}
 .pick-card .sym{font-size:34px;margin-bottom:8px;display:block}
 .pick-card b{font-size:20px;display:block;margin-bottom:4px}
 .pick-card span{font-size:13px;color:var(--mu);line-height:1.5}
-.pick-card::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(31,122,92,.14),transparent 70%)}
-body[data-tradition=orthodox] .pick-card::after{background:radial-gradient(circle,rgba(184,134,46,.16),transparent 70%)}
-
-/* ХЕДЕР */
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:6px 2px 12px}
-.loc{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:4px}
-.date{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
-.avatar{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;cursor:pointer;font-size:16px}
-
-/* КАРТОЧКА ГЛАВНОЙ МОЛИТВЫ */
-.hero{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px;position:relative;overflow:hidden}
+.loc{font-size:12px;color:var(--mu)}
+.date{font-size:22px;font-weight:700;margin-top:2px}
+.avatar{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.hero{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px;box-shadow:var(--sh);margin-bottom:14px;position:relative}
 .hero .k{font-size:13px;color:var(--mu);font-weight:600}
-.hero .t{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px}
+.hero .t{font-size:30px;font-weight:800;margin:4px 0 2px}
 .hero .s{font-size:12px;color:var(--mu)}
 .hero .bar{height:6px;border-radius:99px;background:rgba(60,50,40,.10);margin-top:12px;overflow:hidden}
 .hero .bar i{display:block;height:100%;background:var(--ac);border-radius:99px;transition:width .4s}
-.hero .moon{position:absolute;right:14px;top:16px;font-size:44px;opacity:.16}
-
-/* ТАЙМЛАЙН */
 .tl{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:6px 14px;box-shadow:var(--sh);margin-bottom:14px}
 .tl-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(60,50,40,.08)}
 .tl-row:last-child{border-bottom:none}
@@ -58,24 +50,6 @@ body[data-tradition=orthodox] .pick-card::after{background:radial-gradient(circl
 .tl-row .nm small{display:block;font-weight:400;color:var(--mu);font-size:12px;margin-top:2px}
 .tl-row .st{font-size:12px;color:var(--mu)}
 .tl-row.done .st{color:var(--ac);font-weight:700}
-
-/* СЕТКА РАЗДЕЛОВ */
-.grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.gbtn{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 6px;text-align:center;cursor:pointer;box-shadow:0 6px 16px rgba(60,50,40,.06);transition:transform .14s,border-color .2s}
-.gbtn:active{transform:scale(.95)}
-.gbtn:hover{border-color:var(--ac)}
-.gbtn .ic{font-size:20px;display:block;margin-bottom:4px}
-.gbtn span{font-size:11px;color:var(--mu);line-height:1.2;display:block}
-
-/* ДЕЙЛИ-КАРТОЧКА */
-.daily{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
-.daily .lbl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);font-weight:800;margin-bottom:6px}
-.daily h3{margin:0 0 6px;font-size:16px}
-.daily p{margin:0;font-size:13px;color:var(--mu);line-height:1.55}
-.daily .play{margin-top:10px;display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;border:none;border-radius:12px;padding:9px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.daily .play:active{transform:scale(.96)}
-
-/* ПАНЕЛИ РАЗДЕЛОВ */
 .panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
 .panel h2{margin:0 0 4px;font-size:20px}
 .panel .sub{color:var(--mu);font-size:13px;line-height:1.5;margin:0 0 12px}
@@ -84,105 +58,94 @@ body[data-tradition=orthodox] .pick-card::after{background:radial-gradient(circl
 .tab.act{background:var(--acs);border-color:var(--ac);color:var(--tx);font-weight:700}
 .item{border:1px solid var(--bd);background:var(--card2);border-radius:16px;padding:14px;margin-bottom:10px}
 .item h3{margin:0 0 4px;font-size:15px}
-.item .ar{font-family:"Times New Roman",serif;font-size:20px;line-height:1.9;direction:rtl;text-align:right;margin:6px 0;color:var(--tx)}
+.item .ar{font-family:"Times New Roman",serif;font-size:20px;line-height:1.9;direction:rtl;text-align:right;margin:6px 0}
 .item .tr{font-size:13px;color:var(--mu);font-style:italic;margin:4px 0}
 .item .ru{font-size:13.5px;line-height:1.55;margin:4px 0 0}
 .item .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .mini{border:1px solid var(--bd);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700;color:var(--tx);cursor:pointer}
 .mini.pri{background:var(--ac);color:#fff;border-color:transparent}
-.mini:active{transform:scale(.96)}
-
-/* НИЖНЯЯ НАВИГАЦИЯ */
 .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,249,.94);backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:flex;justify-content:space-around;padding:8px 6px 10px;max-width:480px;margin:0 auto;z-index:20}
 .nav button{background:none;border:none;font:inherit;font-size:10.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 8px;border-radius:10px}
 .nav button .ic{font-size:17px}
 .nav button.act{color:var(--ac);font-weight:800}
-
-/* ПЛЕЕР */
 .player{position:fixed;left:10px;right:10px;bottom:78px;max-width:460px;margin:0 auto;background:#fff;border:1px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:10px 12px;display:none;align-items:center;gap:10px;z-index:25}
 .player.vis{display:flex}
 .player .pi{flex:1;min-width:0}
 .player .pi b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .player .pi span{font-size:11px;color:var(--mu)}
 .player button{border:1px solid var(--bd);background:var(--card2);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
-
 .loader{font-size:13px;color:var(--mu);padding:10px 0}
 </style>
 </head>
 <body data-tradition="islam">
+
+<!-- ФОН ХРАМА ДЛЯ ЛЭНДИНГА -->
+<div class="landing-bg" id="landingBg"><img id="landingImg" alt="" referrerpolicy="no-referrer"></div>
+<div class="landing-cap" id="landingCap"></div>
+
 <div class="wrap">
 
-  <!-- ВЫБОР ТРАДИЦИИ -->
-  <section class="view active" id="view-pick">
-    <div class="pick">
-      <h1>Тихий свет</h1>
-      <p>Выберите традицию — интерфейс, молитвы, расписание и озвучка подстроятся под ваш выбор и город.</p>
-      <div class="pick-grid">
-        <button class="pick-card" data-pick="islam">
-          <span class="sym">☪</span>
-          <b>Ислам</b>
-          <span>Намазы, арабский текст с транслитерацией и переводом, аудио чтецов, Daily Qur'an.</span>
-        </button>
-        <button class="pick-card" data-pick="orthodox">
-          <span class="sym">☦</span>
-          <b>Православие</b>
-          <span>Молитвослов, правило дня, Библия, аудио молитв и чтений, календарь.</span>
-        </button>
-      </div>
+<section class="view active" id="view-pick">
+  <div class="pick">
+    <h1>Тихий свет</h1>
+    <p>Выберите традицию. На фоне — храм вашего города, подобранный по IP и меняющийся каждый день.</p>
+    <div class="pick-grid">
+      <button class="pick-card" data-pick="islam">
+        <span class="sym">☪</span>
+        <b>Ислам</b>
+        <span>Коран (арабский + перевод + аудио), расписание намазов по городу, новости.</span>
+      </button>
+      <button class="pick-card" data-pick="orthodox">
+        <span class="sym">☦</span>
+        <b>Православие</b>
+        <span>Библия (синодальный перевод), молитвы, правило дня, новости.</span>
+      </button>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ГЛАВНАЯ -->
-  <section class="view" id="view-day">
-    <div class="top">
-      <div>
-        <div class="loc">📍 <span id="locLbl">Определяем город…</span></div>
-        <div class="date" id="dateLbl">—</div>
-      </div>
-      <div class="avatar" id="btnSettings">⚙</div>
-    </div>
-    <div id="dayContent"><div class="loader">Загрузка…</div></div>
-  </section>
+<section class="view" id="view-day">
+  <div class="top">
+    <div><div class="loc">📍 <span id="locLbl">Определяем город…</span></div><div class="date" id="dateLbl">—</div></div>
+    <div class="avatar" id="btnSettings">⚙</div>
+  </div>
+  <div id="dayContent"><div class="loader">Загрузка…</div></div>
+</section>
 
-  <!-- ТЕКСТЫ -->
-  <section class="view" id="view-texts">
-    <div class="panel">
-      <h2 id="textsTitle">Тексты</h2>
-      <p class="sub" id="textsSub">—</p>
-      <div class="tabs" id="textsTabs"></div>
-      <div id="textsContent"><div class="loader">Загрузка…</div></div>
-    </div>
-  </section>
+<section class="view" id="view-texts">
+  <div class="panel">
+    <h2 id="textsTitle">Тексты</h2>
+    <p class="sub" id="textsSub">—</p>
+    <div class="tabs" id="textsTabs"></div>
+    <div id="textsContent"><div class="loader">Загрузка…</div></div>
+  </div>
+</section>
 
-  <!-- ТРЕКЕР -->
-  <section class="view" id="view-track">
-    <div class="panel">
-      <h2>Трекер дня</h2>
-      <p class="sub">Отмечайте выполненные молитвы и чтения — прогресс сохраняется.</p>
-      <div id="trackContent"></div>
-    </div>
-  </section>
+<section class="view" id="view-news">
+  <div class="panel">
+    <h2>Новости</h2>
+    <p class="sub" id="newsSub">—</p>
+    <div id="newsContent"><div class="loader">Загрузка…</div></div>
+  </div>
+</section>
 
-  <!-- НАСТРОЙКИ -->
-  <section class="view" id="view-set">
-    <div class="panel">
-      <h2>Настройки</h2>
-      <p class="sub">Язык интерфейса, озвучка, город и традиция.</p>
-      <div id="setContent"></div>
-    </div>
-  </section>
+<section class="view" id="view-set">
+  <div class="panel">
+    <h2>Настройки</h2>
+    <p class="sub">Город, традиция, озвучка.</p>
+    <div id="setContent"></div>
+  </div>
+</section>
 
 </div>
 
-<!-- НИЖНЯЯ НАВИГАЦИЯ -->
 <nav class="nav" id="nav">
-  <button data-go="day" class="act"><span class="ic">🕌</span>День</button>
+  <button data-go="day" class="act"><span class="ic">🏛</span>День</button>
   <button data-go="texts"><span class="ic">📖</span>Тексты</button>
-  <button data-go="track"><span class="ic">📈</span>Трекер</button>
+  <button data-go="news"><span class="ic">📰</span>Новости</button>
   <button data-go="set"><span class="ic">👤</span>Профиль</button>
 </nav>
 
-<!-- ПЛЕЕР -->
 <div class="player" id="player">
   <div class="pi"><b id="pTitle">—</b><span id="pSub">Аудио</span></div>
   <button id="pPause">⏸</button>
@@ -193,253 +156,267 @@ body[data-tradition=orthodox] .pick-card::after{background:radial-gradient(circl
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
-const KEY="quiet_light_v5";
+const KEY="quiet_light_live_v2";
+const TTL=3*3600*1000;
 
-/* ================= ЯЗЫКИ ================= */
-const I18N={
-  ru:{day:"День",texts:"Тексты",track:"Трекер",profile:"Профиль",prayers:"Молитвы",scripture:"Писание",audio:"Аудио",schedule:"Расписание",settings:"Настройки"},
-  en:{day:"Day",texts:"Texts",track:"Tracker",profile:"Profile",prayers:"Prayers",scripture:"Scripture",audio:"Audio",schedule:"Schedule",settings:"Settings"},
-  ar:{day:"اليوم",texts:"النصوص",track:"المتابعة",profile:"الملف",prayers:"الأدعية",scripture:"القرآن",audio:"الصوت",schedule:"المواقيت",settings:"الإعدادات"},
-  tr:{day:"Gün",texts:"Metinler",track:"Takip",profile:"Profil",prayers:"Dualar",scripture:"Kutsal",audio:"Ses",schedule:"Vakitler",settings:"Ayarlar"}
+const cache={
+  get(k){try{const o=JSON.parse(localStorage.getItem(KEY)||"{}")[k];if(o&&Date.now()-o.t<TTL)return o.v}catch{}return null},
+  set(k,v){try{const all=JSON.parse(localStorage.getItem(KEY)||"{}");all[k]={t:Date.now(),v};localStorage.setItem(KEY,JSON.stringify(all))}catch{}}
 };
+let state=(()=>{try{return JSON.parse(localStorage.getItem("ql_state")||"null")||{tradition:null,city:"Казань",voice:"audio"}}catch{return{tradition:null,city:"Казань",voice:"audio"}}})();
+const save=()=>localStorage.setItem("ql_state",JSON.stringify(state));
 
-/* ================= ДАННЫЕ ================= */
-const DATA={
-  islam:{
-    name:"Ислам",
-    prayers:[
-      {id:"fajr",name:"Фаджр",ar:"الفَجْر",time:"05:12"},
-      {id:"sunrise",name:"Восход",ar:"الشُّرُوق",time:"06:54"},
-      {id:"dhuhr",name:"Зухр",ar:"الظُّهْر",time:"12:14"},
-      {id:"asr",name:"Аср",ar:"العَصْر",time:"14:41"},
-      {id:"maghrib",name:"Магриб",ar:"المَغْرِب",time:"16:02"},
-      {id:"isha",name:"Иша",ar:"العِشَاء",time:"17:38"}
-    ],
-    texts:[
-      {cat:"prayers",title:"Дуа перед делом",ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",tr:"Бисмилляхи-р-Рахмани-р-Рахим",ru:"С именем Аллаха Милостивого, Милосердного.",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"},
-      {cat:"prayers",title:"Дуа о знании",ar:"رَبِّ زِدْنِي عِلْمًا",tr:"Рабби зидни ‘ильма",ru:"Господи, увеличь мои знания.",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/20.mp3"},
-      {cat:"prayers",title:"Дуа о терпении",ar:"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا",tr:"Раббана африг ‘аляйна сабра",ru:"Господь наш, даруй нам терпение.",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3"},
-      {cat:"scripture",title:"Аль-Фатиха",ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",tr:"Альхамду лилляхи Раббиль-‘алямин",ru:"Хвала Аллаху, Господу миров.",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"},
-      {cat:"scripture",title:"Аль-Ихляс",ar:"قُلْ هُوَ اللَّهُ أَحَدٌ",tr:"Куль хува-Ллаху Ахад",ru:"Скажи: «Он — Аллах Единый».",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3"},
-      {cat:"scripture",title:"Аль-Фаляк",ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",tr:"Куль а‘узу би-Раббиль-фаляк",ru:"Скажи: «Прибегаю к защите Господа рассвета».",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3"},
-      {cat:"scripture",title:"Ан-Нас",ar:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",tr:"Куль а‘узу би-Раббин-нас",ru:"Скажи: «Прибегаю к защите Господа людей».",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3"}
-    ],
-    daily:{title:"Daily Qur'an · Аль-Фатиха",text:"Хвала Аллаху, Господу миров, Милостивому, Милосердному, Властелину Дня воздаяния.",audio:"https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3"}
-  },
-  orthodox:{
-    name:"Православие",
-    prayers:[
-      {id:"morning",name:"Утреннее правило",time:"07:00"},
-      {id:"midday",name:"Дневное чтение",time:"13:00"},
-      {id:"evening",name:"Вечернее правило",time:"21:30"}
-    ],
-    texts:[
-      {cat:"prayers",title:"Иисусова молитва",ru:"Господи Иисусе Христе, Сыне Божий, помилуй мя, грешнаго.",audio:"https://azbyka.ru/audio/molitvy/ierusalimskaya.mp3"},
-      {cat:"prayers",title:"Царю Небесный",ru:"Царю Небесный, Утешителю, Душе истины, Иже везде сый и вся исполняяй, прииди и вселися в ны.",audio:""},
-      {cat:"prayers",title:"Молитва Оптинских старцев",ru:"Господи, дай мне с душевным спокойствием встретить всё, что принесёт мне наступающий день.",audio:""},
-      {cat:"scripture",title:"Псалом 22",ru:"Господь — Пастырь мой; я ни в чем не буду нуждаться.",audio:""},
-      {cat:"scripture",title:"Матфея 5",ru:"Блаженны миротворцы, ибо они будут наречены сынами Божиими.",audio:""},
-      {cat:"scripture",title:"Иоанна 3",ru:"Так возлюбил Бог мир, что отдал Сына Своего Единородного.",audio:""}
-    ],
-    daily:{title:"Daily Reflection · Псалом 22",text:"Господь — Пастырь мой; я ни в чем не буду нуждаться: Он покоит меня на злачных пажитях.",audio:""}
-  }
-};
-
-/* ================= СОСТОЯНИЕ ================= */
-let state=(()=>{
-  try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s||{tradition:null,lang:"ru",city:"Казань",done:{},voice:"auto"}}
-  catch{return{tradition:null,lang:"ru",city:"Казань",done:{},voice:"auto"}}
-})();
-const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
-
-/* ================= ГЕО ================= */
-async function geo(){
-  try{
-    const r=await fetch("https://ipapi.co/json/");
-    if(r.ok){const d=await r.json();if(d.city){state.city=d.city;save();return d.city}}
-  }catch{}
-  return state.city||"Казань";
+/* ---------- ГЕО ---------- */
+async function detectGeo(){
+  const c=cache.get("geo");if(c)return c;
+  const providers=[
+    async()=>{const r=await fetch("https://ipapi.co/json/");if(!r.ok)throw 0;const d=await r.json();return{city:d.city,lat:d.latitude,lon:d.longitude,country:d.country_name}},
+    async()=>{const r=await fetch("https://ipwho.is/");if(!r.ok)throw 0;const d=await r.json();if(!d.success)throw 0;return{city:d.city,lat:d.latitude,lon:d.longitude,country:d.country}},
+    async()=>{const r=await fetch("https://ipinfo.io/json");if(!r.ok)throw 0;const d=await r.json();const[lat,lon]=(d.loc||"0,0").split(",").map(Number);return{city:d.city,lat,lon,country:d.country}}
+  ];
+  for(const p of providers){try{const g=await p();if(g.city&&g.lat){cache.set("geo",g);return g}}catch{}}
+  return{city:"Казань",lat:55.7961,lon:49.1064,country:"Россия"};
 }
 
-/* ================= РОУТИНГ ================= */
-const VIEWS=["pick","day","texts","track","set"];
+/* ---------- ФОТО ХРАМА ПО ГОРОДУ (Wikimedia Commons) ---------- */
+async function fetchTemplePool(geo){
+  const key="temple:"+geo.city;
+  const c=cache.get(key);if(c&&c.length)return c;
+  const radius=12000;
+  const geoUrl=`https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=${geo.lat}|${geo.lon}&ggsradius=${radius}&ggslimit=40&ggsnamespace=6&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=1200&format=json&origin=*`;
+  let titles=[];
+  try{
+    const r=await fetch(geoUrl);const j=await r.json();
+    titles=Object.values(j.query?.pages||{}).map(p=>({t:p.title,url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,desc:(p.imageinfo?.[0]?.extmetadata?.ImageDescription?.value||"").replace(/<[^>]+>/g,"")}));
+  }catch{}
+  const kw=/mosque|church|cathedral|temple|мечет|церк|собор|храм|монастыр|monastery|chapel|basilica/i;
+  let pool=titles.filter(x=>kw.test(x.t+" "+x.desc)&&x.url);
+  if(pool.length<6){
+    try{
+      const q=encodeURIComponent(`${geo.city} church mosque`);
+      const r2=await fetch(`https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url&iiurlwidth=1200&format=json&origin=*`);
+      const j2=await r2.json();
+      const more=Object.values(j2.query?.pages||{}).map(p=>({t:p.title,url:p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url,desc:""})).filter(x=>x.url&&kw.test(x.t));
+      pool=[...pool,...more];
+    }catch{}
+  }
+  pool=[...new Map(pool.map(x=>[x.url,x])).values()].slice(0,30);
+  cache.set(key,pool);
+  return pool;
+}
+
+/* ---------- ВЫБОР ФОТО: 1 РАЗ В ДЕНЬ, БЕЗ ПОВТОРА 3 ДНЯ ---------- */
+const HKEY="ql_temple_history";
+function dayKey(d=new Date()){return d.toISOString().slice(0,10)}
+function getHistory(){try{return JSON.parse(localStorage.getItem(HKEY)||"[]")}catch{return[]}}
+function setHistory(h){localStorage.setItem(HKEY,JSON.stringify(h.slice(-10)))}
+function pickTempleForToday(pool){
+  if(!pool.length)return null;
+  const today=dayKey();
+  const hist=getHistory();
+  const last=hist[hist.length-1];
+  if(last&&last.day===today&&pool.some(p=>p.url===last.url))return pool.find(p=>p.url===last.url);
+  const usedRecent=new Set(hist.filter(h=>{
+    const diff=(new Date(today)-new Date(h.day))/86400000;
+    return diff>=0&&diff<3;
+  }).map(h=>h.url));
+  let candidates=pool.filter(p=>!usedRecent.has(p.url));
+  if(!candidates.length)candidates=pool;
+  const pick=candidates[Math.floor(Math.random()*candidates.length)];
+  hist.push({day:today,url:pick.url});
+  setHistory(hist);
+  return pick;
+}
+
+/* ---------- РАСПИСАНИЕ НАМАЗОВ ---------- */
+async function fetchTimings(city,country){
+  const key="timings:"+city+":"+country;
+  const c=cache.get(key);if(c)return c;
+  try{
+    const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2`);
+    const j=await r.json();const t=j.data?.timings;if(!t)throw 0;
+    const out=[
+      {id:"fajr",name:"Фаджр",time:t.Fajr},{id:"sunrise",name:"Восход",time:t.Sunrise},
+      {id:"dhuhr",name:"Зухр",time:t.Dhuhr},{id:"asr",name:"Аср",time:t.Asr},
+      {id:"maghrib",name:"Магриб",time:t.Maghrib},{id:"isha",name:"Иша",time:t.Isha}
+    ];
+    cache.set(key,out);return out;
+  }catch{return null}
+}
+
+/* ---------- КОРАН ---------- */
+async function fetchQuran(surah){
+  const key="quran:"+surah;const c=cache.get(key);if(c)return c;
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/surah/${surah}/editions/quran-uthmani,ru.kuliev,ar.alafasy`);
+    const j=await r.json();
+    const ar=j.data?.[0]?.ayahs||[],ru=j.data?.[1]?.ayahs||[],au=j.data?.[2]?.ayahs||[];
+    const out={title:j.data?.[0]?.name||("Сура "+surah),ayahs:ar.map((a,i)=>({ar:a.text,ru:ru[i]?.text||"",audio:au[i]?.audio||""}))};
+    cache.set(key,out);return out;
+  }catch{return null}
+}
+
+/* ---------- БИБЛИЯ ---------- */
+async function fetchBible(ref){
+  const key="bible:"+ref;const c=cache.get(key);if(c)return c;
+  try{
+    const r=await fetch(`https://bible-api.com/${encodeURIComponent(ref)}?translation=synodal`);
+    const j=await r.json();const out={title:j.reference||ref,text:j.text||""};
+    cache.set(key,out);return out;
+  }catch{return null}
+}
+
+/* ---------- НОВОСТИ ---------- */
+async function fetchNews(city){
+  const key="news:"+city;const c=cache.get(key);if(c)return c;
+  const q=encodeURIComponent(`${city} религия OR ислам OR православие OR мечеть OR монастырь`);
+  const feed=`https://news.google.com/rss/search?q=${q}&hl=ru&gl=RU&ceid=RU:ru`;
+  try{
+    const r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed));
+    const j=await r.json();
+    const out=(j.items||[]).slice(0,8).map(i=>({title:i.title,link:i.link,date:i.pubDate?new Date(i.pubDate).toLocaleDateString("ru-RU",{day:"numeric",month:"long"}):"",text:(i.description||"").replace(/<[^>]+>/g,"").slice(0,180)}));
+    cache.set(key,out);return out;
+  }catch{return []}
+}
+
+/* ---------- РОУТИНГ ---------- */
+const VIEWS=["pick","day","texts","news","set"];
 function show(v){
   VIEWS.forEach(id=>$("view-"+id).classList.toggle("active",id===v));
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("act",b.dataset.go===v));
   window.scrollTo(0,0);
   if(v==="day")renderDay();
   if(v==="texts")renderTexts();
-  if(v==="track")renderTrack();
+  if(v==="news")renderNews();
   if(v==="set")renderSet();
 }
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{if(!state.tradition)return show("pick");show(b.dataset.go)});
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{state.tradition=b.dataset.pick;save();document.body.dataset.tradition=state.tradition;show("day")});
 
-/* ================= ВЫБОР ТРАДИЦИИ ================= */
-document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
-  state.tradition=b.dataset.pick;save();
-  document.body.dataset.tradition=state.tradition;
-  show("day");
-});
+/* ---------- ФОН ЛЭНДИНГА ---------- */
+async function renderLandingBg(){
+  const geo=await detectGeo();
+  const pool=await fetchTemplePool(geo);
+  const pick=pickTempleForToday(pool);
+  if(!pick){$("landingCap").textContent=`Фото храма для «${geo.city}» не найдено`;return}
+  const img=$("landingImg");
+  img.onload=()=>img.classList.add("vis");
+  img.onerror=()=>img.classList.remove("vis");
+  img.src=pick.url;
+  $("landingCap").textContent=`${geo.city} · храм дня`;
+}
 
-/* ================= ДЕНЬ ================= */
+/* ---------- ДЕНЬ ---------- */
 function todayStr(){return new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})}
 function nowMin(){const d=new Date();return d.getHours()*60+d.getMinutes()}
-function parseT(t){const[a,b]=t.split(":").map(Number);return a*60+b}
+function parseT(t){const[a,b]=String(t).split(":").map(Number);return a*60+b}
 
-function renderDay(){
+async function renderDay(){
   if(!state.tradition)return show("pick");
-  const d=DATA[state.tradition];
   $("dateLbl").textContent=todayStr();
-  $("locLbl").textContent=state.city||"Казань";
-  const now=nowMin();
-  let nextIdx=d.prayers.findIndex(p=>parseT(p.time)>now);
-  if(nextIdx<0)nextIdx=0;
-  const nextP=d.prayers[nextIdx];
-  const curP=d.prayers[(nextIdx-1+d.prayers.length)%d.prayers.length];
-  const left=parseT(nextP.time)-now;
-  const total=parseT(nextP.time)-parseT(curP.time);
-  const pct=Math.max(0,Math.min(100,Math.round((1-left/Math.max(total,1))*100)));
-  const tl=d.prayers.map((p,i)=>{
-    const done=state.done[state.tradition+"-"+p.id+"-"+new Date().toDateString()];
-    const cls=i<nextIdx?"done":i===nextIdx?"next":"";
-    const st=i<nextIdx?"Выполнено":i===nextIdx?"Скоро":"—";
-    return `<div class="tl-row ${cls}"><span class="dot"></span><span class="nm">${p.name}<small>${p.time}</small></span><span class="st">${st}</span></div>`;
-  }).join("");
-  const daily=d.daily;
-  $("dayContent").innerHTML=`
-    <div class="hero">
-      <div class="moon">${state.tradition==="islam"?"☪":"☦"}</div>
-      <div class="k">${nextP.name}</div>
-      <div class="t">${nextP.time}</div>
-      <div class="s">${left>0?`Через ${Math.floor(left/60)} ч ${left%60} мин`:"Сейчас"}</div>
-      <div class="bar"><i style="width:${pct}%"></i></div>
-    </div>
-    <div class="tl">${tl}</div>
-    <div class="grid2">
-      <div class="gbtn" data-go="texts"><span class="ic">📖</span><span>${I18N[state.lang].texts}</span></div>
-      <div class="gbtn" data-go="texts"><span class="ic">🕌</span><span>${I18N[state.lang].prayers}</span></div>
-      <div class="gbtn" data-go="track"><span class="ic">📈</span><span>${I18N[state.lang].track}</span></div>
-      <div class="gbtn" data-go="set"><span class="ic">⚙</span><span>${I18N[state.lang].settings}</span></div>
-    </div>
-    <div class="daily">
-      <div class="lbl">${daily.title}</div>
-      <h3>${daily.title}</h3>
-      <p>${daily.text}</p>
-      <button class="play" data-audio="${daily.audio||""}" data-title="${daily.title}">▶ Слушать</button>
-    </div>`;
-  $("dayContent").querySelectorAll("[data-go]").forEach(el=>el.onclick=()=>show(el.dataset.go));
-  bindAudio();
+  $("locLbl").textContent=state.city;
+  $("dayContent").innerHTML=`<div class="loader">Загрузка расписания…</div>`;
+  const geo=await detectGeo();state.city=geo.city;save();$("locLbl").textContent=geo.city;
+  if(state.tradition==="islam"){
+    const timings=await fetchTimings(geo.city,geo.country)||[];
+    if(!timings.length){$("dayContent").innerHTML=`<div class="loader">Не удалось получить расписание для «${geo.city}».</div>`;return}
+    const now=nowMin();let nextIdx=timings.findIndex(p=>parseT(p.time)>now);if(nextIdx<0)nextIdx=0;
+    const nextP=timings[nextIdx],curP=timings[(nextIdx-1+timings.length)%timings.length];
+    const left=parseT(nextP.time)-now,total=parseT(nextP.time)-parseT(curP.time);
+    const pct=Math.max(0,Math.min(100,Math.round((1-left/Math.max(total,1))*100)));
+    const tl=timings.map((p,i)=>{
+      const cls=i<nextIdx?"done":i===nextIdx?"next":"";
+      const st=i<nextIdx?"Выполнено":i===nextIdx?"Скоро":"—";
+      return `<div class="tl-row ${cls}"><span class="dot"></span><span class="nm">${p.name}<small>${p.time}</small></span><span class="st">${st}</span></div>`;
+    }).join("");
+    $("dayContent").innerHTML=`<div class="hero"><div class="k">${nextP.name}</div><div class="t">${nextP.time}</div><div class="s">${left>0?`Через ${Math.floor(left/60)} ч ${left%60} мин`:"Сейчас"}</div><div class="bar"><i style="width:${pct}%"></i></div></div><div class="tl">${tl}</div>`;
+  }else{
+    const prayerList=[{id:"morning",name:"Утреннее правило",time:"07:00"},{id:"midday",name:"Дневное чтение",time:"13:00"},{id:"evening",name:"Вечернее правило",time:"21:30"}];
+    const now=nowMin();let nextIdx=prayerList.findIndex(p=>parseT(p.time)>now);if(nextIdx<0)nextIdx=0;
+    const nextP=prayerList[nextIdx];
+    const tl=prayerList.map((p,i)=>{
+      const cls=i<nextIdx?"done":i===nextIdx?"next":"";
+      const st=i<nextIdx?"Выполнено":i===nextIdx?"Скоро":"—";
+      return `<div class="tl-row ${cls}"><span class="dot"></span><span class="nm">${p.name}<small>${p.time}</small></span><span class="st">${st}</span></div>`;
+    }).join("");
+    $("dayContent").innerHTML=`<div class="hero"><div class="k">${nextP.name}</div><div class="t">${nextP.time}</div><div class="s">Правило дня</div></div><div class="tl">${tl}</div>`;
+  }
 }
 
-/* ================= ТЕКСТЫ ================= */
-let curCat="prayers";
-function renderTexts(){
+/* ---------- ТЕКСТЫ ---------- */
+async function renderTexts(){
   if(!state.tradition)return show("pick");
-  const d=DATA[state.tradition];
-  $("textsTitle").textContent=d.name;
-  $("textsSub").textContent="Арабский (для ислама) + транслитерация + перевод. Нажмите «Слушать» для аудио.";
-  $("textsTabs").innerHTML=["prayers","scripture"].map(c=>`<button class="tab ${c===curCat?"act":""}" data-cat="${c}">${I18N[state.lang][c]}</button>`).join("");
-  $("textsTabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{curCat=b.dataset.cat;renderTexts()});
-  const list=d.texts.filter(t=>t.cat===curCat);
-  $("textsContent").innerHTML=list.map(t=>`
-    <div class="item">
-      <h3>${t.title}</h3>
-      ${t.ar?`<div class="ar">${t.ar}</div>`:""}
-      ${t.tr?`<div class="tr">${t.tr}</div>`:""}
-      <div class="ru">${t.ru}</div>
-      <div class="acts">
-        <button class="mini pri" data-audio="${t.audio||""}" data-title="${t.title}">▶ Слушать</button>
-        <button class="mini" data-speak="${t.ru}">🗣 Озвучить</button>
-        <button class="mini" data-done="${t.title}">✓ Отметить</button>
-      </div>
-    </div>`).join("");
-  bindAudio();
-  $("textsContent").querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.speak));
-  $("textsContent").querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{
-    const k=state.tradition+"-"+b.dataset.done+"-"+new Date().toDateString();
-    state.done[k]=!state.done[k];save();b.textContent=state.done[k]?"✓ Сделано":"✓ Отметить";
-  });
+  if(state.tradition==="islam"){
+    $("textsTitle").textContent="Коран";
+    $("textsSub").textContent="Арабский (Усмани) + перевод Кулиева + аудио чтеца Аль-Афаси. Источник — api.alquran.cloud.";
+    $("textsTabs").innerHTML=`<button class="tab act">Суры</button>`;
+    $("textsContent").innerHTML=`<div class="loader">Загрузка сур…</div>`;
+    const list=[[1,"Аль-Фатиха"],[112,"Аль-Ихляс"],[113,"Аль-Фаляк"],[114,"Ан-Нас"]];
+    const blocks=[];
+    for(const [n,nm] of list){
+      const s=await fetchQuran(n);if(!s)continue;
+      blocks.push(`<div class="item"><h3>${n}. ${nm} · ${s.title}</h3>${s.ayahs.slice(0,3).map(a=>`<div class="ar">${a.ar}</div><div class="ru">${a.ru}</div>`).join("")}<div class="acts">${s.ayahs[0]?.audio?`<button class="mini pri" data-audio="${s.ayahs[0].audio}" data-title="Сура ${n}">▶ Слушать</button>`:""}</div></div>`);
+    }
+    $("textsContent").innerHTML=blocks.join("")||`<div class="loader">Не удалось загрузить Коран.</div>`;
+    bindAudio();
+  }else{
+    $("textsTitle").textContent="Библия";
+    $("textsSub").textContent="Синодальный перевод. Источник — bible-api.com.";
+    $("textsTabs").innerHTML=`<button class="tab act">Отрывки</button>`;
+    $("textsContent").innerHTML=`<div class="loader">Загрузка…</div>`;
+    const refs=["psalm 22","matthew 5:3-12","john 3:16","1 corinthians 13"];
+    const blocks=[];
+    for(const ref of refs){
+      const b=await fetchBible(ref);if(!b)continue;
+      blocks.push(`<div class="item"><h3>${b.title}</h3><div class="ru">${b.text.replace(/\n/g,"<br>")}</div><div class="acts"><button class="mini" data-speak="${b.text.slice(0,200)}">🗣 Озвучить</button></div></div>`);
+    }
+    $("textsContent").innerHTML=blocks.join("")||`<div class="loader">Не удалось загрузить Библию.</div>`;
+    $("textsContent").querySelectorAll("[data-speak]").forEach(b=>b.onclick=()=>speak(b.dataset.speak));
+  }
 }
 
-/* ================= ТРЕКЕР ================= */
-function renderTrack(){
-  if(!state.tradition)return show("pick");
-  const d=DATA[state.tradition];
-  const today=new Date().toDateString();
-  const rows=d.prayers.map(p=>{
-    const k=state.tradition+"-"+p.id+"-"+today;
-    const done=!!state.done[k];
-    return `<div class="tl-row ${done?"done":""}">
-      <span class="dot"></span>
-      <span class="nm">${p.name}<small>${p.time}</small></span>
-      <button class="mini ${done?"pri":""}" data-tr="${k}">${done?"Готово":"Отметить"}</button>
-    </div>`;
-  }).join("");
-  $("trackContent").innerHTML=`<div class="tl">${rows}</div>`;
-  $("trackContent").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{
-    state.done[b.dataset.tr]=!state.done[b.dataset.tr];save();renderTrack();
-  });
+/* ---------- НОВОСТИ ---------- */
+async function renderNews(){
+  $("newsSub").textContent=`Google News RSS по «${state.city}»`;
+  $("newsContent").innerHTML=`<div class="loader">Загрузка новостей…</div>`;
+  const list=await fetchNews(state.city);
+  if(!list.length){$("newsContent").innerHTML=`<div class="loader">Новостей по «${state.city}» не найдено.</div>`;return}
+  $("newsContent").innerHTML=list.map(n=>`<div class="item"><h3>${n.title}</h3><p class="sub" style="margin:4px 0">${n.date}</p><p>${n.text}</p><a class="mini" href="${n.link}" target="_blank" rel="noopener">Открыть →</a></div>`).join("");
 }
 
-/* ================= НАСТРОЙКИ ================= */
+/* ---------- НАСТРОЙКИ ---------- */
 function renderSet(){
   $("setContent").innerHTML=`
-    <div class="item">
-      <h3>Традиция</h3>
-      <div class="acts">
-        <button class="mini ${state.tradition==="islam"?"pri":""}" data-tr="islam">☪ Ислам</button>
-        <button class="mini ${state.tradition==="orthodox"?"pri":""}" data-tr="orthodox">☦ Православие</button>
-      </div>
-    </div>
-    <div class="item">
-      <h3>Язык интерфейса</h3>
-      <div class="acts">
-        ${["ru","en","ar","tr"].map(l=>`<button class="mini ${state.lang===l?"pri":""}" data-lang="${l}">${l.toUpperCase()}</button>`).join("")}
-      </div>
-    </div>
-    <div class="item">
-      <h3>Озвучка</h3>
-      <p class="sub" style="margin:4px 0 8px">По умолчанию — реальные аудиофайлы (Quran CDN / православные CDN). Если файл недоступен — включается системный русский голос.</p>
-      <div class="acts">
-        <button class="mini ${state.voice==="audio"?"pri":""}" data-voice="audio">Аудиофайлы</button>
-        <button class="mini ${state.voice==="tts"?"pri":""}" data-voice="tts">Системный голос</button>
-      </div>
-    </div>
-    <div class="item">
-      <h3>Город</h3>
-      <p class="sub" style="margin:4px 0 8px">Определён по IP: <b>${state.city||"Казань"}</b></p>
-      <div class="acts"><button class="mini" id="btnGeo">Определить заново</button></div>
-    </div>`;
+    <div class="item"><h3>Традиция</h3><div class="acts">
+      <button class="mini ${state.tradition==="islam"?"pri":""}" data-tr="islam">☪ Ислам</button>
+      <button class="mini ${state.tradition==="orthodox"?"pri":""}" data-tr="orthodox">☦ Православие</button>
+    </div></div>
+    <div class="item"><h3>Озвучка</h3><div class="acts">
+      <button class="mini ${state.voice==="audio"?"pri":""}" data-voice="audio">Аудиофайлы</button>
+      <button class="mini ${state.voice==="tts"?"pri":""}" data-voice="tts">Системный голос</button>
+    </div></div>
+    <div class="item"><h3>Город</h3><p class="sub">Определён по IP: <b>${state.city}</b></p>
+      <div class="acts"><button class="mini" id="btnGeo">Определить заново</button></div></div>`;
   $("setContent").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{state.tradition=b.dataset.tr;save();document.body.dataset.tradition=state.tradition;renderSet()});
-  $("setContent").querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{state.lang=b.dataset.lang;save();renderSet();});
   $("setContent").querySelectorAll("[data-voice]").forEach(b=>b.onclick=()=>{state.voice=b.dataset.voice;save();renderSet()});
-  $("btnGeo").onclick=async()=>{await geo();renderSet();};
+  $("btnGeo").onclick=async()=>{const g=await detectGeo();state.city=g.city;save();renderSet()};
 }
 
-/* ================= АУДИО ================= */
-const aud=$("aud"),player=$("player");
-let curAudio=null;
+/* ---------- АУДИО ---------- */
+const aud=$("aud"),player=$("player");let curAudio=null;
 function playAudio(url,title){
   if(!url){speak(title);return}
-  curAudio=url;
-  aud.src=url;
-  player.classList.add("vis");
-  $("pTitle").textContent=title;
-  $("pSub").textContent="Аудиофайл";
-  aud.play().catch(()=>{speak(title)});
+  curAudio=url;aud.src=url;player.classList.add("vis");
+  $("pTitle").textContent=title;$("pSub").textContent="Аудиофайл";
+  aud.play().catch(()=>{player.classList.remove("vis");speak(title)});
   aud.onerror=()=>{player.classList.remove("vis");speak(title)};
 }
 function speak(text){
   if(!("speechSynthesis"in window))return;
   speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.lang=state.lang==="en"?"en-US":state.lang==="tr"?"tr-TR":"ru-RU";
-  const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith(u.lang.slice(0,2)));
-  if(v)u.voice=v;
-  u.rate=.92;
-  player.classList.add("vis");
-  $("pTitle").textContent="Озвучка";
-  $("pSub").textContent="Системный голос";
+  const u=new SpeechSynthesisUtterance(text);u.lang="ru-RU";u.rate=.92;
+  const v=speechSynthesis.getVoices().find(x=>x.lang.startsWith("ru"));if(v)u.voice=v;
+  player.classList.add("vis");$("pTitle").textContent="Озвучка";$("pSub").textContent="Системный голос";
   speechSynthesis.speak(u);
 }
 $("pPause").onclick=()=>{
@@ -447,22 +424,20 @@ $("pPause").onclick=()=>{
   else if(curAudio&&aud.paused){aud.play();$("pSub").textContent="Аудиофайл"}
   else if("speechSynthesis"in window){speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()}
 };
-$("pStop").onclick=()=>{aud.pause();aud.currentTime=0;curAudio=null;if("speechSynthesis"in window)speechSynthesis.cancel();player.classList.remove("vis")};
+$("pStop").onclick=()=>{aud.pause();curAudio=null;if("speechSynthesis"in window)speechSynthesis.cancel();player.classList.remove("vis")};
 function bindAudio(){
   document.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>{
-    const url=b.dataset.audio, title=b.dataset.title||"Аудио";
-    if(state.voice==="tts"||!url)speak(title);
-    else playAudio(url,title);
+    const url=b.dataset.audio,title=b.dataset.title||"Аудио";
+    if(state.voice==="tts"||!url)speak(title);else playAudio(url,title);
   });
 }
 
-/* ================= СТАРТ ================= */
+/* ---------- СТАРТ ---------- */
 (async()=>{
   if(state.tradition)document.body.dataset.tradition=state.tradition;
-  const city=await geo();
-  $("locLbl").textContent=city;
+  const g=await detectGeo();state.city=g.city;save();
+  renderLandingBg();
   if(state.tradition)show("day");else show("pick");
-  if("speechSynthesis"in window)speechSynthesis.onvoiceschanged=()=>{};
 })();
 })();
 </script>
