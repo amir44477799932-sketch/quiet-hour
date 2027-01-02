@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>РўРёС…РёР№ СЃРІРµС‚ вЂ” РСЃР»Р°Рј Рё РџСЂР°РІРѕСЃР»Р°РІРёРµ</title>
+<title>Тихий свет — Ислам и Православие</title>
 <style>
 :root{
   --bg:#efe9e1;--bg2:#f7f2ec;
@@ -72,7 +72,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
   background:var(--acs);color:var(--ac);border:1px solid var(--ac);
 }
 
-/* РЇР—Р«Рљ */
+/* ЯЗЫК */
 .lang-screen{min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:24px 6px;text-align:center}
 .lang-screen h1{font-size:26px;margin:0;letter-spacing:-.02em}
 .lang-screen p{color:var(--mu);font-size:13.5px;line-height:1.55;margin:0}
@@ -107,7 +107,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .lang-back{background:none;border:1.5px solid var(--bd);border-radius:12px;padding:10px 16px;font:inherit;font-size:13px;font-weight:800;color:var(--mu);cursor:pointer;align-self:center}
 .lang-back:hover{border-color:var(--ac);color:var(--tx)}
 
-/* РЁРђРџРљРђ */
+/* ШАПКА */
 .top{display:flex;align-items:center;gap:10px;padding:6px 2px 4px}
 .sun-badge{
   display:flex;align-items:center;gap:8px;
@@ -175,7 +175,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .hero .bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:shimmerBar 2.4s ease-in-out infinite}
 @keyframes shimmerBar{0%{transform:translateX(-100%)}60%{transform:translateX(100%)}100%{transform:translateX(100%)}}
 
-/* РўРђР™РњР›РђР™Рќ */
+/* ТАЙМЛАЙН */
 .tl{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:6px 14px;box-shadow:var(--sh);margin-bottom:14px}
 .tl-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(40,30,20,.10);opacity:0;animation:rowIn .4s var(--ease) forwards}
 .tl-row:last-child{border-bottom:none}
@@ -195,7 +195,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .tl-row .st{font-size:12px;color:var(--mu);font-weight:800}
 .tl-row.done .st{color:var(--ac)}
 
-/* РџРђРќР•Р›Р */
+/* ПАНЕЛИ */
 .panel{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
 .panel h2{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
 .panel .sub{color:var(--mu);font-size:13px;line-height:1.5;margin:0 0 12px;font-weight:700}
@@ -230,7 +230,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .item .ru{font-size:13.5px;line-height:1.55;margin:4px 0 0}
 .item .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 
-/* РљРќРћРџРљР + RIPPLE */
+/* КНОПКИ + RIPPLE */
 .mini{position:relative;overflow:hidden;border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:12px;font-weight:800;color:var(--tx);cursor:pointer;text-decoration:none;transition:transform .14s var(--ease),border-color .2s,background .2s;display:inline-flex;align-items:center;gap:6px}
 .mini:hover{border-color:var(--ac)}
 .mini:active{transform:scale(.95)}
@@ -241,7 +241,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .mini:not(.pri) .ripple{background:rgba(20,120,90,.22)}
 @keyframes rip{to{transform:scale(3);opacity:0}}
 
-/* РќРђР’РР“РђР¦РРЇ */
+/* НАВИГАЦИЯ */
 .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(16px);border-top:1.5px solid var(--bd);display:flex;justify-content:space-around;padding:8px 4px 10px;max-width:480px;margin:0 auto;z-index:20}
 .nav button{background:none;border:none;font:inherit;font-size:9.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 5px;border-radius:10px;font-weight:800;transition:color .2s,transform .15s var(--ease);flex:1}
 .nav button .ic{font-size:16px;transition:transform .25s var(--ease)}
@@ -249,7 +249,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .nav button.act .ic{transform:translateY(-2px) scale(1.1)}
 .nav button:active{transform:scale(.94)}
 
-/* РџР›Р•Р•Р  */
+/* ПЛЕЕР */
 .player{position:fixed;left:10px;right:10px;bottom:78px;max-width:460px;margin:0 auto;background:#fff;border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--sh);padding:10px 12px;display:none;align-items:center;gap:10px;z-index:25}
 .player.vis{display:flex;animation:playerIn .3s var(--ease)}
 @keyframes playerIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -259,14 +259,14 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 .player button{border:1.5px solid var(--bd);background:var(--card2);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer;font-weight:800;transition:transform .14s var(--ease)}
 .player button:active{transform:scale(.93)}
 
-/* РЎРљР•Р›Р•РўРћРќ */
+/* СКЕЛЕТОН */
 .skel{border:1.5px solid var(--bd);background:var(--card2);border-radius:16px;padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
 .skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:skel 1.4s ease-in-out infinite}
 @keyframes skel{to{transform:translateX(100%)}}
 .skel .ln{height:12px;border-radius:6px;background:rgba(40,30,20,.10);margin-bottom:8px}
 .skel .ln.s{width:45%}.skel .ln.m{width:75%}.skel .ln.l{width:95%}
 
-/* Р›Р•РќРўРђ Р§РўР•РќРРЇ */
+/* ЛЕНТА ЧТЕНИЯ */
 .reader-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
 .reader-pos{font-size:13px;font-weight:800;color:var(--mu);white-space:nowrap}
 .reader-pos b{color:var(--tx);font-size:15px}
@@ -323,20 +323,20 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 <div class="wrap">
   <section class="view active" id="view-pick">
     <div class="pick">
-      <h1>РўРёС…РёР№ СЃРІРµС‚</h1>
-      <p data-i18n="pickTitle">Р’С‹Р±РµСЂРёС‚Рµ С‚СЂР°РґРёС†РёСЋ. РќР° С„РѕРЅРµ вЂ” С…СЂР°Рј РІР°С€РµРіРѕ РіРѕСЂРѕРґР°, РїРѕРґРѕР±СЂР°РЅРЅС‹Р№ РїРѕ IP Рё РјРµРЅСЏСЋС‰РёР№СЃСЏ РєР°Р¶РґС‹Р№ РґРµРЅСЊ.</p>
+      <h1>Тихий свет</h1>
+      <p data-i18n="pickTitle">Выберите традицию. На фоне — храм вашего города, подобранный по IP и меняющийся каждый день.</p>
       <div class="pick-grid">
         <button class="pick-card" data-pick="islam">
-          <span class="tag" data-i18n="tagMosque">РњРµС‡РµС‚СЊ</span>
-          <span class="sym" aria-hidden="true">вЄ</span>
-          <b data-i18n="islam">РСЃР»Р°Рј</b>
-          <span class="desc" data-i18n="islamDesc">РќР°РјР°Р·С‹, РљРѕСЂР°РЅ (Р°СЂР°Р±СЃРєРёР№ + РїРµСЂРµРІРѕРґ + СЂРµР°Р»СЊРЅРѕРµ Р°СѓРґРёРѕ), РґСѓР°, РЅРѕРІРѕСЃС‚Рё.</span>
+          <span class="tag" data-i18n="tagMosque">Мечеть</span>
+          <span class="sym" aria-hidden="true">☪</span>
+          <b data-i18n="islam">Ислам</b>
+          <span class="desc" data-i18n="islamDesc">Намазы, Коран (арабский + перевод + реальное аудио), дуа, новости.</span>
         </button>
         <button class="pick-card" data-pick="orthodox">
-          <span class="tag" data-i18n="tagChurch">Р¦РµСЂРєРѕРІСЊ</span>
-          <span class="sym" aria-hidden="true">в¦</span>
-          <b data-i18n="christianity">РҐСЂРёСЃС‚РёР°РЅСЃС‚РІРѕ</b>
-          <span class="desc" data-i18n="orthodoxDesc">Р‘РёР±Р»РёСЏ, РјРѕР»РёС‚РІРѕСЃР»РѕРІ, РїСЂР°РІРёР»Рѕ, СЂРµР°Р»СЊРЅРѕРµ Р°СѓРґРёРѕ, РЅРѕРІРѕСЃС‚Рё.</span>
+          <span class="tag" data-i18n="tagChurch">Церковь</span>
+          <span class="sym" aria-hidden="true">☦</span>
+          <b data-i18n="christianity">Христианство</b>
+          <span class="desc" data-i18n="orthodoxDesc">Библия, молитвослов, правило, реальное аудио, новости.</span>
         </button>
       </div>
     </div>
@@ -344,22 +344,22 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 
   <section class="view" id="view-branch">
     <div class="lang-screen">
-      <h1 data-i18n="branchTitle">Р’С‹Р±РµСЂРёС‚Рµ РЅР°РїСЂР°РІР»РµРЅРёРµ</h1>
-      <p data-i18n="branchSub">Р’РЅСѓС‚СЂРё С‚СЂР°РґРёС†РёРё РµСЃС‚СЊ СЂР°Р·РЅС‹Рµ РЅР°РїСЂР°РІР»РµРЅРёСЏ: С‚РµРєСЃС‚С‹, РјРѕР»РёС‚РІС‹ Рё РїРѕРґРїРёСЃРё СЂР°Р·Р»РёС‡Р°СЋС‚СЃСЏ.</p>
+      <h1 data-i18n="branchTitle">Выберите направление</h1>
+      <p data-i18n="branchSub">Внутри традиции есть разные направления: тексты, молитвы и подписи различаются.</p>
       <div class="lang-pick branch-pick" id="branchOpts"></div>
-      <button class="lang-back" data-branchback data-i18n="branchBack">в†ђ Рљ С‚СЂР°РґРёС†РёСЏРј</button>
+      <button class="lang-back" data-branchback data-i18n="branchBack">← К традициям</button>
     </div>
   </section>
 
   <section class="view" id="view-lang">
     <div class="lang-screen">
-      <h1 data-i18n="langTitle">Р’С‹Р±РµСЂРёС‚Рµ СЏР·С‹Рє</h1>
-      <p data-i18n="langSub">РЇР·С‹Рє РёРЅС‚РµСЂС„РµР№СЃР°. РџРѕР·Р¶Рµ РјРѕР¶РЅРѕ РёР·РјРµРЅРёС‚СЊ РІ РЅР°СЃС‚СЂРѕР№РєР°С….</p>
+      <h1 data-i18n="langTitle">Выберите язык</h1>
+      <p data-i18n="langSub">Язык интерфейса. Позже можно изменить в настройках.</p>
       <div class="lang-pick">
-        <button class="lang-btn" data-lang="ru"><span class="flag" aria-hidden="true">рџ‡·рџ‡є</span><b>Р СѓСЃСЃРєРёР№</b><small>Russian</small></button>
-        <button class="lang-btn" data-lang="en"><span class="flag" aria-hidden="true">рџ‡¬рџ‡§</span><b>English</b><small>РђРЅРіР»РёР№СЃРєРёР№</small></button>
+        <button class="lang-btn" data-lang="ru"><span class="flag" aria-hidden="true">🇷🇺</span><b>Русский</b><small>Russian</small></button>
+        <button class="lang-btn" data-lang="en"><span class="flag" aria-hidden="true">🇬🇧</span><b>English</b><small>Английский</small></button>
       </div>
-      <button class="lang-back" data-back data-i18n="back">в†ђ РќР°Р·Р°Рґ</button>
+      <button class="lang-back" data-back data-i18n="back">← Назад</button>
     </div>
   </section>
 
@@ -367,23 +367,23 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
     <div class="top">
       <div class="sun-badge" id="sunBadge">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
-        <span id="sunLbl">Р”РµРЅСЊ</span>
+        <span id="sunLbl">День</span>
         <small id="sunTime"></small>
       </div>
       <div class="spacer"></div>
-      <div class="avatar" id="btnSettings" role="button" tabindex="0" aria-label="Settings">вљ™</div>
+      <div class="avatar" id="btnSettings" role="button" tabindex="0" aria-label="Settings">⚙</div>
     </div>
     <div class="loc-wrap">
-      <div class="loc">рџ“Ќ <span id="locLbl">вЂ¦</span></div>
-      <div class="date" id="dateLbl">вЂ”</div>
+      <div class="loc">📍 <span id="locLbl">…</span></div>
+      <div class="date" id="dateLbl">—</div>
     </div>
     <div id="dayContent"></div>
   </section>
 
   <section class="view" id="view-texts">
     <div class="panel">
-      <h2 id="textsTitle">вЂ¦</h2>
-      <p class="sub" id="textsSub">вЂ¦</p>
+      <h2 id="textsTitle">…</h2>
+      <p class="sub" id="textsSub">…</p>
       <div class="tabs" id="textsTabs"></div>
       <div id="textsContent"></div>
     </div>
@@ -391,12 +391,12 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 
   <section class="view" id="view-read">
     <div class="panel">
-      <h2 id="readTitle" data-i18n="readTitle">Р§С‚РµРЅРёРµ</h2>
-      <p class="sub" id="readSub" data-i18n="readSub">Р›РёСЃС‚Р°Р№С‚Рµ Р»РµРЅС‚Сѓ: РїСЂРµРґС‹РґСѓС‰РёР№/СЃР»РµРґСѓСЋС‰РёР№ С„СЂР°РіРјРµРЅС‚.</p>
+      <h2 id="readTitle" data-i18n="readTitle">Чтение</h2>
+      <p class="sub" id="readSub" data-i18n="readSub">Листайте ленту: предыдущий/следующий фрагмент.</p>
       <div class="reader-nav">
-        <button class="mini" id="btnPrev" data-i18n="prev">в†ђ РќР°Р·Р°Рґ</button>
-        <div class="reader-pos" id="readerPos">вЂ”</div>
-        <button class="mini pri" id="btnNext" data-i18n="nextPage">Р”Р°Р»РµРµ в†’</button>
+        <button class="mini" id="btnPrev" data-i18n="prev">← Назад</button>
+        <div class="reader-pos" id="readerPos">—</div>
+        <button class="mini pri" id="btnNext" data-i18n="nextPage">Далее →</button>
       </div>
       <div class="reader-body" id="readerBody"></div>
     </div>
@@ -404,16 +404,16 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 
   <section class="view" id="view-news">
     <div class="panel">
-      <h2 data-i18n="newsTitle">РќРѕРІРѕСЃС‚Рё</h2>
-      <p class="sub" id="newsSub">вЂ¦</p>
+      <h2 data-i18n="newsTitle">Новости</h2>
+      <p class="sub" id="newsSub">…</p>
       <div id="newsContent"></div>
     </div>
   </section>
 
   <section class="view" id="view-hist">
     <div class="panel">
-      <h2 data-i18n="historyTitle">РСЃС‚РѕСЂРёСЏ</h2>
-      <p class="sub" id="histSub">вЂ¦</p>
+      <h2 data-i18n="historyTitle">История</h2>
+      <p class="sub" id="histSub">…</p>
       <div id="histContent"></div>
       <div id="histStory"></div>
     </div>
@@ -421,26 +421,26 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 
   <section class="view" id="view-set">
     <div class="panel">
-      <h2 data-i18n="settingsTitle">РќР°СЃС‚СЂРѕР№РєРё</h2>
-      <p class="sub" data-i18n="settingsSub">Р“РѕСЂРѕРґ, С‚СЂР°РґРёС†РёСЏ, СЏР·С‹Рє, Р°СѓРґРёРѕ.</p>
+      <h2 data-i18n="settingsTitle">Настройки</h2>
+      <p class="sub" data-i18n="settingsSub">Город, традиция, язык, аудио.</p>
       <div id="setContent"></div>
     </div>
   </section>
 </div>
 
 <nav class="nav" id="nav">
-  <button data-go="day" class="act"><span class="ic">рџЏ›</span><span class="lbl" data-i18n="day">Р”РµРЅСЊ</span></button>
-  <button data-go="texts"><span class="ic">рџ“–</span><span class="lbl" data-i18n="texts">РўРµРєСЃС‚С‹</span></button>
-  <button data-go="read"><span class="ic">рџ“њ</span><span class="lbl" data-i18n="read">Р§С‚РµРЅРёРµ</span></button>
-  <button data-go="news"><span class="ic">рџ“°</span><span class="lbl" data-i18n="news">РќРѕРІРѕСЃС‚Рё</span></button>
-  <button data-go="hist"><span class="ic">рџ–ј</span><span class="lbl" data-i18n="history">РСЃС‚РѕСЂРёСЏ</span></button>
-  <button data-go="set"><span class="ic">рџ‘¤</span><span class="lbl" data-i18n="profile">РџСЂРѕС„РёР»СЊ</span></button>
+  <button data-go="day" class="act"><span class="ic">🏛</span><span class="lbl" data-i18n="day">День</span></button>
+  <button data-go="texts"><span class="ic">📖</span><span class="lbl" data-i18n="texts">Тексты</span></button>
+  <button data-go="read"><span class="ic">📜</span><span class="lbl" data-i18n="read">Чтение</span></button>
+  <button data-go="news"><span class="ic">📰</span><span class="lbl" data-i18n="news">Новости</span></button>
+  <button data-go="hist"><span class="ic">🖼</span><span class="lbl" data-i18n="history">История</span></button>
+  <button data-go="set"><span class="ic">👤</span><span class="lbl" data-i18n="profile">Профиль</span></button>
 </nav>
 
 <div class="player" id="player">
-  <div class="pi"><b id="pTitle">вЂ”</b><span id="pSub">РђСѓРґРёРѕ</span></div>
-  <button id="pPause" title="РџР°СѓР·Р°" aria-label="РџР°СѓР·Р°">вЏё</button>
-  <button id="pStop" title="РЎС‚РѕРї" aria-label="РЎС‚РѕРї">вЏ№</button>
+  <div class="pi"><b id="pTitle">—</b><span id="pSub">Аудио</span></div>
+  <button id="pPause" title="Пауза" aria-label="Пауза">⏸</button>
+  <button id="pStop" title="Стоп" aria-label="Стоп">⏹</button>
 </div>
 <audio id="aud" hidden></audio>
 
@@ -451,7 +451,7 @@ const $=id=>document.getElementById(id);
 const KEY="quiet_light_live_v12",TTL=3*3600*1000;
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-/* ===== РЎР•РўР•Р’РћР™ Р—РђРџР РћРЎ РЎ РўРђР™РњРђРЈРўРћРњ ===== */
+/* ===== СЕТЕВОЙ ЗАПРОС С ТАЙМАУТОМ ===== */
 async function getJSON(url,ms=9000){
   const ctl=new AbortController();
   const timer=setTimeout(()=>ctl.abort(),ms);
@@ -471,7 +471,7 @@ async function getText(url,ms=9000){
   }finally{clearTimeout(timer)}
 }
 
-/* ===== РљР­РЁ (СЃ РѕРіСЂР°РЅРёС‡РµРЅРёРµРј СЂР°Р·РјРµСЂР°) ===== */
+/* ===== КЭШ (с ограничением размера) ===== */
 const cache={
   all(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch{return{}}},
   get(k){try{const o=this.all()[k];if(o&&Date.now()-o.t<TTL)return o.v}catch{}return null},
@@ -493,25 +493,25 @@ const cache={
 let state=(()=>{try{return JSON.parse(localStorage.getItem("ql_state")||"null")||{}}catch{return{}}})();
 const BRANCH_DEFS={
   islam:{
-    sunni:{key:"sunni",i18n:"sunni",mark:"вЄ",trans:"ru.kuliev",transName:{ru:"РљСѓР»РёРµРІ",en:"Kuliev"},surahs:[1,112,113,114],
-      pray:{ru:["Р¤Р°РґР¶СЂ","Р’РѕСЃС…РѕРґ","Р—СѓС…СЂ","РђСЃСЂ","РњР°РіСЂРёР±","РС€Р°"],en:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"]}},
-    shia:{key:"shia",i18n:"shia",mark:"вЄ",trans:"ru.abuadel",transName:{ru:"РђР±Сѓ РђРґРµР»СЊ",en:"Abu Adel"},surahs:[1,112,113,114],
-      pray:{ru:["Р¤Р°РґР¶СЂ (СѓС‚СЂРµРЅРЅРёР№)","Р’РѕСЃС…РѕРґ СЃРѕР»РЅС†Р°","Р—СѓС…СЂ (РїРѕР»РґРµРЅСЊ)","РђСЃСЂ (РїРѕСЃР»РµРїРѕР»СѓРґРµРЅРЅС‹Р№)","РњР°РіСЂРёР± (Р·Р°РєР°С‚)","РС€Р° (РЅРѕС‡РЅРѕР№)"],
+    sunni:{key:"sunni",i18n:"sunni",mark:"☪",trans:"ru.kuliev",transName:{ru:"Кулиев",en:"Kuliev"},surahs:[1,112,113,114],
+      pray:{ru:["Фаджр","Восход","Зухр","Аср","Магриб","Иша"],en:["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"]}},
+    shia:{key:"shia",i18n:"shia",mark:"☪",trans:"ru.abuadel",transName:{ru:"Абу Адель",en:"Abu Adel"},surahs:[1,112,113,114],
+      pray:{ru:["Фаджр (утренний)","Восход солнца","Зухр (полдень)","Аср (послеполуденный)","Магриб (закат)","Иша (ночной)"],
             en:["Fajr (dawn)","Sunrise","Dhuhr (noon)","Asr (afternoon)","Maghrib (sunset)","Isha (night)"]}}
   },
   orthodox:{
-    orthodox:{key:"orthodox",i18n:"orthodox",mark:"в¦",trans:"synodal",transName:{ru:"РЎРёРЅРѕРґР°Р»СЊРЅС‹Р№ РїРµСЂРµРІРѕРґ",en:"Synodal Translation"},
+    orthodox:{key:"orthodox",i18n:"orthodox",mark:"☦",trans:"synodal",transName:{ru:"Синодальный перевод",en:"Synodal Translation"},
       pray:["morningRule","middayRule","eveningRule"],rule:"ruleOfDay"},
-    catholic:{key:"catholic",i18n:"catholic",mark:"вњќ",trans:"douayrheims",transName:{ru:"Р”СѓСЌвЂ“Р РµР№РјСЃ (Р°РЅРіР».)",en:"DouayвЂ“Rheims (EN)"},
+    catholic:{key:"catholic",i18n:"catholic",mark:"✝",trans:"douayrheims",transName:{ru:"Дуэ–Реймс (англ.)",en:"Douay–Rheims (EN)"},
       pray:["catholicMorning","catholicMidday","catholicEvening"],rule:"hourOfPrayer"},
-    protestant:{key:"protestant",i18n:"protestant",mark:"вњќ",trans:"web",transName:{ru:"World English Bible (Р°РЅРіР».)",en:"World English Bible (EN)"},
+    protestant:{key:"protestant",i18n:"protestant",mark:"✝",trans:"web",transName:{ru:"World English Bible (англ.)",en:"World English Bible (EN)"},
       pray:["protMorning","protMidday","protEvening"],rule:"hourOfPrayer"}
   }
 };
 function defaultBranch(tr){return tr==="islam"?"sunni":"orthodox"}
 function validBranch(tr,b){return BRANCH_DEFS[tr]&&BRANCH_DEFS[tr][b]?b:defaultBranch(tr)}
 state={tradition:state.tradition==="islam"||state.tradition==="orthodox"?state.tradition:null,
-       branch:null,city:state.city||"РљР°Р·Р°РЅСЊ",
+       branch:null,city:state.city||"Казань",
        lang:state.lang==="en"?"en":(state.lang==="ru"?"ru":null),
        readIndex:Number.isFinite(state.readIndex)?state.readIndex:0};
 state.branch=validBranch(state.tradition||"islam",state.branch||(state.branches||{})[state.tradition]);
@@ -523,83 +523,83 @@ function branchTransName(b=branchInfo()){return b.transName[state.lang||"ru"]||b
 /* ===== I18N ===== */
 const I18N={
   ru:{
-    pickTitle:"Р’С‹Р±РµСЂРёС‚Рµ С‚СЂР°РґРёС†РёСЋ. РќР° С„РѕРЅРµ вЂ” С…СЂР°Рј РІР°С€РµРіРѕ РіРѕСЂРѕРґР°, РїРѕРґРѕР±СЂР°РЅРЅС‹Р№ РїРѕ IP Рё РјРµРЅСЏСЋС‰РёР№СЃСЏ РєР°Р¶РґС‹Р№ РґРµРЅСЊ.",
-    tagMosque:"РњРµС‡РµС‚СЊ",tagChurch:"Р¦РµСЂРєРѕРІСЊ",
-    islam:"РСЃР»Р°Рј",orthodox:"РџСЂР°РІРѕСЃР»Р°РІРёРµ",christianity:"РҐСЂРёСЃС‚РёР°РЅСЃС‚РІРѕ",
-    branchTitle:"Р’С‹Р±РµСЂРёС‚Рµ РЅР°РїСЂР°РІР»РµРЅРёРµ",branchSub:"Р’РЅСѓС‚СЂРё С‚СЂР°РґРёС†РёРё РµСЃС‚СЊ СЂР°Р·РЅС‹Рµ РЅР°РїСЂР°РІР»РµРЅРёСЏ: С‚РµРєСЃС‚С‹, РјРѕР»РёС‚РІС‹ Рё РїРѕРґРїРёСЃРё СЂР°Р·Р»РёС‡Р°СЋС‚СЃСЏ.",
-    branchBack:"в†ђ Рљ С‚СЂР°РґРёС†РёСЏРј",branch:"РќР°РїСЂР°РІР»РµРЅРёРµ",
-    sunni:"РЎСѓРЅРЅРёР·Рј",shia:"РЁРёРёР·Рј",catholic:"РљР°С‚РѕР»РёС†РёР·Рј",protestant:"РџСЂРѕС‚РµСЃС‚Р°РЅС‚РёР·Рј",
-    islamDesc:"РќР°РјР°Р·С‹, РљРѕСЂР°РЅ (Р°СЂР°Р±СЃРєРёР№ + РїРµСЂРµРІРѕРґ + СЂРµР°Р»СЊРЅРѕРµ Р°СѓРґРёРѕ), РґСѓР°, РЅРѕРІРѕСЃС‚Рё.",
-    orthodoxDesc:"Р‘РёР±Р»РёСЏ, РјРѕР»РёС‚РІРѕСЃР»РѕРІ, РїСЂР°РІРёР»Рѕ, СЂРµР°Р»СЊРЅРѕРµ Р°СѓРґРёРѕ, РЅРѕРІРѕСЃС‚Рё.",
-    langTitle:"Р’С‹Р±РµСЂРёС‚Рµ СЏР·С‹Рє",langSub:"РЇР·С‹Рє РёРЅС‚РµСЂС„РµР№СЃР°. РџРѕР·Р¶Рµ РјРѕР¶РЅРѕ РёР·РјРµРЅРёС‚СЊ РІ РЅР°СЃС‚СЂРѕР№РєР°С….",
-    back:"в†ђ РќР°Р·Р°Рґ",
-    day:"Р”РµРЅСЊ",texts:"РўРµРєСЃС‚С‹",read:"Р§С‚РµРЅРёРµ",news:"РќРѕРІРѕСЃС‚Рё",history:"РСЃС‚РѕСЂРёСЏ",historyTitle:"РСЃС‚РѕСЂРёСЏ С…СЂР°РјРѕРІ",profile:"РџСЂРѕС„РёР»СЊ",
-    histSubRadius:"РњРµСЃС‚РЅС‹Рµ С…СЂР°РјС‹ Рё СЂРµР»РёРіРёРѕР·РЅС‹Рµ РјРµСЃС‚Р° РІ СЂР°РґРёСѓСЃРµ 100 РєРј",
-    histSubNearest:"Р‘Р»РёР¶Р°Р№С€РёРµ С…СЂР°РјС‹ Рё СЂРµР»РёРіРёРѕР·РЅС‹Рµ РјРµСЃС‚Р° Рє РІР°Рј",
-    histTempleOfDay:"РҐСЂР°Рј РґРЅСЏ",histNoPhotos:"Р¤РѕС‚РѕРіСЂР°С„РёРё РЅРµ РЅР°Р№РґРµРЅС‹ вЂ” РїРѕРєР°Р·Р°РЅС‹ Р±Р»РёР¶Р°Р№С€РёРµ РјРµСЃС‚Р°",
-    histEmpty:"РњРµСЃС‚Р° Рё С„РѕС‚РѕРіСЂР°С„РёРё РЅРµ РЅР°Р№РґРµРЅС‹. РџРѕРїСЂРѕР±СѓР№С‚Рµ РїРѕР·Р¶Рµ.",histKm:"РєРј",
-    histStoryChurch:"РљСЂР°С‚РєР°СЏ РёСЃС‚РѕСЂРёСЏ С†РµСЂРєРІРё Рё С…СЂР°РјРѕРІ",histStoryMosque:"РљСЂР°С‚РєР°СЏ РёСЃС‚РѕСЂРёСЏ РјРµС‡РµС‚РµР№ Рё С…СЂР°РјРѕРІ",
-    readTitle:"Р§С‚РµРЅРёРµ",readSub:"Р›РёСЃС‚Р°Р№С‚Рµ Р»РµРЅС‚Сѓ: РїСЂРµРґС‹РґСѓС‰РёР№/СЃР»РµРґСѓСЋС‰РёР№ С„СЂР°РіРјРµРЅС‚.",
-    prev:"в†ђ РќР°Р·Р°Рґ",nextPage:"Р”Р°Р»РµРµ в†’",
-    settingsTitle:"РќР°СЃС‚СЂРѕР№РєРё",settingsSub:"Р“РѕСЂРѕРґ, С‚СЂР°РґРёС†РёСЏ, СЏР·С‹Рє, Р°СѓРґРёРѕ.",
-    newsTitle:"РќРѕРІРѕСЃС‚Рё",
-    textsTitleQuran:"РљРѕСЂР°РЅ",
-    textsSubQuran:"Р”Р°РЅРЅС‹Рµ: api.alquran.cloud (СЂРµР·РµСЂРІ: api.quran.com). РђСѓРґРёРѕ вЂ” С‚РѕР»СЊРєРѕ СЂРµР°Р»СЊРЅС‹Рµ С„Р°Р№Р»С‹.",
-    textsTitleBible:"Р‘РёР±Р»РёСЏ",
-    textsSubBible:"РЎРёРЅРѕРґР°Р»СЊРЅС‹Р№ РїРµСЂРµРІРѕРґ: bible-api.com (СЂРµР·РµСЂРІ: api.getbible.net). РўРѕР»СЊРєРѕ С‚РµРєСЃС‚С‹, Р±РµР· РР-РѕР·РІСѓС‡РєРё.",
-    surahs:"РЎСѓСЂС‹",excerpts:"РћС‚СЂС‹РІРєРё",
-    verified:"вњ“ СЃРІРµСЂРµРЅРѕ",singleSource:"вњ“ РѕРґРёРЅ РёСЃС‚РѕС‡РЅРёРє",disagree:"Р Р°СЃС…РѕР¶РґРµРЅРёРµ РёСЃС‚РѕС‡РЅРёРєРѕРІ",
-    unavailable:"РСЃС‚РѕС‡РЅРёРє РІСЂРµРјРµРЅРЅРѕ РЅРµРґРѕСЃС‚СѓРїРµРЅ",
-    listen:"в–¶ РЎР»СѓС€Р°С‚СЊ",open:"РћС‚РєСЂС‹С‚СЊ в†’",
-    done:"Р’С‹РїРѕР»РЅРµРЅРѕ",next:"РЎРєРѕСЂРѕ",none:"вЂ”",
-    leftH:"С‡",leftM:"РјРёРЅ",now:"РЎРµР№С‡Р°СЃ",inPrefix:"Р§РµСЂРµР·",
-    ruleOfDay:"РџСЂР°РІРёР»Рѕ РґРЅСЏ",hourOfPrayer:"Р§Р°СЃ РјРѕР»РёС‚РІС‹",
-    morningRule:"РЈС‚СЂРµРЅРЅРµРµ РїСЂР°РІРёР»Рѕ",middayRule:"Р”РЅРµРІРЅРѕРµ С‡С‚РµРЅРёРµ",eveningRule:"Р’РµС‡РµСЂРЅРµРµ РїСЂР°РІРёР»Рѕ",
-    catholicMorning:"РЈС‚СЂРµРЅРЅСЏСЏ РјРѕР»РёС‚РІР° (Р›Р°СѓРґС‹)",catholicMidday:"РћР±РµРґРµРЅРЅР°СЏ РјРѕР»РёС‚РІР°",catholicEvening:"Р’РµС‡РµСЂРЅСЏ (Р’РµСЃРїРµСЂС‹)",
-    protMorning:"РЈС‚СЂРµРЅРЅСЏСЏ РјРѕР»РёС‚РІР°",protMidday:"Р”РЅРµРІРЅРѕРµ С‡С‚РµРЅРёРµ",protEvening:"Р’РµС‡РµСЂРЅСЏСЏ РјРѕР»РёС‚РІР°",
-    transQuran:"РџРµСЂРµРІРѕРґ РљРѕСЂР°РЅР°:",transBible:"РџРµСЂРµРІРѕРґ Р‘РёР±Р»РёРё:",
-    newsSubPrefix:"РњСѓР»СЊС‚РёРёСЃС‚РѕС‡РЅРёРє: Google News + СЂРµРіРёРѕРЅР°Р»СЊРЅС‹Рµ RSS + СЂРµР»РёРіРёРѕР·РЅС‹Рµ РјРµРґРёР°",
-    foundPrefix:"РќР°Р№РґРµРЅРѕ",foundMid:"РјР°С‚РµСЂРёР°Р»РѕРІ РёР·",foundSuffix:"РёСЃС‚РѕС‡РЅРёРєРѕРІ:",
-    foundAndMore:"Рё РґСЂ.",noNews:"РќРѕРІРѕСЃС‚РµР№ РЅРµ РЅР°Р№РґРµРЅРѕ. РџРѕРїСЂРѕР±СѓР№С‚Рµ РїРѕР·Р¶Рµ.",
-    tradition:"РўСЂР°РґРёС†РёСЏ",city:"Р“РѕСЂРѕРґ",cityByIp:"РћРїСЂРµРґРµР»С‘РЅ РїРѕ IP:",detectAgain:"РћРїСЂРµРґРµР»РёС‚СЊ Р·Р°РЅРѕРІРѕ",
-    audio:"РђСѓРґРёРѕ",audioNote:"Р’РєР»СЋС‡РµРЅС‹ С‚РѕР»СЊРєРѕ СЂРµР°Р»СЊРЅС‹Рµ Р°СѓРґРёРѕС„Р°Р№Р»С‹ РёР· РёСЃС‚РѕС‡РЅРёРєРѕРІ. Р•СЃР»Рё С„Р°Р№Р»Р° РЅРµС‚ вЂ” РєРЅРѕРїРєР° В«РЎР»СѓС€Р°С‚СЊВ» РЅРµ РїРѕРєР°Р·С‹РІР°РµС‚СЃСЏ.",
-    language:"РЇР·С‹Рє",
-    playerAudio:"РђСѓРґРёРѕ",playerFile:"РђСѓРґРёРѕС„Р°Р№Р»",playerPause:"РџР°СѓР·Р°",playerPlay:"Р’РѕСЃРїСЂРѕРёР·РІРµСЃС‚Рё",playerStop:"РЎС‚РѕРї",playerError:"РђСѓРґРёРѕС„Р°Р№Р» РЅРµРґРѕСЃС‚СѓРїРµРЅ",
-    sunMorning:"РЈС‚СЂРѕ",sunDay:"Р”РµРЅСЊ",sunEvening:"Р’РµС‡РµСЂ",sunNight:"РќРѕС‡СЊ",
-    surahWord:"РЎСѓСЂР°",ofWord:"РёР·",chapterWord:"Р“Р»Р°РІР°",verseWord:"РЎС‚РёС…",
-    templeOfDay:"С…СЂР°Рј РґРЅСЏ",templeAny:"РҐСЂР°Рј",mosque:"РњРµС‡РµС‚СЊ",church:"Р¦РµСЂРєРѕРІСЊ",cathedral:"РЎРѕР±РѕСЂ",monastery:"РњРѕРЅР°СЃС‚С‹СЂСЊ",chapel:"Р§Р°СЃРѕРІРЅСЏ",
-    title:"РўРёС…РёР№ СЃРІРµС‚ вЂ” РСЃР»Р°Рј Рё РџСЂР°РІРѕСЃР»Р°РІРёРµ"
+    pickTitle:"Выберите традицию. На фоне — храм вашего города, подобранный по IP и меняющийся каждый день.",
+    tagMosque:"Мечеть",tagChurch:"Церковь",
+    islam:"Ислам",orthodox:"Православие",christianity:"Христианство",
+    branchTitle:"Выберите направление",branchSub:"Внутри традиции есть разные направления: тексты, молитвы и подписи различаются.",
+    branchBack:"← К традициям",branch:"Направление",
+    sunni:"Суннизм",shia:"Шиизм",catholic:"Католицизм",protestant:"Протестантизм",
+    islamDesc:"Намазы, Коран (арабский + перевод + реальное аудио), дуа, новости.",
+    orthodoxDesc:"Библия, молитвослов, правило, реальное аудио, новости.",
+    langTitle:"Выберите язык",langSub:"Язык интерфейса. Позже можно изменить в настройках.",
+    back:"← Назад",
+    day:"День",texts:"Тексты",read:"Чтение",news:"Новости",history:"История",historyTitle:"История храмов",profile:"Профиль",
+    histSubRadius:"Местные храмы и религиозные места в радиусе 100 км",
+    histSubNearest:"Ближайшие храмы и религиозные места к вам",
+    histTempleOfDay:"Храм дня",histNoPhotos:"Фотографии не найдены — показаны ближайшие места",
+    histEmpty:"Места и фотографии не найдены. Попробуйте позже.",histKm:"км",
+    histStoryChurch:"Краткая история церкви и храмов",histStoryMosque:"Краткая история мечетей и храмов",
+    readTitle:"Чтение",readSub:"Листайте ленту: предыдущий/следующий фрагмент.",
+    prev:"← Назад",nextPage:"Далее →",
+    settingsTitle:"Настройки",settingsSub:"Город, традиция, язык, аудио.",
+    newsTitle:"Новости",
+    textsTitleQuran:"Коран",
+    textsSubQuran:"Данные: api.alquran.cloud (резерв: api.quran.com). Аудио — только реальные файлы.",
+    textsTitleBible:"Библия",
+    textsSubBible:"Синодальный перевод: bible-api.com (резерв: api.getbible.net). Только тексты, без ИИ-озвучки.",
+    surahs:"Суры",excerpts:"Отрывки",
+    verified:"✓ сверено",singleSource:"✓ один источник",disagree:"Расхождение источников",
+    unavailable:"Источник временно недоступен",
+    listen:"▶ Слушать",open:"Открыть →",
+    done:"Выполнено",next:"Скоро",none:"—",
+    leftH:"ч",leftM:"мин",now:"Сейчас",inPrefix:"Через",
+    ruleOfDay:"Правило дня",hourOfPrayer:"Час молитвы",
+    morningRule:"Утреннее правило",middayRule:"Дневное чтение",eveningRule:"Вечернее правило",
+    catholicMorning:"Утренняя молитва (Лауды)",catholicMidday:"Обеденная молитва",catholicEvening:"Вечерня (Весперы)",
+    protMorning:"Утренняя молитва",protMidday:"Дневное чтение",protEvening:"Вечерняя молитва",
+    transQuran:"Перевод Корана:",transBible:"Перевод Библии:",
+    newsSubPrefix:"Мультиисточник: Google News + региональные RSS + религиозные медиа",
+    foundPrefix:"Найдено",foundMid:"материалов из",foundSuffix:"источников:",
+    foundAndMore:"и др.",noNews:"Новостей не найдено. Попробуйте позже.",
+    tradition:"Традиция",city:"Город",cityByIp:"Определён по IP:",detectAgain:"Определить заново",
+    audio:"Аудио",audioNote:"Включены только реальные аудиофайлы из источников. Если файла нет — кнопка «Слушать» не показывается.",
+    language:"Язык",
+    playerAudio:"Аудио",playerFile:"Аудиофайл",playerPause:"Пауза",playerPlay:"Воспроизвести",playerStop:"Стоп",playerError:"Аудиофайл недоступен",
+    sunMorning:"Утро",sunDay:"День",sunEvening:"Вечер",sunNight:"Ночь",
+    surahWord:"Сура",ofWord:"из",chapterWord:"Глава",verseWord:"Стих",
+    templeOfDay:"храм дня",templeAny:"Храм",mosque:"Мечеть",church:"Церковь",cathedral:"Собор",monastery:"Монастырь",chapel:"Часовня",
+    title:"Тихий свет — Ислам и Православие"
   },
   en:{
     pickTitle:"Choose a tradition. The background shows a temple in your city, picked by IP and changing daily.",
     tagMosque:"Mosque",tagChurch:"Church",
     islam:"Islam",orthodox:"Orthodoxy",christianity:"Christianity",
     branchTitle:"Choose a branch",branchSub:"Each tradition has branches with different texts, prayers and labels.",
-    branchBack:"в†ђ To traditions",branch:"Branch",
+    branchBack:"← To traditions",branch:"Branch",
     sunni:"Sunni",shia:"Shia",catholic:"Catholicism",protestant:"Protestantism",
     islamDesc:"Prayers, Quran (Arabic + translation + real audio), duas, news.",
     orthodoxDesc:"Bible, prayer book, daily rule, real audio, news.",
     langTitle:"Choose language",langSub:"Interface language. You can change it later in settings.",
-    back:"в†ђ Back",
+    back:"← Back",
     day:"Day",texts:"Texts",read:"Reading",news:"News",history:"History",historyTitle:"Temples nearby",profile:"Profile",
     histSubRadius:"Local temples and religious sites within 100 km",
     histSubNearest:"Nearest temples and religious sites to you",
-    histTempleOfDay:"Temple of the day",histNoPhotos:"No photos found вЂ” showing nearest places",
+    histTempleOfDay:"Temple of the day",histNoPhotos:"No photos found — showing nearest places",
     histEmpty:"No places or photos found. Try again later.",histKm:"km",
     histStoryChurch:"A short history of the Church and temples",histStoryMosque:"A short history of mosques and temples",
     readTitle:"Reading",readSub:"Scroll the feed: previous / next fragment.",
-    prev:"в†ђ Back",nextPage:"Next в†’",
+    prev:"← Back",nextPage:"Next →",
     settingsTitle:"Settings",settingsSub:"City, tradition, language, audio.",
     newsTitle:"News",
     textsTitleQuran:"Quran",
-    textsSubQuran:"Sources: api.alquran.cloud (fallback: api.quran.com). Audio вЂ” real files only.",
+    textsSubQuran:"Sources: api.alquran.cloud (fallback: api.quran.com). Audio — real files only.",
     textsTitleBible:"Bible",
     textsSubBible:"Synodal translation: bible-api.com (fallback: api.getbible.net). Text only, no AI voice.",
     surahs:"Surahs",excerpts:"Excerpts",
-    verified:"вњ“ verified",singleSource:"вњ“ single source",disagree:"Sources disagree",
+    verified:"✓ verified",singleSource:"✓ single source",disagree:"Sources disagree",
     unavailable:"Source temporarily unavailable",
-    listen:"в–¶ Listen",open:"Open в†’",
-    done:"Done",next:"Next",none:"вЂ”",
+    listen:"▶ Listen",open:"Open →",
+    done:"Done",next:"Next",none:"—",
     leftH:"h",leftM:"min",now:"Now",inPrefix:"In",
     ruleOfDay:"Daily rule",hourOfPrayer:"Hour of prayer",
     morningRule:"Morning rule",middayRule:"Daily reading",eveningRule:"Evening rule",
@@ -610,23 +610,23 @@ const I18N={
     foundPrefix:"Found",foundMid:"items from",foundSuffix:"sources:",
     foundAndMore:"and others",noNews:"No news found. Try again later.",
     tradition:"Tradition",city:"City",cityByIp:"Detected by IP:",detectAgain:"Detect again",
-    audio:"Audio",audioNote:"Only real audio files from sources are included. If no file вЂ” Listen button is hidden.",
+    audio:"Audio",audioNote:"Only real audio files from sources are included. If no file — Listen button is hidden.",
     language:"Language",
     playerAudio:"Audio",playerFile:"Audio file",playerPause:"Pause",playerPlay:"Play",playerStop:"Stop",playerError:"Audio file unavailable",
     sunMorning:"Morning",sunDay:"Day",sunEvening:"Evening",sunNight:"Night",
     surahWord:"Surah",ofWord:"of",chapterWord:"Chapter",verseWord:"Verse",
     templeOfDay:"temple of the day",templeAny:"Temple",mosque:"Mosque",church:"Church",cathedral:"Cathedral",monastery:"Monastery",chapel:"Chapel",
-    title:"Quiet Light вЂ” Islam and Orthodoxy"
+    title:"Quiet Light — Islam and Orthodoxy"
   }
 };
 function t(key){const lang=state.lang||"ru";return(I18N[lang]&&I18N[lang][key])||I18N.ru[key]||key}
 const PRAYER_NAMES={
-  ru:{Fajr:"Р¤Р°РґР¶СЂ",Sunrise:"Р’РѕСЃС…РѕРґ",Dhuhr:"Р—СѓС…СЂ",Asr:"РђСЃСЂ",Maghrib:"РњР°РіСЂРёР±",Isha:"РС€Р°"},
+  ru:{Fajr:"Фаджр",Sunrise:"Восход",Dhuhr:"Зухр",Asr:"Аср",Maghrib:"Магриб",Isha:"Иша"},
   en:{Fajr:"Fajr",Sunrise:"Sunrise",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"}
 };
 function prayerName(key){return(PRAYER_NAMES[state.lang||"ru"]||PRAYER_NAMES.ru)[key]||key}
 const SURAH_NAMES={
-  ru:{1:"РђР»СЊ-Р¤Р°С‚РёС…Р°",112:"РђР»СЊ-РС…Р»СЏСЃ",113:"РђР»СЊ-Р¤Р°Р»СЏРє",114:"РђРЅ-РќР°СЃ"},
+  ru:{1:"Аль-Фатиха",112:"Аль-Ихляс",113:"Аль-Фаляк",114:"Ан-Нас"},
   en:{1:"Al-Fatiha",112:"Al-Ikhlas",113:"Al-Falaq",114:"An-Nas"}
 };
 function surahName(n){return(SURAH_NAMES[state.lang||"ru"]||SURAH_NAMES.ru)[n]||""}
@@ -645,7 +645,7 @@ document.addEventListener("click",e=>{
   setTimeout(()=>w.remove(),620);
 });
 
-/* ===== Р’Р Р•РњРЇ Р РђРЎРўР РћРќРћРњРРЇ ===== */
+/* ===== ВРЕМЯ И АСТРОНОМИЯ ===== */
 function localTimeStr(d=new Date()){
   return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
 }
@@ -666,7 +666,7 @@ function fmtLeft(min){
   if(m)parts.push(`${m} ${t("leftM")}`);
   return `${t("inPrefix")} ${parts.join(" ")}`;
 }
-/* РЎРѕР»РЅРµС‡РЅС‹Рµ РїР°СЂР°РјРµС‚СЂС‹: СЃРєР»РѕРЅРµРЅРёРµ, СѓСЂР°РІРЅРµРЅРёРµ РІСЂРµРјРµРЅРё, РІС‹СЃРѕС‚Р° СЃРѕР»РЅС†Р°, РІСЂРµРјРµРЅР° РІРѕСЃС…РѕРґР°/Р·Р°РєР°С‚Р° */
+/* Солнечные параметры: склонение, уравнение времени, высота солнца, времена восхода/заката */
 function solar(date,lat,lon){
   const start=Date.UTC(date.getFullYear(),0,0);
   const doy=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-start)/86400000);
@@ -697,7 +697,7 @@ function solar(date,lat,lon){
     isha:toLocal(noonUTC+4*ha(-15))
   };
 }
-let currentGeo={lat:55.7961,lon:49.1064,city:"РљР°Р·Р°РЅСЊ",country:"Р РѕСЃСЃРёСЏ"};
+let currentGeo={lat:55.7961,lon:49.1064,city:"Казань",country:"Россия"};
 
 function applyLang(){
   const lang=state.lang||"ru";
@@ -718,10 +718,10 @@ function updateSun(){
   const now=new Date(),m=now.getHours()*60+now.getMinutes();
   const s=solar(now,currentGeo.lat,currentGeo.lon);
   let lblKey,emoji,svg,spin;
-  if(s.elevation>0){lblKey="sunDay";emoji="вЂпёЏ";spin="spin";svg=`<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>`}
-  else if(m<s.sunrise&&s.sunrise-m<=90){lblKey="sunMorning";emoji="рџЊ…";spin="spin";svg=`<path d="M3 17h18M6 17a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4v2M5.5 7.5l1.4 1.4M18.5 7.5l-1.4 1.4"/>`}
-  else if(m>=s.sunset&&m-s.sunset<=90){lblKey="sunEvening";emoji="рџЊ‡";spin="";svg=`<path d="M4 17h16M7 17a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`}
-  else{lblKey="sunNight";emoji="рџЊ™";spin="";svg=`<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>`}
+  if(s.elevation>0){lblKey="sunDay";emoji="☀️";spin="spin";svg=`<circle cx="12" cy="12" r="4.6" fill="currentColor"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>`}
+  else if(m<s.sunrise&&s.sunrise-m<=90){lblKey="sunMorning";emoji="🌅";spin="spin";svg=`<path d="M3 17h18M6 17a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4v2M5.5 7.5l1.4 1.4M18.5 7.5l-1.4 1.4"/>`}
+  else if(m>=s.sunset&&m-s.sunset<=90){lblKey="sunEvening";emoji="🌇";spin="";svg=`<path d="M4 17h16M7 17a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`}
+  else{lblKey="sunNight";emoji="🌙";spin="";svg=`<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>`}
   $("sunLbl").textContent=t(lblKey);
   $("sunTime").textContent=localTimeStr(now);
   const b=$("sunBadge");
@@ -754,8 +754,8 @@ function updateSun(){
   }
 }
 
-/* ===== Р“Р•Рћ ===== */
-const GEO_FALLBACK={city:"РљР°Р·Р°РЅСЊ",lat:55.7961,lon:49.1064,country:"Р РѕСЃСЃРёСЏ"};
+/* ===== ГЕО ===== */
+const GEO_FALLBACK={city:"Казань",lat:55.7961,lon:49.1064,country:"Россия"};
 async function detectGeo(force=false){
   if(!force){const c=cache.get("geo");if(c)return c}
   else cache.set("geo",null);
@@ -775,18 +775,18 @@ async function detectGeo(force=false){
   return GEO_FALLBACK;
 }
 
-/* ===== Р¤РћРўРћ РҐР РђРњРђ ===== */
+/* ===== ФОТО ХРАМА ===== */
 function classifyTemple(text){
   const s=String(text||"").toLowerCase();
   const en=state.lang==="en";
-  if(/РјРµС‡РµС‚|mosque|masjid|РёСЃР»Р°Рј|islam/.test(s))return{kind:"mosque",tag:en?"Mosque":"РњРµС‡РµС‚СЊ"};
-  if(/РјРѕРЅР°СЃС‚С‹СЂ|monastery/.test(s))return{kind:"church",tag:en?"Monastery":"РњРѕРЅР°СЃС‚С‹СЂСЊ"};
-  if(/СЃРѕР±РѕСЂ|cathedral/.test(s))return{kind:"church",tag:en?"Cathedral":"РЎРѕР±РѕСЂ"};
-  if(/С‡Р°СЃРѕРІРЅ|chapel/.test(s))return{kind:"church",tag:en?"Chapel":"Р§Р°СЃРѕРІРЅСЏ"};
-  if(/С†РµСЂРє|church|С…СЂР°Рј|basilica|СЃРёРЅР°РіРѕРі|synagogue/.test(s)){
-    return{kind:"church",tag:en?(/СЃРёРЅР°РіРѕРі|synagogue/.test(s)?"Synagogue":"Church"):(/СЃРёРЅР°РіРѕРі|synagogue/.test(s)?"РЎРёРЅР°РіРѕРіР°":"Р¦РµСЂРєРѕРІСЊ")};
+  if(/мечет|mosque|masjid|ислам|islam/.test(s))return{kind:"mosque",tag:en?"Mosque":"Мечеть"};
+  if(/монастыр|monastery/.test(s))return{kind:"church",tag:en?"Monastery":"Монастырь"};
+  if(/собор|cathedral/.test(s))return{kind:"church",tag:en?"Cathedral":"Собор"};
+  if(/часовн|chapel/.test(s))return{kind:"church",tag:en?"Chapel":"Часовня"};
+  if(/церк|church|храм|basilica|синагог|synagogue/.test(s)){
+    return{kind:"church",tag:en?(/синагог|synagogue/.test(s)?"Synagogue":"Church"):(/синагог|synagogue/.test(s)?"Синагога":"Церковь")};
   }
-  return{kind:"other",tag:en?"Temple":"РҐСЂР°Рј"};
+  return{kind:"other",tag:en?"Temple":"Храм"};
 }
 function distKm(lat1,lon1,lat2,lon2){
   const R=6371,p1=lat1*Math.PI/180,p2=lat2*Math.PI/180;
@@ -797,7 +797,7 @@ function distKm(lat1,lon1,lat2,lon2){
 async function fetchTemplePool(geo){
   const key=`temple4:${state.tradition}:${geo.city}:${geo.lat.toFixed(2)}:${geo.lon.toFixed(2)}`;
   const c=cache.get(key);if(c&&c.length)return c;
-  const kw=/РјРµС‡РµС‚|mosque|masjid|С†РµСЂРє|church|СЃРѕР±РѕСЂ|cathedral|С…СЂР°Рј|РјРѕРЅР°СЃС‚С‹СЂ|monastery|С‡Р°СЃРѕРІРЅ|chapel|basilica|СЃРёРЅР°РіРѕРі|synagogue/i;
+  const kw=/мечет|mosque|masjid|церк|church|собор|cathedral|храм|монастыр|monastery|часовн|chapel|basilica|синагог|synagogue/i;
   const commons="https://commons.wikimedia.org/w/api.php?format=json&origin=*";
   const mapPages=j=>Object.values(j.query?.pages||{}).map(p=>{
     const ii=p.imageinfo?.[0]||{};
@@ -809,13 +809,13 @@ async function fetchTemplePool(geo){
       lat:co?+co.lat:null,lon:co?+co.lon:null,page:"https://commons.wikimedia.org/wiki/"+encodeURIComponent(p.title.replace(/ /g,"_"))};
   });
   let raw=[];
-  // Р Р°РґРёСѓСЃ 10000 Рј вЂ” РјР°РєСЃРёРјР°Р»СЊРЅРѕ РґРѕРїСѓСЃС‚РёРјРѕРµ Р·РЅР°С‡РµРЅРёРµ API Wikimedia Commons
+  // Радиус 10000 м — максимально допустимое значение API Wikimedia Commons
   try{
     const u=`${commons}&action=query&generator=geosearch&ggscoord=${geo.lat}|${geo.lon}&ggsradius=10000&ggslimit=50&ggsnamespace=6&prop=imageinfo|coordinates&iiprop=url|extmetadata&iiurlwidth=1200`;
     raw.push(...mapPages(await getJSON(u,10000)));
   }catch{}
   if(raw.filter(x=>x.url&&kw.test(x.hay)).length<6){
-    const queries=[`${geo.city} РјРµС‡РµС‚СЊ mosque`,`${geo.city} С†РµСЂРєРѕРІСЊ СЃРѕР±РѕСЂ church cathedral monastery`];
+    const queries=[`${geo.city} мечеть mosque`,`${geo.city} церковь собор church cathedral monastery`];
     for(const q of queries){
       try{
         const u=`${commons}&action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=30&prop=imageinfo|coordinates&iiprop=url|extmetadata&iiurlwidth=1200`;
@@ -825,7 +825,7 @@ async function fetchTemplePool(geo){
   }
   if(raw.filter(x=>x.url&&kw.test(x.hay)).length<12){
     const region=geo.country||geo.city;
-    const q=`${region} ${state.tradition==="islam"?"РјРµС‡РµС‚СЊ":"С†РµСЂРєРѕРІСЊ С…СЂР°Рј"}`;
+    const q=`${region} ${state.tradition==="islam"?"мечеть":"церковь храм"}`;
     try{
       const u=`${commons}&action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrnamespace=6&gsrlimit=40&prop=imageinfo|coordinates&iiprop=url|extmetadata&iiurlwidth=1200`;
       raw.push(...mapPages(await getJSON(u,10000)));
@@ -872,7 +872,7 @@ async function renderLandingBg(){
   if(token!==bgToken)return;
   const caption=(tag,city)=>{
     const dayWord=t("templeOfDay");
-    $("landingCap").textContent=`${city||geo.city} В· ${tag||t("templeAny")} В· ${dayWord}`;
+    $("landingCap").textContent=`${city||geo.city} · ${tag||t("templeAny")} · ${dayWord}`;
   };
   if(!pool.length){currentTempleTag=t("templeAny");caption(currentTempleTag,geo.city);return}
   const pick=pickTempleForToday(pool);
@@ -897,7 +897,7 @@ async function renderLandingBg(){
   img.src=pick.url;
 }
 
-/* ===== РќРђРњРђР—Р« ===== */
+/* ===== НАМАЗЫ ===== */
 function fallbackTimings(geo){
   const s=solar(new Date(),geo.lat,geo.lon);
   return["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"]
@@ -919,11 +919,11 @@ async function fetchTimings(geo){
   }
 }
 
-/* ===== РќРћР РњРђР›РР—РђР¦РРЇ Р”Р›РЇ РЎР’Р•Р РљР РРЎРўРћР§РќРРљРћР’ ===== */
+/* ===== НОРМАЛИЗАЦИЯ ДЛЯ СВЕРКИ ИСТОЧНИКОВ ===== */
 function normAr(s){
   return String(s||"")
     .replace(/[\uFEFF\u0640-\u065F\u0670\u06D0\u06D6-\u06ED]/g,"")
-    .replace(/Щ±/g,"Ш§").replace(/[ШўШЈШҐ]/g,"Ш§").replace(/Щ‰/g,"ЩЉ").replace(/Ш©/g,"Щ‡")
+    .replace(/ٱ/g,"ا").replace(/[آأإ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
     .replace(/\s+/g,"");
 }
 function normText(s){
@@ -943,14 +943,14 @@ function statusBadge(v){
   return`<span class="warn">${t("disagree")}${v.errs&&v.errs.length?": "+esc(v.errs.join("; ")):""}</span>`;
 }
 
-/* ===== РљРћР РђРќ (РѕСЃРЅРѕРІРЅРѕР№ + СЂРµР·РµСЂРІ) ===== */
+/* ===== КОРАН (основной + резерв) ===== */
 async function fetchQuranVerified(surah,br=branchInfo()){
   const key=`quranV2:${br.key}:${br.trans}:${surah}`;const c=cache.get(key);if(c)return c;
   const srcA=async()=>{
     const j=await getJSON(`https://api.alquran.cloud/v1/surah/${surah}/editions/quran-uthmani,${br.trans},ar.alafasy`);
     const ar=j.data?.[0]?.ayahs||[],ru=j.data?.[1]?.ayahs||[],au=j.data?.[2]?.ayahs||[];
     if(!ar.length)throw 0;
-    return{title:j.data?.[0]?.name||surahName(surah)||("РЎСѓСЂР° "+surah),count:ar.length,
+    return{title:j.data?.[0]?.name||surahName(surah)||("Сура "+surah),count:ar.length,
       ayahs:ar.map((a,i)=>({ar:a.text||"",ru:ru[i]?.text||"",audio:au[i]?.audio||""}))};
   };
   const srcB=async()=>{
@@ -961,12 +961,12 @@ async function fetchQuranVerified(surah,br=branchInfo()){
   let a=null,b=null,errs=[];
   try{a=await srcA()}catch{errs.push("alquran.cloud")}
   try{b=await srcB()}catch{errs.push("quran.com")}
-  // Р•СЃР»Рё РѕСЃРЅРѕРІРЅРѕР№ РёСЃС‚РѕС‡РЅРёРє РЅРµ РѕС‚РґР°Р» РґР°РЅРЅС‹Рµ вЂ” Р±РµСЂС‘Рј РїРµСЂРµРІРѕРґ РѕС‚РґРµР»СЊРЅРѕ
+  // Если основной источник не отдал данные — берём перевод отдельно
   if(!a&&b){
     try{
       const j=await getJSON(`https://api.alquran.cloud/v1/surah/${surah}/${br.trans}`);
       const ru=j.data?.ayahs||[];
-      if(ru.length)a={title:j.data?.name||surahName(surah)||("РЎСѓСЂР° "+surah),count:ru.length,
+      if(ru.length)a={title:j.data?.name||surahName(surah)||("Сура "+surah),count:ru.length,
         ayahs:ru.map(x=>({ar:"",ru:x.text||"",audio:""}))};
       else errs.push(br.trans);
     }catch{errs.push(br.trans)}
@@ -977,24 +977,24 @@ async function fetchQuranVerified(surah,br=branchInfo()){
   cache.set(key,out);return out;
 }
 
-/* ===== Р‘РР‘Р›РРЇ (СЃРёРЅРѕРґР°Р»СЊРЅС‹Р№ РїРµСЂРµРІРѕРґ, РѕСЃРЅРѕРІРЅРѕР№ + СЂРµР·РµСЂРІ) ===== */
+/* ===== БИБЛИЯ (синодальный перевод, основной + резерв) ===== */
 const BIBLE_REFS=[
-  {ref:"psalm 22",ru:"РџСЃР°Р»РѕРј 22",en:"Psalm 22",book:19,chapter:22,chapters:{web:23},alt:{web:{ru:"РџСЃР°Р»РѕРј 23",en:"Psalm 23"}}},
-  {ref:"matthew 5:3-12",ru:"РњР°С‚С„РµР№ 5:3вЂ“12",en:"Matthew 5:3вЂ“12",book:40,chapter:5,from:3,to:12},
-  {ref:"john 3:16",ru:"РРѕР°РЅРЅ 3:16",en:"John 3:16",book:43,chapter:3,from:16,to:16},
-  {ref:"1 corinthians 13",ru:"1-Рµ РљРѕСЂРёРЅС„СЏРЅР°Рј 13",en:"1 Corinthians 13",book:46,chapter:13}
+  {ref:"psalm 22",ru:"Псалом 22",en:"Psalm 22",book:19,chapter:22,chapters:{web:23},alt:{web:{ru:"Псалом 23",en:"Psalm 23"}}},
+  {ref:"matthew 5:3-12",ru:"Матфей 5:3–12",en:"Matthew 5:3–12",book:40,chapter:5,from:3,to:12},
+  {ref:"john 3:16",ru:"Иоанн 3:16",en:"John 3:16",book:43,chapter:3,from:16,to:16},
+  {ref:"1 corinthians 13",ru:"1-е Коринфянам 13",en:"1 Corinthians 13",book:46,chapter:13}
 ];
 const READER_ORTH=[
-  {ref:"psalm 1",ru:"РџСЃР°Р»РѕРј 1",en:"Psalm 1",book:19,chapter:1},
-  {ref:"psalm 22",ru:"РџСЃР°Р»РѕРј 22",en:"Psalm 22",book:19,chapter:22,chapters:{web:23},alt:{web:{ru:"РџСЃР°Р»РѕРј 23",en:"Psalm 23"}}},
-  {ref:"psalm 50",ru:"РџСЃР°Р»РѕРј 50",en:"Psalm 50",book:19,chapter:50,chapters:{web:51},alt:{web:{ru:"РџСЃР°Р»РѕРј 51",en:"Psalm 51"}}},
-  {ref:"psalm 90",ru:"РџСЃР°Р»РѕРј 90",en:"Psalm 90",book:19,chapter:90,chapters:{web:91},alt:{web:{ru:"РџСЃР°Р»РѕРј 91",en:"Psalm 91"}}},
-  {ref:"matthew 5",ru:"РњР°С‚С„РµР№ 5",en:"Matthew 5",book:40,chapter:5},
-  {ref:"matthew 6",ru:"РњР°С‚С„РµР№ 6",en:"Matthew 6",book:40,chapter:6},
-  {ref:"john 3",ru:"РРѕР°РЅРЅ 3",en:"John 3",book:43,chapter:3},
-  {ref:"1 corinthians 13",ru:"1-Рµ РљРѕСЂРёРЅС„СЏРЅР°Рј 13",en:"1 Corinthians 13",book:46,chapter:13},
-  {ref:"romans 8",ru:"Р РёРјР»СЏРЅР°Рј 8",en:"Romans 8",book:45,chapter:8},
-  {ref:"isaiah 53",ru:"РСЃР°РёСЏ 53",en:"Isaiah 53",book:23,chapter:53}
+  {ref:"psalm 1",ru:"Псалом 1",en:"Psalm 1",book:19,chapter:1},
+  {ref:"psalm 22",ru:"Псалом 22",en:"Psalm 22",book:19,chapter:22,chapters:{web:23},alt:{web:{ru:"Псалом 23",en:"Psalm 23"}}},
+  {ref:"psalm 50",ru:"Псалом 50",en:"Psalm 50",book:19,chapter:50,chapters:{web:51},alt:{web:{ru:"Псалом 51",en:"Psalm 51"}}},
+  {ref:"psalm 90",ru:"Псалом 90",en:"Psalm 90",book:19,chapter:90,chapters:{web:91},alt:{web:{ru:"Псалом 91",en:"Psalm 91"}}},
+  {ref:"matthew 5",ru:"Матфей 5",en:"Matthew 5",book:40,chapter:5},
+  {ref:"matthew 6",ru:"Матфей 6",en:"Matthew 6",book:40,chapter:6},
+  {ref:"john 3",ru:"Иоанн 3",en:"John 3",book:43,chapter:3},
+  {ref:"1 corinthians 13",ru:"1-е Коринфянам 13",en:"1 Corinthians 13",book:46,chapter:13},
+  {ref:"romans 8",ru:"Римлянам 8",en:"Romans 8",book:45,chapter:8},
+  {ref:"isaiah 53",ru:"Исаия 53",en:"Isaiah 53",book:23,chapter:53}
 ];
 function bibleLabel(item){
   const alt=item.alt?.[branchInfo().trans];
@@ -1005,11 +1005,11 @@ async function fetchBibleVerified(item,br=branchInfo()){
   const chapter=item.chapters?.[br.trans]||item.chapter;
   const srcA=br.trans==="synodal"?async()=>{
     const j=await getJSON(`https://bible-api.com/${encodeURIComponent(item.ref)}?translation=synodal`);
-    if(!j.text||!/[Р°-СЏС‘]/i.test(j.text))throw 0; // РЅРµ РїРѕРєР°Р·С‹РІР°РµРј Р°РЅРіР»РѕСЏР·С‹С‡РЅС‹Р№ С‚РµРєСЃС‚ РІРјРµСЃС‚Рѕ СЃРёРЅРѕРґР°Р»СЊРЅРѕРіРѕ
+    if(!j.text||!/[а-яё]/i.test(j.text))throw 0; // не показываем англоязычный текст вместо синодального
     return{title:j.reference||bibleLabel(item),text:j.text.trim()};
   }:null;
   const srcB=async()=>{
-    // api.getbible.net/v2: /{РїРµСЂРµРІРѕРґ}/{РЅРѕРјРµСЂ РєРЅРёРіРё}/{РіР»Р°РІР°}.json
+    // api.getbible.net/v2: /{перевод}/{номер книги}/{глава}.json
     const j=await getJSON(`https://api.getbible.net/v2/${br.trans}/${item.book}/${chapter}.json`);
     let vs=Array.isArray(j.verses)?j.verses:[];
     if(item.from)vs=vs.filter(v=>v.verse>=item.from&&v.verse<=(item.to||item.from));
@@ -1026,7 +1026,7 @@ async function fetchBibleVerified(item,br=branchInfo()){
   cache.set(key,out);return out;
 }
 
-/* ===== РќРћР’РћРЎРўР ===== */
+/* ===== НОВОСТИ ===== */
 function cleanDesc(desc,title){
   let s=String(desc||"").replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
   const a=String(title||"").trim();
@@ -1049,7 +1049,7 @@ async function rssFeed(url){
         text:cleanDesc(i.description,title),src:j.feed?.title||url.replace(/^https?:\/\//,"").split("/")[0].replace("www.","")};
     }).filter(x=>x.title&&x.link);
   }catch{}
-  // Р РµР·РµСЂРІ: CORS-РїСЂРѕРєСЃРё + СЂР°Р·Р±РѕСЂ XML
+  // Резерв: CORS-прокси + разбор XML
   try{
     const xml=await getText("https://api.allorigins.win/raw?url="+encodeURIComponent(url),10000);
     const doc=new DOMParser().parseFromString(xml,"text/xml");
@@ -1066,11 +1066,11 @@ async function rssFeed(url){
 async function fetchNewsMulti(city,tradition){
   const key="newsM:"+city+":"+tradition;const c=cache.get(key);if(c&&c.length)return c;
   const qCity=encodeURIComponent(city);
-  const qRel=tradition==="islam"?encodeURIComponent(`${city} РёСЃР»Р°Рј OR РјРµС‡РµС‚СЊ OR РЅР°РјР°Р· OR С…РёРґР¶СЂР°`):encodeURIComponent(`${city} РїСЂР°РІРѕСЃР»Р°РІРёРµ OR С†РµСЂРєРѕРІСЊ OR РјРѕРЅР°СЃС‚С‹СЂСЊ OR С…СЂР°Рј OR РµРїР°СЂС…РёСЏ`);
+  const qRel=tradition==="islam"?encodeURIComponent(`${city} ислам OR мечеть OR намаз OR хиджра`):encodeURIComponent(`${city} православие OR церковь OR монастырь OR храм OR епархия`);
   const feeds=[
     `https://news.google.com/rss/search?q=${qRel}&hl=ru&gl=RU&ceid=RU:ru`,
-    `https://news.google.com/rss/search?q=${qCity}+СЂРµР»РёРіРёСЏ&hl=ru&gl=RU&ceid=RU:ru`,
-    `https://news.google.com/rss/search?q=${encodeURIComponent("СЂРµР»РёРіРёСЏ Р РѕСЃСЃРёСЏ")}&hl=ru&gl=RU&ceid=RU:ru`,
+    `https://news.google.com/rss/search?q=${qCity}+религия&hl=ru&gl=RU&ceid=RU:ru`,
+    `https://news.google.com/rss/search?q=${encodeURIComponent("религия Россия")}&hl=ru&gl=RU&ceid=RU:ru`,
     "https://ria.ru/export/rss2/archive/index.xml",
     "https://tass.ru/rss/v2.xml",
     "https://www.interfax.ru/rss.asp",
@@ -1080,14 +1080,14 @@ async function fetchNewsMulti(city,tradition){
   const results=await Promise.all(feeds.map(rssFeed));
   let all=[].concat(...results);
   const cityLower=(city||"").toLowerCase();
-  const relRe=tradition==="islam"?/РёСЃР»Р°Рј|РјРµС‡РµС‚|РЅР°РјР°Р·|РјСѓСЃСѓР»СЊРј|С…РёРґР¶СЂ|РєРѕСЂР°РЅ|СЂР°РјР°РґР°РЅ|РґСѓР°/i:/РїСЂР°РІРѕСЃР»Р°РІ|С†РµСЂРє|РјРѕРЅР°СЃС‚С‹СЂ|С…СЂР°Рј|РµРїР°СЂС…|СЃРѕР±РѕСЂ|РёРєРѕРЅ|РїР°С‚СЂРёР°СЂС…|РїСЃР°Р»РѕРј/i;
+  const relRe=tradition==="islam"?/ислам|мечет|намаз|мусульм|хиджр|коран|рамадан|дуа/i:/православ|церк|монастыр|храм|епарх|собор|икон|патриарх|псалом/i;
   all=all.filter(n=>relRe.test(n.title+" "+n.text)||(cityLower&&(n.title+" "+n.text).toLowerCase().includes(cityLower)));
   const seen=new Set();
   all=all.filter(n=>{
-    const k=n.title.toLowerCase().replace(/[^a-zР°-СЏ0-9]/gi,"").slice(0,60);
+    const k=n.title.toLowerCase().replace(/[^a-zа-я0-9]/gi,"").slice(0,60);
     if(seen.has(k))return false;seen.add(k);return true;
   });
-  // РЎРЅР°С‡Р°Р»Р° СЃРІРµР¶РёРµ, РїСЂРё СЂР°РІРЅРѕР№ РґР°С‚Рµ вЂ” РјР°С‚РµСЂРёР°Р»С‹ Рѕ РіРѕСЂРѕРґРµ
+  // Сначала свежие, при равной дате — материалы о городе
   all.sort((a,b)=>{
     const dc=(b.ts||0)-(a.ts||0);
     if(dc)return dc;
@@ -1099,16 +1099,16 @@ async function fetchNewsMulti(city,tradition){
   cache.set(key,finalList);return finalList;
 }
 
-/* ===== РРЎРўРћР РРЇ: РљРћР›Р›РђР– РњР•РЎРўРќР«РҐ РҐР РђРњРћР’ ===== */
+/* ===== ИСТОРИЯ: КОЛЛАЖ МЕСТНЫХ ХРАМОВ ===== */
 function classifyPlace(tags){
   const s=[tags.name,tags["name:ru"],tags["name:en"],tags.religion,tags.denomination,tags.building].join(" ").toLowerCase();
   let kind="other";
-  if(/РјРµС‡РµС‚|mosque|masjid|РёСЃР»Р°Рј|islam/.test(s))kind="mosque";
-  else if(/С†РµСЂРє|church|СЃРѕР±РѕСЂ|cathedral|С…СЂР°Рј|РјРѕРЅР°СЃС‚С‹СЂ|monastery|С‡Р°СЃРѕРІРЅ|chapel|РєРѕСЃС‚РµР»|РєРёСЂС…|basilica|РїСЂР°РІРѕСЃР»Р°РІ|РєР°С‚РѕР»РёРє|РїСЂРѕС‚РµСЃС‚Р°РЅС‚/.test(s))kind="church";
+  if(/мечет|mosque|masjid|ислам|islam/.test(s))kind="mosque";
+  else if(/церк|church|собор|cathedral|храм|монастыр|monastery|часовн|chapel|костел|кирх|basilica|православ|католик|протестант/.test(s))kind="church";
   let branch=null;
-  if(/РїСЂР°РІРѕСЃР»Р°РІ|orthodox|СЃС‚Р°СЂРѕРѕР±СЂСЏРґ/.test(s))branch="orthodox";
-  else if(/РєР°С‚РѕР»РёРє|catholic|РєРѕСЃС‚РµР»|Р±Р°Р·РёР»РёРє/.test(s))branch="catholic";
-  else if(/РїСЂРѕС‚РµСЃС‚Р°РЅС‚|protestant|Р»СЋС‚РµСЂР°РЅ|lutheran|Р±Р°РїС‚РёСЃС‚|baptist|РјРµС‚РѕРґРёСЃС‚|methodist|СЂРµС„РѕСЂРјР°С‚|reformed|РµРІР°РЅРіРµР»|evangelical|РєРёСЂС…|kirche/.test(s))branch="protestant";
+  if(/православ|orthodox|старообряд/.test(s))branch="orthodox";
+  else if(/католик|catholic|костел|базилик/.test(s))branch="catholic";
+  else if(/протестант|protestant|лютеран|lutheran|баптист|baptist|методист|methodist|реформат|reformed|евангел|evangelical|кирх|kirche/.test(s))branch="protestant";
   return{kind,branch,religion:tags.religion||""};
 }
 async function fetchWorshipPlaces(geo,radius){
@@ -1144,38 +1144,38 @@ function escapeAttr(s){return esc(s)}
 const HISTORY_STORY={
   ru:{
     churchCommon:[
-      ["IвЂ“III РІРІ.","РџРµСЂРІС‹Рµ С…СЂРёСЃС‚РёР°РЅРµ СЃРѕР±РёСЂР°Р»РёСЃСЊ РІ РґРѕРјР°С… Рё РєР°С‚Р°РєРѕРјР±Р°С…: С…СЂР°РјРѕРј Р±С‹Р»Р° СЃР°РјР° РѕР±С‰РёРЅР° РІРµСЂСѓСЋС‰РёС…, Р° РЅРµ Р·РґР°РЅРёРµ."],
-      ["313 Рі.","РњРёР»Р°РЅСЃРєРёР№ СЌРґРёРєС‚ СЂР°Р·СЂРµС€РёР» СЃРІРѕР±РѕРґРЅРѕРµ РёСЃРїРѕРІРµРґРѕРІР°РЅРёРµ; СЃ IV РІРµРєР° РїРѕСЏРІР»СЏСЋС‚СЃСЏ РїРµСЂРІС‹Рµ РѕС‚РєСЂС‹С‚С‹Рµ Р±Р°Р·РёР»РёРєРё Рё РєСЂРµС‰Р°Р»СЊРЅРё."],
-      ["IVвЂ“VI РІРІ.","Р’ Р’РёР·Р°РЅС‚РёРё СЃРєР»Р°РґС‹РІР°РµС‚СЃСЏ РєСѓРїРѕР»СЊРЅС‹Р№ С…СЂР°Рј СЃ Р°Р»С‚Р°СЂС‘Рј РЅР° РІРѕСЃС‚РѕРєРµ; РІ 537 РіРѕРґСѓ РѕСЃРІСЏС‰С‘РЅ РЎРѕС„РёР№СЃРєРёР№ СЃРѕР±РѕСЂ РІ РљРѕРЅСЃС‚Р°РЅС‚РёРЅРѕРїРѕР»Рµ."],
-      ["XвЂ“XIII РІРІ.","РџРѕСЃР»Рµ РєСЂРµС‰РµРЅРёСЏ Р СѓСЃРё (988 Рі.) СЃС‚СЂРѕСЏС‚СЃСЏ РґРµСЂРµРІСЏРЅРЅС‹Рµ Рё РєР°РјРµРЅРЅС‹Рµ С†РµСЂРєРІРё Рё РјРѕРЅР°СЃС‚С‹СЂРё; РІ Р—Р°РїР°РґРЅРѕР№ Р•РІСЂРѕРїРµ вЂ” СЂРѕРјР°РЅСЃРєРёРµ Рё РіРѕС‚РёС‡РµСЃРєРёРµ СЃРѕР±РѕСЂС‹."]
+      ["I–III вв.","Первые христиане собирались в домах и катакомбах: храмом была сама община верующих, а не здание."],
+      ["313 г.","Миланский эдикт разрешил свободное исповедование; с IV века появляются первые открытые базилики и крещальни."],
+      ["IV–VI вв.","В Византии складывается купольный храм с алтарём на востоке; в 537 году освящён Софийский собор в Константинополе."],
+      ["X–XIII вв.","После крещения Руси (988 г.) строятся деревянные и каменные церкви и монастыри; в Западной Европе — романские и готические соборы."]
     ],
-    orthodox:["РџСЂР°РІРѕСЃР»Р°РІРёРµ","РҐСЂР°Рј вЂ” В«РґРѕРј Р‘РѕР¶РёР№В» СЃ РёРєРѕРЅРѕСЃС‚Р°СЃРѕРј, Р°Р»С‚Р°СЂС‘Рј РЅР° РІРѕСЃС‚РѕРєРµ Рё Р»РёС‚СѓСЂРіРёРµР№; РїРѕС‡РёС‚Р°СЋС‚СЃСЏ РёРєРѕРЅС‹ Рё РјРѕС‰Рё. РљРёРµРІРѕ-РџРµС‡РµСЂСЃРєР°СЏ Р»Р°РІСЂР° (1051), Р±РµР»РѕРєР°РјРµРЅРЅС‹Рµ СЃРѕР±РѕСЂС‹ Р’Р»Р°РґРёРјРёСЂР° Рё РЎСѓР·РґР°Р»СЏ, С€Р°С‚СЂРѕРІС‹Рµ С†РµСЂРєРІРё XVIвЂ“XVII РІРІ."],
-    catholic:["РљР°С‚РѕР»РёС†РёР·Рј","Р¦РµРЅС‚СЂ Р±РѕРіРѕСЃР»СѓР¶РµРЅРёСЏ вЂ” РјРµСЃСЃР° РІ Р±Р°Р·РёР»РёРєРµ РёР»Рё СЃРѕР±РѕСЂРµ, СЃ РѕСЂРіР°РЅРѕРј, РєРѕР»РѕРєРѕР»Р°РјРё Рё Р»Р°С‚РёРЅСЃРєРѕР№ С‚СЂР°РґРёС†РёРµР№; СЂР°СЃС†РІРµС‚ РіРѕС‚РёРєРё (XIIвЂ“XIV РІРІ.), Р±Р°СЂРѕРєРєРѕ (XVII РІ.), СЃРѕР±РѕСЂ РЎРІСЏС‚РѕРіРѕ РџРµС‚СЂР° РІ Р РёРјРµ (1626)."],
-    protestant:["РџСЂРѕС‚РµСЃС‚Р°РЅС‚РёР·Рј","РЎ Р РµС„РѕСЂРјР°С†РёРё (1517 Рі.) вЂ” РїСЂРѕРїРѕРІРµРґСЊ, С‡С‚РµРЅРёРµ Р‘РёР±Р»РёРё РЅР° РїРѕРЅСЏС‚РЅРѕРј СЏР·С‹РєРµ Рё СЃРєСЂРѕРјРЅС‹Р№ РјРѕР»РёС‚РІРµРЅРЅС‹Р№ РґРѕРј РІРјРµСЃС‚Рѕ СЂРѕСЃРєРѕС€РЅРѕРіРѕ СЃРѕР±РѕСЂР°; РіР»Р°РІРЅРѕРµ РЅРµ Р·РґР°РЅРёРµ, Р° РІРµСЂР° Рё РѕР±С‰РёРЅР°."],
+    orthodox:["Православие","Храм — «дом Божий» с иконостасом, алтарём на востоке и литургией; почитаются иконы и мощи. Киево-Печерская лавра (1051), белокаменные соборы Владимира и Суздаля, шатровые церкви XVI–XVII вв."],
+    catholic:["Католицизм","Центр богослужения — месса в базилике или соборе, с органом, колоколами и латинской традицией; расцвет готики (XII–XIV вв.), барокко (XVII в.), собор Святого Петра в Риме (1626)."],
+    protestant:["Протестантизм","С Реформации (1517 г.) — проповедь, чтение Библии на понятном языке и скромный молитвенный дом вместо роскошного собора; главное не здание, а вера и община."],
     mosqueCommon:[
-      ["622 Рі.","РџРµСЂРІР°СЏ РјРµС‡РµС‚СЊ РїРѕСЃС‚СЂРѕРµРЅР° РІ РљСѓР±Рµ, Р·Р°С‚РµРј вЂ” РјРµС‡РµС‚СЊ РџСЂРѕСЂРѕРєР° РІ РњРµРґРёРЅРµ: РјРµСЃС‚Рѕ РїРѕРєР»РѕРЅРµРЅРёСЏ СЃ РєРёР±Р»РѕР№ РІ СЃС‚РѕСЂРѕРЅСѓ РњРµРєРєРё Рё РјРёРЅР°СЂРµС‚РѕРј РґР»СЏ Р°Р·Р°РЅР°."],
-      ["VIIвЂ“X РІРІ.","Р’РјРµСЃС‚Рµ СЃ СЂР°СЃРїСЂРѕСЃС‚СЂР°РЅРµРЅРёРµРј РёСЃР»Р°РјР° РјРµС‡РµС‚Рё РІРѕР·РЅРёРєР°СЋС‚ РѕС‚ Р”Р°РјР°СЃРєР° Рё РљР°РёСЂР° РґРѕ РљРѕСЂРґРѕРІС‹ Рё РЎР°РјР°СЂРєР°РЅРґР°; РїСЂРё РЅРёС… РѕС‚РєСЂС‹РІР°СЋС‚СЃСЏ РјРµРґСЂРµСЃРµ Рё Р±РёР±Р»РёРѕС‚РµРєРё."],
-      ["XвЂ“XV РІРІ.","Р Р°Р·РІРёРІР°СЋС‚СЃСЏ РєСѓРїРѕР»СЊРЅС‹Рµ Р·Р°Р»С‹, РІС‹СЃРѕРєРёРµ РјРёРЅР°СЂРµС‚С‹ Рё С…СЂР°РјРѕРІС‹Рµ РєРѕРјРїР»РµРєСЃС‹ (РІР°РєС„С‹); РїРѕСЃР»Рµ 1453 РіРѕРґР° РІ РЎС‚Р°РјР±СѓР»Рµ СЃС‚СЂРѕСЏС‚СЃСЏ Р±РѕР»СЊС€РёРµ РѕСЃРјР°РЅСЃРєРёРµ РјРµС‡РµС‚Рё, РІ С‚РѕРј С‡РёСЃР»Рµ РЎСѓР»РµР№РјР°РЅРёРµ (1557)."],
-      ["XвЂ“XVI РІРІ.","РСЃР»Р°Рј РїСЂРёС€С‘Р» РЅР° Р’РѕР»РіСѓ СЃ Р‘СѓР»РіР°СЂРёРµР№ (922 Рі.) Рё РљР°Р·Р°РЅСЃРєРёРј С…Р°РЅСЃС‚РІРѕРј; РјРµС‡РµС‚Рё РљР°Р·Р°РЅРё вЂ” С‡Р°СЃС‚СЊ СЌС‚РѕР№ РёСЃС‚РѕСЂРёРё, РІРѕР·СЂРѕР¶РґС‘РЅРЅРѕР№ Рё СЃРµРіРѕРґРЅСЏ."]
+      ["622 г.","Первая мечеть построена в Кубе, затем — мечеть Пророка в Медине: место поклонения с киблой в сторону Мекки и минаретом для азана."],
+      ["VII–X вв.","Вместе с распространением ислама мечети возникают от Дамаска и Каира до Кордовы и Самарканда; при них открываются медресе и библиотеки."],
+      ["X–XV вв.","Развиваются купольные залы, высокие минареты и храмовые комплексы (вакфы); после 1453 года в Стамбуле строятся большие османские мечети, в том числе Сулеймание (1557)."],
+      ["X–XVI вв.","Ислам пришёл на Волгу с Булгарией (922 г.) и Казанским ханством; мечети Казани — часть этой истории, возрождённой и сегодня."]
     ],
-    sunni:["РЎСѓРЅРЅРёР·Рј","РЎРѕР±РѕСЂРЅС‹Рµ РјРµС‡РµС‚Рё РґР»СЏ РїСЏС‚РЅРёС‡РЅРѕР№ РјРѕР»РёС‚РІС‹, РјРµРґСЂРµСЃРµ Рё С…Р°РЅР°С„РёР№СЃРєР°СЏ С‚СЂР°РґРёС†РёСЏ РІ РџРѕРІРѕР»Р¶СЊРµ; РѕРґРёРЅ РёР· СЃРѕРІСЂРµРјРµРЅРЅС‹С… СЃРёРјРІРѕР»РѕРІ РљР°Р·Р°РЅРё вЂ” РјРµС‡РµС‚СЊ РљСѓР»-РЁР°СЂРёС„ (2005)."],
-    shia:["РЁРёРёР·Рј","РњРµС‡РµС‚Рё Рё СЃРІСЏС‚РёР»РёС‰Р° РёРјР°РјРѕРІ РІ РќРµРґР¶РµС„Рµ, РљРµСЂР±РµР»Рµ, РњРµС€С…РµРґРµ Рё РљСѓРјРµ, СЃРѕР±СЂР°РЅРёСЏ РјР°РґР¶Р»РёСЃ Рё РїР°Р»РѕРјРЅРёС‡РµСЃС‚РІРѕ (Р·РёР°СЂР°С‚); РѕСЃРѕР±РѕРµ РїРѕС‡РёС‚Р°РЅРёРµ СЃРµРјСЊРё РџСЂРѕСЂРѕРєР°."]
+    sunni:["Суннизм","Соборные мечети для пятничной молитвы, медресе и ханафийская традиция в Поволжье; один из современных символов Казани — мечеть Кул-Шариф (2005)."],
+    shia:["Шиизм","Мечети и святилища имамов в Неджефе, Кербеле, Мешхеде и Куме, собрания маджлис и паломничество (зиарат); особое почитание семьи Пророка."]
   },
   en:{
     churchCommon:[
-      ["1stвЂ“3rd c.","The first believers gathered in homes and catacombs: the community itself was the 'church', not a building."],
+      ["1st–3rd c.","The first believers gathered in homes and catacombs: the community itself was the 'church', not a building."],
       ["313","The Edict of Milan granted freedom of worship; from the 4th century the first public basilicas and baptisteries appeared."],
-      ["4thвЂ“6th c.","Byzantium shaped the domed temple with an east-facing altar; Hagia Sophia in Constantinople was consecrated in 537."],
-      ["10thвЂ“13th c.","After the Baptism of Rus' (988), wooden and stone churches and monasteries were built; Romanesque and Gothic cathedrals rose in Western Europe."]
+      ["4th–6th c.","Byzantium shaped the domed temple with an east-facing altar; Hagia Sophia in Constantinople was consecrated in 537."],
+      ["10th–13th c.","After the Baptism of Rus' (988), wooden and stone churches and monasteries were built; Romanesque and Gothic cathedrals rose in Western Europe."]
     ],
-    orthodox:["Orthodoxy","The church is 'the house of God' with an iconostasis, an eastern altar and the Divine Liturgy, together with veneration of icons and relics. The Kyiv Pechersk Lavra (1051), white-stone cathedrals of Vladimir and Suzdal, tent-roof churches of the 16thвЂ“17th c."],
-    catholic:["Catholicism","The Mass in a basilica or cathedral, with organ, bells and the Latin rite; the flowering of Gothic (12thвЂ“14th c.) and Baroque (17th c.), St Peter's Basilica in Rome (1626)."],
+    orthodox:["Orthodoxy","The church is 'the house of God' with an iconostasis, an eastern altar and the Divine Liturgy, together with veneration of icons and relics. The Kyiv Pechersk Lavra (1051), white-stone cathedrals of Vladimir and Suzdal, tent-roof churches of the 16th–17th c."],
+    catholic:["Catholicism","The Mass in a basilica or cathedral, with organ, bells and the Latin rite; the flowering of Gothic (12th–14th c.) and Baroque (17th c.), St Peter's Basilica in Rome (1626)."],
     protestant:["Protestantism","Since the Reformation (1517): preaching, Scripture in the vernacular and a modest prayer house instead of an ornate cathedral; faith and community matter more than the building."],
     mosqueCommon:[
       ["622","The first mosque was built at Quba, followed by the Prophet's Mosque in Medina: a place of worship with the qibla toward Mecca and a minaret for the call to prayer."],
-      ["7thвЂ“10th c.","As Islam spread, mosques rose from Damascus and Cairo to Cordoba and Samarkand, with madrasas and libraries beside them."],
-      ["10thвЂ“15th c.","Domed halls, tall minarets and mosque complexes (waqf) developed; after 1453 large Ottoman mosques were built in Istanbul, including the SГјleymaniye (1557)."],
-      ["10thвЂ“16th c.","Islam reached the Volga with Volga Bulgaria (922) and the Kazan Khanate; the mosques of Kazan carry on that heritage today."]
+      ["7th–10th c.","As Islam spread, mosques rose from Damascus and Cairo to Cordoba and Samarkand, with madrasas and libraries beside them."],
+      ["10th–15th c.","Domed halls, tall minarets and mosque complexes (waqf) developed; after 1453 large Ottoman mosques were built in Istanbul, including the Süleymaniye (1557)."],
+      ["10th–16th c.","Islam reached the Volga with Volga Bulgaria (922) and the Kazan Khanate; the mosques of Kazan carry on that heritage today."]
     ],
     sunni:["Sunni Islam","Congregational mosques for Friday prayer, madrasas and the Hanafi tradition in the Volga region; Kul Sharif Mosque in Kazan (2005) is a modern landmark."],
     shia:["Shia Islam","Mosques and shrines of the Imams in Najaf, Karbala, Mashhad and Qom, majlis gatherings and pilgrimage (ziarah), with special reverence for the Prophet's family."]
@@ -1200,7 +1200,7 @@ async function renderHistory(){
   renderHistoryStory();
   const geo=await detectGeo(),br=branchInfo();
   if(g!==gen.hist)return;
-  $("histSub").textContent=`${t("histSubRadius")} В· ${t(br.i18n)} В· ${geo.city}`;
+  $("histSub").textContent=`${t("histSubRadius")} · ${t(br.i18n)} · ${geo.city}`;
   $("histContent").innerHTML=skelBlock(4);
   const pool=await fetchTemplePool(geo);
   if(g!==gen.hist)return;
@@ -1210,8 +1210,8 @@ async function renderHistory(){
   const within=places.filter(p=>p.dist<=100);
   const near=within.length?within:places.slice(0,12);
   const want=state.tradition==="islam"?"mosque":"church";
-  const junk=/РјРѕРЅРµС‚|coin|Р±Р°РЅРє Р РѕСЃСЃРёРё|РєР°СЂС‚РёРЅ|paint|СЂРёСЃСѓРЅ|drawing|С‡РµСЂС‚РµР¶|СЌСЃРєРёР·|РіСЂР°РІСЋСЂ|engraving|РїРѕСЂС‚СЂРµС‚|portrait|РїРѕС‡С‚|stamp|РїР»Р°РєР°С‚|poster/i;
-  // РќРёРєРѕРіРґР° РЅРµ РїРѕРґРјРµС€РёРІР°РµРј С„РѕС‚РѕРіСЂР°С„РёРё РґСЂСѓРіРѕР№ СЂРµР»РёРіРёРё: С‚РѕР»СЊРєРѕ СЃРІРѕРё РёР»Рё РЅРµР№С‚СЂР°Р»СЊРЅС‹Рµ
+  const junk=/монет|coin|банк России|картин|paint|рисун|drawing|чертеж|эскиз|гравюр|engraving|портрет|portrait|почт|stamp|плакат|poster/i;
+  // Никогда не подмешиваем фотографии другой религии: только свои или нейтральные
   let photos=pool.filter(p=>p.url&&p.kind===want&&!junk.test(p.hay));
   if(photos.length<6)photos=[...photos,...pool.filter(p=>p.url&&p.kind==="other"&&!junk.test(p.hay))];
   const geoPhotos=photos.filter(p=>Number.isFinite(p.lat)&&Number.isFinite(p.lon));
@@ -1227,29 +1227,29 @@ async function renderHistory(){
       const hit=near.find(q=>!usedPlaces.has(q.name)&&distKm(q.lat,q.lon,p.lat,p.lon)<1.2);
       if(hit){
         usedPlaces.add(hit.name);
-        return`${hit.name} В· ${hit.dist<1?Math.round(hit.dist*1000)+" Рј":hit.dist.toFixed(1)+" "+t("histKm")}`;
+        return`${hit.name} · ${hit.dist<1?Math.round(hit.dist*1000)+" м":hit.dist.toFixed(1)+" "+t("histKm")}`;
       }
     }
     return cleanFileName(p.t);
   };
   const dayImg=($("landingImg").classList.contains("vis")&&currentTempleKind!==(want==="mosque"?"church":"mosque"))?$("landingImg").src:"";
   let html=`<div class="collage">`;
-  if(dayImg)html+=`<a class="tile" href="${escapeAttr(dayImg)}" target="_blank" rel="noopener noreferrer"><img src="${escapeAttr(dayImg)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="cap">${esc(t("histTempleOfDay"))}<small>${esc(currentTempleTag)} В· ${esc(geo.city)}</small></div></a>`;
+  if(dayImg)html+=`<a class="tile" href="${escapeAttr(dayImg)}" target="_blank" rel="noopener noreferrer"><img src="${escapeAttr(dayImg)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="cap">${esc(t("histTempleOfDay"))}<small>${esc(currentTempleTag)} · ${esc(geo.city)}</small></div></a>`;
   html+=chosen.map(p=>`<a class="tile" href="${escapeAttr(p.page||p.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeAttr(p.url)}" alt="" loading="lazy" referrerpolicy="no-referrer"><div class="cap">${esc(labelFor(p))}</div></a>`).join("");
   html+=`</div>`;
   if(!chosen.length&&near.length){
     html+=`<div class="sub" style="margin:12px 0 6px">${esc(t("histNoPhotos"))}</div>
-      <div class="hist-places">${near.slice(0,12).map(p=>`<a class="hist-place" href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}" target="_blank" rel="noopener noreferrer"><span>${esc(p.name)}</span><small>${p.dist<1?Math.round(p.dist*1000)+" Рј":p.dist.toFixed(1)+" "+t("histKm")}</small></a>`).join("")}</div>`;
+      <div class="hist-places">${near.slice(0,12).map(p=>`<a class="hist-place" href="https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lon}#map=16/${p.lat}/${p.lon}" target="_blank" rel="noopener noreferrer"><span>${esc(p.name)}</span><small>${p.dist<1?Math.round(p.dist*1000)+" м":p.dist.toFixed(1)+" "+t("histKm")}</small></a>`).join("")}</div>`;
   }
   if(!chosen.length&&!near.length)html=`<div class="warn">${esc(t("histEmpty"))}</div>`;
-  if(!within.length&&places.length)$("histSub").textContent=`${t("histSubNearest")} В· ${t(br.i18n)}`;
+  if(!within.length&&places.length)$("histSub").textContent=`${t("histSubNearest")} · ${t(br.i18n)}`;
   $("histContent").innerHTML=html;
 }
 
-/* ===== РЎРљР•Р›Р•РўРћРќ ===== */
+/* ===== СКЕЛЕТОН ===== */
 const skelBlock=(n=3)=>Array.from({length:n}).map(()=>`<div class="skel"><div class="ln m"></div><div class="ln s"></div><div class="ln l"></div></div>`).join("");
 
-/* ===== Р РћРЈРўРРќР“ ===== */
+/* ===== РОУТИНГ ===== */
 const VIEWS=["pick","branch","lang","day","texts","read","news","hist","set"];
 const gen={day:0,texts:0,read:0,news:0,hist:0};
 function show(v){
@@ -1270,7 +1270,7 @@ document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{
   show(b.dataset.go);
 });
 
-/* ===== Р’Р«Р‘РћР  РўР РђР”РР¦РР / РќРђРџР РђР’Р›Р•РќРРЇ / РЇР—Р«РљРђ ===== */
+/* ===== ВЫБОР ТРАДИЦИИ / НАПРАВЛЕНИЯ / ЯЗЫКА ===== */
 function setTradition(tr,resyncBg=true){
   state.tradition=tr;
   state.branch=validBranch(tr,(state.branches||{})[tr]);
@@ -1317,7 +1317,7 @@ document.querySelectorAll("[data-branchback]").forEach(b=>b.onclick=()=>show("pi
 $("btnSettings").onclick=()=>show("set");
 $("btnSettings").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show("set")}};
 
-/* ===== Р”Р•РќР¬ ===== */
+/* ===== ДЕНЬ ===== */
 function todayStr(){
   return new Date().toLocaleDateString(state.lang==="en"?"en-US":"ru-RU",{weekday:"long",day:"numeric",month:"long"});
 }
@@ -1365,7 +1365,7 @@ async function renderDay(){
     $("dayContent").innerHTML=`${tip}
       <div class="hero">
         <div class="trad-mark" aria-hidden="true">${br.mark}<span class="tm">${timeStr}</span></div>
-        <div class="k">${esc(nextP.label)}${m.tomorrow?" В· "+esc(t("next")):""}</div>
+        <div class="k">${esc(nextP.label)}${m.tomorrow?" · "+esc(t("next")):""}</div>
         <div class="t">${esc(nextP.time)}</div>
         <div class="s">${fmtLeft(m.left)}</div>
         <div class="bar"><i style="width:0%"></i></div>
@@ -1383,9 +1383,9 @@ async function renderDay(){
     $("dayContent").innerHTML=`${tip}
       <div class="hero">
         <div class="trad-mark" aria-hidden="true">${br.mark}<span class="tm">${timeStr}</span></div>
-        <div class="k">${esc(nextP.label)}${m.tomorrow?" В· "+esc(t("next")):""}</div>
+        <div class="k">${esc(nextP.label)}${m.tomorrow?" · "+esc(t("next")):""}</div>
         <div class="t">${esc(nextP.time)}</div>
-        <div class="s">${t(br.rule)} В· ${fmtLeft(m.left)}</div>
+        <div class="s">${t(br.rule)} · ${fmtLeft(m.left)}</div>
         <div class="bar"><i style="width:0%"></i></div>
       </div>
       <div class="tl">${rowsHtml(list,m.idx,m.tomorrow)}</div>`;
@@ -1393,13 +1393,13 @@ async function renderDay(){
   }
 }
 
-/* ===== РўР•РљРЎРўР« ===== */
+/* ===== ТЕКСТЫ ===== */
 async function renderTexts(){
   if(!state.tradition)return show("pick");
   const g=++gen.texts;
   const br=branchInfo();
   if(state.tradition==="islam"){
-    $("textsTitle").textContent=`${t("textsTitleQuran")} В· ${t(br.i18n)}`;
+    $("textsTitle").textContent=`${t("textsTitleQuran")} · ${t(br.i18n)}`;
     $("textsSub").textContent=`${t("textsSubQuran")} ${t("transQuran")} ${branchTransName(br)}`;
     $("textsTabs").innerHTML=`<button class="tab act">${t("surahs")}</button>`;
     $("textsContent").innerHTML=skelBlock(3);
@@ -1419,7 +1419,7 @@ async function renderTexts(){
     $("textsContent").innerHTML=blocks.join("")||`<div class="warn">${t("unavailable")}</div>`;
     bindAudio();
   }else{
-    $("textsTitle").textContent=`${t("textsTitleBible")} В· ${t(br.i18n)}`;
+    $("textsTitle").textContent=`${t("textsTitleBible")} · ${t(br.i18n)}`;
     $("textsSub").textContent=`${t("transBible")} ${branchTransName(br)}`;
     $("textsTabs").innerHTML=`<button class="tab act">${t("excerpts")}</button>`;
     $("textsContent").innerHTML=skelBlock(3);
@@ -1434,7 +1434,7 @@ async function renderTexts(){
   }
 }
 
-/* ===== Р§РўР•РќРР• (Р»РµРЅС‚Р°) ===== */
+/* ===== ЧТЕНИЕ (лента) ===== */
 const READER_ISLAM=Array.from({length:114},(_,i)=>i+1);
 let readIndex=state.readIndex||0;
 async function renderRead(){
@@ -1446,19 +1446,19 @@ async function renderRead(){
   const br=branchInfo();
   if(state.tradition==="islam"){
     const surah=READER_ISLAM[readIndex%READER_ISLAM.length];
-    $("readerPos").innerHTML=`<b>${t("surahWord")} ${surah}</b> ${t("ofWord")} ${READER_ISLAM.length} В· ${esc(t(br.i18n))}`;
+    $("readerPos").innerHTML=`<b>${t("surahWord")} ${surah}</b> ${t("ofWord")} ${READER_ISLAM.length} · ${esc(t(br.i18n))}`;
     const v=await fetchQuranVerified(surah,br);
     if(g!==gen.read)return;
     if(!v.data){$("readerBody").innerHTML=`<div class="reader-empty">${t("unavailable")}: ${esc(v.errs.join("; "))}</div>`;return}
     const nm=surahName(surah);
     $("readerBody").innerHTML=`<div class="reader-slide">
-      <div style="font-size:13px;font-weight:800;color:var(--mu);margin-bottom:8px">${esc(v.data.title)}${nm?" В· "+esc(nm):""}</div>
+      <div style="font-size:13px;font-weight:800;color:var(--mu);margin-bottom:8px">${esc(v.data.title)}${nm?" · "+esc(nm):""}</div>
       ${v.data.ayahs.map((a,i)=>`<div class="ayah"><div class="num">${i+1}</div>${a.ar?`<div class="ar">${esc(a.ar.replace(/^\uFEFF/,""))}</div>`:""}<div class="ru">${esc(a.ru)}</div></div>`).join("")}
       ${statusBadge(v)}
     </div>`;
   }else{
     const item=READER_ORTH[readIndex%READER_ORTH.length];
-    $("readerPos").innerHTML=`<b>${esc(bibleLabel(item))}</b> ${t("ofWord")} ${READER_ORTH.length} В· ${esc(t(br.i18n))}`;
+    $("readerPos").innerHTML=`<b>${esc(bibleLabel(item))}</b> ${t("ofWord")} ${READER_ORTH.length} · ${esc(t(br.i18n))}`;
     const v=await fetchBibleVerified(item,br);
     if(g!==gen.read)return;
     if(!v.data){$("readerBody").innerHTML=`<div class="reader-empty">${t("unavailable")}: ${esc(v.errs.join("; "))}</div>`;return}
@@ -1476,7 +1476,7 @@ function stepRead(delta){
 $("btnPrev").onclick=()=>stepRead(-1);
 $("btnNext").onclick=()=>stepRead(1);
 
-/* ===== РќРћР’РћРЎРўР ===== */
+/* ===== НОВОСТИ ===== */
 async function renderNews(){
   if(!state.tradition)return show("pick");
   const g=++gen.news;
@@ -1496,7 +1496,7 @@ async function renderNews(){
     </div>`).join("");
 }
 
-/* ===== РќРђРЎРўР РћР™РљР ===== */
+/* ===== НАСТРОЙКИ ===== */
 function refreshActive(){
   const active=VIEWS.find(v=>$("view-"+v).classList.contains("active"));
   if(active==="day")renderDay();
@@ -1508,16 +1508,16 @@ function refreshActive(){
 function renderSet(){
   $("setContent").innerHTML=`
     <div class="item"><h3>${t("tradition")}</h3><div class="acts">
-      <button class="mini ${state.tradition==="islam"?"pri":""}" data-tr="islam">вЄ ${t("islam")}</button>
-      <button class="mini ${state.tradition==="orthodox"?"pri":""}" data-tr="orthodox">в¦ ${t("christianity")}</button>
+      <button class="mini ${state.tradition==="islam"?"pri":""}" data-tr="islam">☪ ${t("islam")}</button>
+      <button class="mini ${state.tradition==="orthodox"?"pri":""}" data-tr="orthodox">☦ ${t("christianity")}</button>
     </div></div>
     <div class="item"><h3>${t("branch")}</h3><div class="acts">
       ${Object.values(BRANCH_DEFS[state.tradition||"islam"]).map(b=>
         `<button class="mini ${state.branch===b.key?"pri":""}" data-branchset="${b.key}">${b.mark} ${esc(t(b.i18n))}</button>`).join("")}
     </div></div>
     <div class="item"><h3>${t("language")}</h3><div class="acts">
-      <button class="mini ${state.lang==="ru"?"pri":""}" data-setlang="ru">рџ‡·рџ‡є Р СѓСЃСЃРєРёР№</button>
-      <button class="mini ${state.lang==="en"?"pri":""}" data-setlang="en">рџ‡¬рџ‡§ English</button>
+      <button class="mini ${state.lang==="ru"?"pri":""}" data-setlang="ru">🇷🇺 Русский</button>
+      <button class="mini ${state.lang==="en"?"pri":""}" data-setlang="en">🇬🇧 English</button>
     </div></div>
     <div class="item"><h3>${t("city")}</h3><p class="sub">${t("cityByIp")} <b>${esc(state.city)}</b></p>
       <div class="acts"><button class="mini" id="btnGeo">${t("detectAgain")}</button></div></div>
@@ -1542,7 +1542,7 @@ function renderSet(){
   };
 }
 
-/* ===== РђРЈР”РРћ ===== */
+/* ===== АУДИО ===== */
 const aud=$("aud"),player=$("player");let curAudio=null;
 function playAudio(url,title){
   if(!url)return;
@@ -1558,18 +1558,18 @@ aud.onerror=()=>{
 };
 $("pPause").onclick=()=>{
   if(!curAudio)return;
-  if(!aud.paused){aud.pause();$("pSub").textContent=t("playerPause");$("pPause").textContent="в–¶"}
-  else{aud.play().catch(()=>{});$("pSub").textContent=t("playerFile");$("pPause").textContent="вЏё"}
+  if(!aud.paused){aud.pause();$("pSub").textContent=t("playerPause");$("pPause").textContent="▶"}
+  else{aud.play().catch(()=>{});$("pSub").textContent=t("playerFile");$("pPause").textContent="⏸"}
 };
 $("pStop").onclick=()=>{
   aud.pause();aud.removeAttribute("src");aud.load();curAudio=null;
-  $("pPause").textContent="вЏё";player.classList.remove("vis");
+  $("pPause").textContent="⏸";player.classList.remove("vis");
 };
 function bindAudio(){
   document.querySelectorAll("[data-audio]").forEach(b=>b.onclick=()=>playAudio(b.dataset.audio,b.dataset.title));
 }
 
-/* ===== РЎРўРђР Рў ===== */
+/* ===== СТАРТ ===== */
 (async()=>{
   if(state.tradition)document.body.dataset.tradition=state.tradition;
   applyLang();
