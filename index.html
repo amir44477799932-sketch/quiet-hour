@@ -192,8 +192,21 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
 @keyframes pulseDot{0%,100%{box-shadow:0 0 0 3px var(--acs)}50%{box-shadow:0 0 0 7px rgba(0,0,0,0)}}
 .tl-row .nm{flex:1;font-size:15px;font-weight:800}
 .tl-row .nm small{display:block;font-weight:700;color:var(--mu);font-size:12px;margin-top:2px}
+.tl-row .nm em{display:block;font-style:normal;color:var(--mu);font-weight:600;font-size:10.5px;margin-top:2px}
 .tl-row .st{font-size:12px;color:var(--mu);font-weight:800}
 .tl-row.done .st{color:var(--ac)}
+.tl-row .st[data-done]{cursor:pointer;padding:4px 7px;border-radius:9px;transition:background .2s,transform .15s var(--ease)}
+.tl-row .st[data-done]:active{transform:scale(.9)}
+.tl-row .st[data-done]:hover{background:var(--acs)}
+.tl-row .chk{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1.5px solid var(--bd);border-radius:50%;color:transparent;font-size:13px;font-weight:900}
+.tl-row.done .chk{background:var(--ac);border-color:var(--ac);color:#fff}
+.tl-row .cd{font-size:10.5px;font-weight:800;color:var(--ac);white-space:nowrap}
+.notify-pill{cursor:pointer;font-family:inherit;text-transform:none;letter-spacing:0;color:var(--ac);font-weight:800}
+.notify-pill:active{transform:scale(.95)}
+#notifToast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:76px;width:min(440px,calc(100% - 28px));background:#171210;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--sh);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);display:grid;gap:3px;font-size:12.5px;line-height:1.4}
+#notifToast.vis{opacity:1;transform:translate(-50%,0)}
+#notifToast b{font-size:13.5px}
+#notifToast span{opacity:.85}
 
 /* ПАНЕЛИ */
 .panel{background:var(--card);border:1.5px solid var(--bd);border-radius:var(--r);padding:16px;box-shadow:var(--sh);margin-bottom:14px}
@@ -443,6 +456,7 @@ body[data-tradition=orthodox] .sk-church{opacity:1}
   <button id="pStop" title="Стоп" aria-label="Стоп">⏹</button>
 </div>
 <audio id="aud" hidden></audio>
+<div id="notifToast" role="status" aria-live="polite"><b></b><span></span></div>
 
 <script>
 (()=>{
@@ -508,12 +522,82 @@ const BRANCH_DEFS={
       pray:["protMorning","protMidday","protEvening"],rule:"hourOfPrayer"}
   }
 };
+/* Нормы исполнения: сколько раз выполнять каждую молитву / чтение (по источникам традиций) */
+const NORMS={
+  sunni:{
+    ru:{items:["2 фард + 2 сунна до","— (восход, дуа)","4 фард + 4 сунна до + 2 после","4 фард (+ 4 сунна до)","3 фард + 2 сунна после","4 фард + 2 сунна после + 3 витр"],
+        total:"Итого: 17 фард + 12 сунна муаккада + 3 витр = 32 ракаата в день",
+        reading:"В каждом ракаате: «Аль-Фатиха» + сура; Коран — 1 джуз в день (30 дней на весь Коран)",
+        src:"Источники: Jami' at-Tirmidhi 415; consensus мазхабов о 17 фард-ракаатах"},
+    en:{items:["2 fard + 2 sunnah before","— (sunrise, dua)","4 fard + 4 sunnah before + 2 after","4 fard (+ 4 sunnah before)","3 fard + 2 sunnah after","4 fard + 2 sunnah after + 3 witr"],
+        total:"Total: 17 fard + 12 confirmed sunnah + 3 witr = 32 rak'ahs a day",
+        reading:"In every rak'ah: Al-Fatiha + a surah; Quran — 1 juz a day (30 days for the whole Quran)",
+        src:"Sources: Jami' at-Tirmidhi 415; consensus of the schools on 17 fard rak'ahs"}
+  },
+  shia:{
+    ru:{items:["2 ваджиб + 2 нафиля до","— (восход, дуа)","4 ваджиб + 8 нафиля до","4 ваджиб + 8 нафиля до","3 ваджиб + 4 нафиля","4 ваджиб + 2 нафиля сидя + 11 ночных"],
+        total:"Итого: 17 ваджиб (2/4/4/3/4) + 34 рекомендуемых нафиля (по Сыстани, ruling 751)",
+        reading:"В каждом ракаате: «Аль-Фатиха» + сура; Коран — по силе, обычно 1 джуз за 30 дней",
+        src:"Источник: Ayatullah Sistani, Practical Laws of Islam, Ruling 751"},
+    en:{items:["2 wajib + 2 nafilah before","— (sunrise, dua)","4 wajib + 8 nafilah before","4 wajib + 8 nafilah before","3 wajib + 4 nafilah","4 wajib + 2 nafilah seated + 11 night"],
+        total:"Total: 17 wajib (2/4/4/3/4) + 34 recommended nafilah (Sistani, Ruling 751)",
+        reading:"In every rak'ah: Al-Fatiha + a surah; Quran as able, typically 1 juz in 30 days",
+        src:"Source: Ayatullah Sistani, Practical Laws of Islam, Ruling 751"}
+  },
+  orthodox:{
+    ru:{items:["Правило св. Серафима: «Отче наш» ×3, «Богородице Дево» ×3, Символ веры ×1; Псалом 50",
+              "Днём: «Отче наш» ×3, «Богородице Дево» ×3, Символ веры ×1; 1 кафизма Псалтири",
+              "Вечером: «Отче наш» ×3, «Богородице Дево» ×3, Символ веры ×1; вечерние молитвы"],
+        total:"Правило св. Серафима Саровского: утром, перед обедом и вечером — всего «Отче наш» ×9, «Богородице Дево» ×9, Символ веры ×3",
+        reading:"Псалтирь — 1 кафизма в день по возможности; Евангелие — 1 глава; регулярность важнее количества",
+        src:"Источники: краткое правило прп. Серафима Саровского; устав чтения Псалтири РПЦ"},
+    en:{items:["Rule of St Seraphim: Our Father ×3, Theotokos ×3, Creed ×1; Psalm 50",
+              "Midday: Our Father ×3, Theotokos ×3, Creed ×1; 1 kathisma of the Psalter",
+              "Evening: Our Father ×3, Theotokos ×3, Creed ×1; evening prayers"],
+        total:"Rule of St Seraphim of Sarov: morning, before dinner and evening — Our Father ×9, Theotokos ×9, Creed ×3 a day",
+        reading:"Psalter — 1 kathisma a day if able; Gospel — 1 chapter; regularity matters more than quantity",
+        src:"Sources: brief rule of St Seraphim of Sarov; Russian Orthodox Psalter reading rubric"}
+  },
+  catholic:{
+    ru:{items:["Лауды (утренний час): псалмы, Евангелие дня, «Отче наш», молитва",
+              "Дневной час: один из Терции / Секста / Ноны, псалмы и чтение",
+              "Вечерня (весперы): псалмы, Песнь Богородицы; перед сном — комплин"],
+        total:"Литургия часов: 3 часа в день (Лауды, 1 дневной час, Вечерня) + комплин; Месса в воскресенье и праздники",
+        reading:"Евангелие дня — 1 отрывок; псалмы часа; по желанию Розарий — 5 десятков",
+        src:"Источник: General Instruction of the Liturgy of the Hours (GILH), nn. 37, 73"},
+    en:{items:["Lauds (morning prayer): psalms, Gospel of the day, Our Father, collect",
+              "Daytime prayer: one of Terce / Sext / None, psalms and reading",
+              "Vespers (evening prayer): psalms, Magnificat; Compline before sleep"],
+        total:"Liturgy of the Hours: 3 hours a day (Lauds, one daytime hour, Vespers) + Compline; Mass on Sundays and feasts",
+        reading:"Gospel of the day — 1 passage; psalms of the hour; Rosary — 5 decades if desired",
+        src:"Source: General Instruction of the Liturgy of the Hours (GILH), nn. 37, 73"}
+  },
+  protestant:{
+    ru:{items:["Утренняя молитва: благодарение, прошение, «Отче наш» + 1 глава Писания",
+              "Полдень: короткая молитва и 1 отрывок (Пс 55:17 — вечер, утро, полдень)",
+              "Вечерняя молитва: исповедь, благодарение, «Отче наш» + 1 псалом или глава"],
+        total:"Строгого счёта нет: 2–3 фиксированных времени в день и «молитесь непрестанно» (1 Фес 5:17)",
+        reading:"1 глава Библии в день или годовой план М’Кина: 4 главы в день (НЗ ×2 + Псалтирь ×2)",
+        src:"Источники: 1 Фес 5:17; Пс 55:17; Book of Common Prayer (утренняя и вечерняя молитва)"},
+    en:{items:["Morning prayer: thanksgiving, petition, Our Father + 1 Bible chapter",
+              "Midday: short prayer and 1 passage (Ps 55:17 — evening, morning, noon)",
+              "Evening prayer: confession, thanksgiving, Our Father + 1 psalm or chapter"],
+        total:"No fixed count: 2–3 set times a day and 'pray without ceasing' (1 Thess 5:17)",
+        reading:"1 Bible chapter a day, or M'Cheyne's yearly plan: 4 chapters a day (NT ×2 + Psalms ×2)",
+        src:"Sources: 1 Thess 5:17; Ps 55:17; Book of Common Prayer (Morning and Evening Prayer)"}
+  }
+};
+function normInfo(br=branchInfo()){
+  const n=NORMS[br.key]||NORMS.sunni;
+  return n[state.lang==="en"?"en":"ru"]||n.ru;
+}
 function defaultBranch(tr){return tr==="islam"?"sunni":"orthodox"}
 function validBranch(tr,b){return BRANCH_DEFS[tr]&&BRANCH_DEFS[tr][b]?b:defaultBranch(tr)}
 state={tradition:state.tradition==="islam"||state.tradition==="orthodox"?state.tradition:null,
        branch:null,city:state.city||"Казань",
        lang:state.lang==="en"?"en":(state.lang==="ru"?"ru":null),
-       readIndex:Number.isFinite(state.readIndex)?state.readIndex:0};
+       readIndex:Number.isFinite(state.readIndex)?state.readIndex:0,
+       notify:!!state.notify};
 state.branch=validBranch(state.tradition||"islam",state.branch||(state.branches||{})[state.tradition]);
 state.branches=state.branches&&typeof state.branches==="object"?state.branches:{};
 const save=()=>{try{localStorage.setItem("ql_state",JSON.stringify(state))}catch{}};
@@ -568,6 +652,10 @@ const I18N={
     sunMorning:"Утро",sunDay:"День",sunEvening:"Вечер",sunNight:"Ночь",
     surahWord:"Сура",ofWord:"из",chapterWord:"Глава",verseWord:"Стих",
     templeOfDay:"храм дня",templeAny:"Храм",mosque:"Мечеть",church:"Церковь",cathedral:"Собор",monastery:"Монастырь",chapel:"Часовня",
+    notify:"Уведомления",notifyOn:"🔔 за 5 мин: вкл",notifyOff:"🔔 за 5 мин: выкл",
+    notifyNote:"Присылать уведомление и показывать напоминание за 5 минут до каждой молитвы или чтения. Работает, пока вкладка открыта.",
+    notifyDenied:"Браузер заблокировал уведомления — разрешите их в настройках сайта",
+    notifyTitle:"Скоро молитва / чтение",markDone:"Отметить выполненным",markUndone:"Снять галочку",
     title:"Тихий свет — Ислам и Православие"
   },
   en:{
@@ -616,6 +704,10 @@ const I18N={
     sunMorning:"Morning",sunDay:"Day",sunEvening:"Evening",sunNight:"Night",
     surahWord:"Surah",ofWord:"of",chapterWord:"Chapter",verseWord:"Verse",
     templeOfDay:"temple of the day",templeAny:"Temple",mosque:"Mosque",church:"Church",cathedral:"Cathedral",monastery:"Monastery",chapel:"Chapel",
+    notify:"Notifications",notifyOn:"🔔 5 min before: on",notifyOff:"🔔 5 min before: off",
+    notifyNote:"Send a notification and show a reminder 5 minutes before every prayer or reading. Works while the tab is open.",
+    notifyDenied:"Notifications are blocked by the browser — allow them in site settings",
+    notifyTitle:"Prayer / reading coming up",markDone:"Mark as done",markUndone:"Unmark",
     title:"Quiet Light — Islam and Orthodoxy"
   }
 };
@@ -1321,12 +1413,23 @@ $("btnSettings").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault
 function todayStr(){
   return new Date().toLocaleDateString(state.lang==="en"?"en-US":"ru-RU",{weekday:"long",day:"numeric",month:"long"});
 }
-function rowsHtml(list,nextIdx,allDone){
+const DKEY="ql_done_v1";
+function getDone(){try{const o=JSON.parse(localStorage.getItem(DKEY)||"{}");return o&&typeof o==="object"?o:{}}catch{return{}}}
+function saveDone(o){try{localStorage.setItem(DKEY,JSON.stringify(o))}catch{}}
+function doneKey(i,list){return`${dayKey()}|${state.tradition}|${state.branch}|${i}|${list[i]?.time||""}`}
+function statusHtml(i,list,nextIdx,allDone,now){
+  const isDone=!!getDone()[doneKey(i,list)];
+  const past=!allDone&&i<nextIdx;
+  if(isDone||past)return`<span class="chk" title="${esc(isDone?t("markUndone"):t("markDone"))}">✓</span>`;
+  const left=((parseT(list[i].time)-now)+1440)%1440;
+  return`<span class="cd" title="${esc(t("markDone"))}">${fmtLeft(left)}</span>`;
+}
+function rowsHtml(list,nextIdx,allDone,now=nowMin()){
   return list.map((p,i)=>{
-    const done=allDone||i<nextIdx,next=!allDone&&i===nextIdx;
-    const cls=done?"done":next?"next":"";
-    const st=done?t("done"):next?t("next"):t("none");
-    return `<div class="tl-row ${cls}"><span class="dot"></span><span class="nm">${esc(p.label)}<small>${esc(p.time)}</small></span><span class="st">${st}</span></div>`;
+    const isDone=!!getDone()[doneKey(i,list)];
+    const past=!allDone&&i<nextIdx,next=!allDone&&i===nextIdx;
+    const cls=isDone||past?"done":next?"next":"";
+    return `<div class="tl-row ${cls}" data-idx="${i}"><span class="dot"></span><span class="nm">${esc(p.label)}<small>${esc(p.time)}</small>${p.qa?`<em>${esc(p.qa)}</em>`:""}</span><span class="st" data-done="${i}">${statusHtml(i,list,nextIdx,allDone,now)}</span></div>`;
   }).join("");
 }
 function scheduleMeta(list,now){
@@ -1341,6 +1444,59 @@ function scheduleMeta(list,now){
   const pct=Math.max(0,Math.min(100,Math.round((1-left/total)*100)));
   return{idx,tomorrow,left,pct};
 }
+let currentDayList=null,currentDayMeta=null,notifTimers=[],notifSeen=new Set();
+function clearNotifTimers(){notifTimers.forEach(clearTimeout);notifTimers=[]}
+function toastMsg(title,body){
+  const box=$("notifToast");if(!box)return;
+  box.querySelector("b").textContent=title;
+  box.querySelector("span").textContent=body;
+  box.classList.add("vis");
+  clearTimeout(box._t);box._t=setTimeout(()=>box.classList.remove("vis"),9000);
+}
+function showNotif(p){
+  const body=`${p.label} · ${p.time}${p.qa?" · "+p.qa:""}`;
+  toastMsg(t("notifyTitle"),body);
+  if("Notification" in window&&Notification.permission==="granted"){
+    try{new Notification(t("notifyTitle"),{body,tag:"quiet-light-"+dayKey()+"-"+p.time})}catch{}
+  }
+}
+function scheduleNotifications(list){
+  clearNotifTimers();
+  if(!state.notify||!list||!list.length)return;
+  const nowMs=Date.now(),today=dayKey();
+  list.forEach((p,i)=>{
+    const [h,m]=String(p.time).split(":").map(Number);
+    const start=new Date();start.setHours(h||0,m||0,0,0);
+    if(start.getTime()<=nowMs)start.setDate(start.getDate()+1);
+    const key=`${today}|${state.tradition}|${state.branch}|${i}|${p.time}|${start.getDate()}`;
+    if(notifSeen.has(key))return;
+    const delay=start.getTime()-5*60000-nowMs;
+    if(delay<=0&&start.getTime()>nowMs){notifSeen.add(key);showNotif(p);return}
+    if(delay>0&&delay<86400000){
+      notifTimers.push(setTimeout(()=>{notifSeen.add(key);showNotif(p)},delay));
+    }
+  });
+}
+function refreshCountdowns(){
+  if(!$("view-day").classList.contains("active")||!currentDayList)return;
+  const now=nowMin(),m=currentDayMeta;
+  $("dayContent").querySelectorAll(".tl-row[data-idx]").forEach(row=>{
+    const i=+row.dataset.idx,p=currentDayList[i];if(!p)return;
+    const isDone=!!getDone()[doneKey(i,currentDayList)];
+    const past=!m.tomorrow&&i<m.idx,next=!m.tomorrow&&i===m.idx;
+    row.classList.toggle("done",isDone||past);
+    row.classList.toggle("next",!isDone&&!past&&next);
+    row.querySelector(".st").innerHTML=statusHtml(i,currentDayList,m.idx,m.tomorrow,now);
+  });
+  scheduleNotifications(currentDayList);
+}
+$("dayContent").addEventListener("click",e=>{
+  const b=e.target.closest("[data-done]");if(!b||!currentDayList)return;
+  const i=+b.dataset.done,p=currentDayList[i];if(!p)return;
+  const d=getDone(),k=doneKey(i,currentDayList);
+  if(d[k])delete d[k];else d[k]=1;
+  saveDone(d);refreshCountdowns();
+});
 async function renderDay(){
   if(!state.tradition)return show("pick");
   const g=++gen.day;
@@ -1351,35 +1507,38 @@ async function renderDay(){
   if(g!==gen.day)return;
   currentGeo=geo;updateSun();
   state.city=geo.city;save();$("locLbl").textContent=geo.city;
-  const timeStr=localTimeStr(),now=nowMin(),br=branchInfo();
-  const tip=`<div class="temple-tags"><span class="temple-tag" id="dayTempleTag">${esc(currentTempleTag)}</span><span class="temple-tag" id="dayBranchTag">${esc(t(br.i18n))}</span><span class="temple-tag">${esc(geo.city)}</span></div>`;
+  const timeStr=localTimeStr(),now=nowMin(),br=branchInfo(),norm=normInfo(br);
+  const tip=`<div class="temple-tags"><span class="temple-tag" id="dayTempleTag">${esc(currentTempleTag)}</span><span class="temple-tag" id="dayBranchTag">${esc(t(br.i18n))}</span><span class="temple-tag">${esc(geo.city)}</span><button class="temple-tag notify-pill" data-notiftoggle title="${esc(t("notifyNote"))}">${state.notify?t("notifyOn"):t("notifyOff")}</button></div>`;
 
   if(state.tradition==="islam"){
     const timings=await fetchTimings(geo);
     if(g!==gen.day)return;
     if(!timings.length){$("dayContent").innerHTML=`<div class="warn">${t("unavailable")}</div>`;return}
     const names=br.pray[state.lang||"ru"]||br.pray.en;
-    const list=timings.map((p,i)=>({label:names[i]||prayerName(p.key),time:p.time}));
+    const list=timings.map((p,i)=>({label:names[i]||prayerName(p.key),time:p.time,qa:norm.items[i]||""}));
     const m=scheduleMeta(list,now);
     const nextP=list[m.idx];
+    currentDayList=list;currentDayMeta=m;
     $("dayContent").innerHTML=`${tip}
       <div class="hero">
         <div class="trad-mark" aria-hidden="true">${br.mark}<span class="tm">${timeStr}</span></div>
         <div class="k">${esc(nextP.label)}${m.tomorrow?" · "+esc(t("next")):""}</div>
         <div class="t">${esc(nextP.time)}</div>
-        <div class="s">${fmtLeft(m.left)}</div>
+        <div class="s">${fmtLeft(m.left)}${nextP.qa?" · "+esc(nextP.qa):""}</div>
         <div class="bar"><i style="width:0%"></i></div>
       </div>
-      <div class="tl">${rowsHtml(list,m.idx,m.tomorrow)}</div>`;
+      <div class="tl">${rowsHtml(list,m.idx,m.tomorrow,now)}</div>`;
     requestAnimationFrame(()=>{const bar=$("dayContent").querySelector(".bar i");if(bar)bar.style.width=m.pct+"%"});
+    scheduleNotifications(list);
   }else{
     const list=[
-      {label:t(br.pray[0]),time:"07:00"},
-      {label:t(br.pray[1]),time:"13:00"},
-      {label:t(br.pray[2]),time:"21:30"}
+      {label:t(br.pray[0]),time:"07:00",qa:norm.items[0]||""},
+      {label:t(br.pray[1]),time:"13:00",qa:norm.items[1]||""},
+      {label:t(br.pray[2]),time:"21:30",qa:norm.items[2]||""}
     ];
     const m=scheduleMeta(list,now);
     const nextP=list[m.idx];
+    currentDayList=list;currentDayMeta=m;
     $("dayContent").innerHTML=`${tip}
       <div class="hero">
         <div class="trad-mark" aria-hidden="true">${br.mark}<span class="tm">${timeStr}</span></div>
@@ -1388,10 +1547,24 @@ async function renderDay(){
         <div class="s">${t(br.rule)} · ${fmtLeft(m.left)}</div>
         <div class="bar"><i style="width:0%"></i></div>
       </div>
-      <div class="tl">${rowsHtml(list,m.idx,m.tomorrow)}</div>`;
+      <div class="tl">${rowsHtml(list,m.idx,m.tomorrow,now)}</div>`;
     requestAnimationFrame(()=>{const bar=$("dayContent").querySelector(".bar i");if(bar)bar.style.width=m.pct+"%"});
+    scheduleNotifications(list);
   }
 }
+async function toggleNotifications(){
+  if(state.notify){state.notify=false;save();clearNotifTimers();renderSet();refreshActive();return}
+  if("Notification" in window){
+    let perm=Notification.permission;
+    if(perm==="default")perm=await Notification.requestPermission();
+    if(perm==="denied"){toastMsg(t("notify"),t("notifyDenied"));return}
+  }
+  state.notify=true;save();renderSet();refreshActive();scheduleNotifications(currentDayList);
+  toastMsg(t("notify"),t("notifyOn"));
+}
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-notiftoggle],[data-notify]"))toggleNotifications();
+});
 
 /* ===== ТЕКСТЫ ===== */
 async function renderTexts(){
@@ -1521,6 +1694,8 @@ function renderSet(){
     </div></div>
     <div class="item"><h3>${t("city")}</h3><p class="sub">${t("cityByIp")} <b>${esc(state.city)}</b></p>
       <div class="acts"><button class="mini" id="btnGeo">${t("detectAgain")}</button></div></div>
+    <div class="item"><h3>${t("notify")}</h3><p class="sub" style="margin:4px 0 8px">${t("notifyNote")}</p>
+      <div class="acts"><button class="mini ${state.notify?"pri":""}" data-notify>${state.notify?t("notifyOn"):t("notifyOff")}</button></div></div>
     <div class="item"><h3>${t("audio")}</h3><p class="sub" style="margin:4px 0 8px">${t("audioNote")}</p></div>`;
   $("setContent").querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{
     setTradition(b.dataset.tr);
@@ -1575,7 +1750,8 @@ function bindAudio(){
   applyLang();
   const g=await detectGeo();
   currentGeo=g;state.city=g.city;save();
-  updateSun();setInterval(updateSun,60*1000);
+  updateSun();setInterval(()=>{updateSun();refreshCountdowns()},60*1000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCountdowns()});
   renderLandingBg();
   show(state.tradition?(state.lang?"day":"lang"):"pick");
 })();
@@ -1583,3 +1759,4 @@ function bindAudio(){
 </script>
 </body>
 </html>
+
